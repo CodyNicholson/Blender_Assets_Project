@@ -37,6 +37,12 @@ STYLE_FACTIONS = {
     "SK_OdessaMatron": "Azure",
     "SK_TobinNavigator": "Azure",
     "SK_TobinCastaway": "Scrap",
+    "SK_RueGilded": "Gnome",
+    "SK_RueWarden": "Gnome",
+    "SK_VaneKnight": "Gilded",
+    "SK_VaneThief": "Obsidian",
+    "SK_VaneCowboy": "Crimson",
+    "SK_VaneWarlord": "Obsidian",
 }
 
 
@@ -829,6 +835,402 @@ def tobin_castaway(ctx):
     _boot_cuffs_wrap(ctx, "rope", "leather_dark")
 
 
+# ---- 15. Rue ------------------------------------------------------------------------------------
+
+def rue_gilded(ctx):
+    """Rue: Gilded Curio — curly dark brown bob with pearl-and-gold hairpins, round brass spectacles,
+    burgundy-velvet hooded capelet with gold trim, gold astrolabe collar brooch, and velvet skirt."""
+    sc = _sc()
+    mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
+    sc.rue_head_and_hair(ctx, holly=False)
+    with mb.bound_to("head"):
+        # Round brass botanical spectacles
+        for sign in (1, -1):
+            place = Matrix.Translation(_at(ctx, sign * 0.078, -0.20, 0.03)) @ Matrix.Rotation(math.pi / 2, 4, "X")
+            with mb.xf(place):
+                mb.lathe([(0.048 * s, -0.006), (0.048 * s, 0.006)], 8 if hq else 4, "brass", smooth=False)
+        mb.box(tuple(_at(ctx, 0, -0.202, 0.03)), (0.045 * s, 0.015 * s, 0.012 * s), "brass")
+        # Pearl & gold hairpins tucked into curls
+        if hq:
+            for sign in (1, -1):
+                for pz in (0.12, 0.16):
+                    mb.sphere(_at(ctx, sign * 0.16, -0.06, pz), 0.015 * s, 5, 3, "enamel", smooth=False)
+                    mb.tube(_at(ctx, sign * 0.12, -0.05, pz - 0.03), _at(ctx, sign * 0.16, -0.06, pz), 0.005 * s, sides=3, color="gold")
+
+    # Burgundy velvet capelet, gold astrolabe brooch, and velvet pleated skirt
+    sc.cape(ctx, "velvet", length=0.86, lining="gold")
+    with mb.bound_to("chest"):
+        mb.loft([_ring(ctx, rx, ry, z, q["torso"]) for rx, ry, z in ((0.27, 0.205, 1.18), (0.34, 0.225, 1.29), (0.22, 0.165, 1.37))], "velvet", smooth=hq)
+        # Rolled hood resting behind collar
+        mb.sphere((0.0, 0.16 * g * s, 1.38 * s), (0.20 * s, 0.12 * s, 0.08 * s), 6 if hq else 4, 3, "velvet", smooth=hq)
+        # Gold astrolabe collar brooch & cream jabot ruffle
+        mb.sphere((0.0, -0.21 * g * s, 1.29 * s), (0.042 * s, 0.018 * s, 0.042 * s), 6 if hq else 4, 3, "gold", smooth=False)
+        mb.plate([(-0.045 * s, -0.20 * g * s, 1.26 * s), (0.045 * s, -0.20 * g * s, 1.26 * s), (0.06 * s, -0.19 * g * s, 1.09 * s), (-0.06 * s, -0.19 * g * s, 1.09 * s)], 0.018 * s, "canvas")
+    with mb.bound_to("hips"):
+        mb.loft([_ring(ctx, rx, ry, z, q["torso"]) for rx, ry, z in ((0.248, 0.202, 0.90), (0.35, 0.31, 0.66), (0.43, 0.39, 0.44))], "velvet", smooth=hq)
+        mb.loft([_ring(ctx, 0.258, 0.214, z, q["torso"]) for z in (0.83, 0.93)], "faction_b", smooth=False)
+    _cuffs(ctx, "canvas", start=0.72, flare=1.35)
+
+
+def rue_warden(ctx):
+    """Rue: Spore Warden — giant red-and-cream spotted toadstool mushroom cap hat over her curly bob,
+    mossy green woodland cloak with brass leaf clasp, and glowing emerald alchemy bandolier."""
+    sc = _sc()
+    mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
+    sc.rue_head_and_hair(ctx, holly=False)
+    with mb.bound_to("head"):
+        # Oversized red-and-cream spotted toadstool mushroom cap hat
+        hat_sides = 12 if hq else 6
+        with mb.xf(Matrix.Translation(_at(ctx, 0, 0.02, 0.16))):
+            mb.lathe([(0.34 * s, 0.0), (0.32 * s, 0.06 * s), (0.24 * s, 0.15 * s), (0.12 * s, 0.22 * s), (0.0, 0.24 * s)], hat_sides, "gem_red", smooth=hq, caps=(False, True))
+            mb.lathe([(0.335 * s, -0.005 * s), (0.18 * s, 0.02 * s)], hat_sides, "parchment", smooth=False, caps=(False, False))
+            spots = ((0.18, -0.16, 0.12, 0.045), (-0.17, -0.17, 0.11, 0.045), (0.0, -0.22, 0.13, 0.05),
+                     (0.22, 0.08, 0.10, 0.042), (-0.21, 0.10, 0.10, 0.042), (0.02, 0.18, 0.14, 0.048),
+                     (0.06, -0.05, 0.21, 0.04)) if hq else ((0.18, -0.16, 0.12, 0.05), (-0.18, -0.16, 0.12, 0.05), (0.0, 0.14, 0.16, 0.05))
+            for sx, sy, sz, sr in spots:
+                mb.sphere((sx * s, sy * s, sz * s), (sr * s, sr * s, sr * 0.6 * s), 5 if hq else 4, 3, "canvas", smooth=False)
+
+    # Moss-green woodland cloak hanging clear of her flared skirt, brass leaf clasp, bandolier of glowing emerald vials, and green-trimmed skirt
+    with mb.bound_to("chest"):
+        rows_c, cols_c = (3 if hq else 2), (6 if hq else 3)
+        cloak_rings = []
+        for r in range(rows_c + 1):
+            k = r / rows_c
+            z_c = (1.36 - (1.36 - 0.48) * k) * s
+            half_c = (0.26 + 0.19 * k) * w * s
+            back_c = (0.17 * g + 0.34 * k) * s
+            front_c, rear_c = [], []
+            for c in range(cols_c + 1):
+                u = c / cols_c
+                x_c = -half_c + 2 * half_c * u
+                wave = 0.035 * s * math.sin(u * math.pi * 3) * k
+                front_c.append((x_c, back_c + wave, z_c))
+                rear_c.append((x_c, back_c + wave + 0.022 * s, z_c))
+            cloak_rings.append(front_c + list(reversed(rear_c)))
+        mb.loft(cloak_rings, lambda _i, j: "grass_dark" if j < cols_c else "cloth_green")
+        mb.loft([_ring(ctx, rx, ry, z, q["torso"]) for rx, ry, z in ((0.265, 0.20, 1.18), (0.34, 0.22, 1.29), (0.21, 0.16, 1.37))], "cloth_green", smooth=hq)
+        mb.sphere((0.0, -0.205 * g * s, 1.29 * s), (0.04 * s, 0.02 * s, 0.045 * s), 5 if hq else 4, 3, "brass", smooth=False)
+        # Crossed leather bandolier with glowing toxic-green vials
+        mb.tube((-0.24 * w * s, -0.14 * g * s, 1.31 * s), (0.22 * w * s, -0.195 * g * s, 1.07 * s), 0.025 * s, sides=4, color="leather", flat=1.4)
+        mb.tube((0.24 * w * s, -0.14 * g * s, 1.31 * s), (-0.22 * w * s, -0.195 * g * s, 1.07 * s), 0.025 * s, sides=4, color="leather", flat=1.4)
+        for i in (range(4) if hq else (1, 2)):
+            k = (i + 0.5) / 4
+            vx = (-0.20 + 0.40 * k) * w * s
+            vy = (-0.165 - 0.04 * k) * g * s
+            vz = (1.28 - 0.19 * k) * s
+            mb.tube((vx, vy, vz - 0.03 * s), (vx, vy, vz + 0.03 * s), 0.018 * s, 0.016 * s, sides=5 if hq else 4, color="toxic")
+    with mb.bound_to("hips"):
+        mb.loft([_ring(ctx, rx, ry, z, q["torso"]) for rx, ry, z in ((0.248, 0.202, 0.90), (0.35, 0.31, 0.66), (0.43, 0.39, 0.44))], "cloth_brown", smooth=hq)
+        mb.loft([_ring(ctx, 0.258, 0.214, z, q["torso"]) for z in (0.83, 0.93)], "leather", smooth=False)
+
+
+# ---- 16. Vane (Store Wardrobe Styles) ------------------------------------------------------------
+
+def _vane_marks(ctx, sc):
+    """Vane's signature right-brow scar and crooked half-smile when wearing non-bandana headgear."""
+    if not ctx.hq:
+        return
+    mb, s = ctx.mb, ctx.s
+    with mb.bound_to("head"):
+        mb.path(
+            [sc._on_skull(ctx, -0.088, 0.15), _at(ctx, -0.083, -0.207, 0.09), sc._on_skull(ctx, -0.078, 0.055)],
+            [0.003 * s, 0.005 * s, 0.003 * s], 3, "skin_light",
+        )
+        mb.path(
+            [sc._on_skull(ctx, x, z) for x, z in ((-0.05, -0.1), (0.0, -0.104), (0.04, -0.097), (0.068, -0.077))],
+            [0.004 * s, 0.0045 * s, 0.0045 * s, 0.003 * s], 3, "eye_dark",
+        )
+
+
+def vane_knight(ctx):
+    """Vane: Silver Knight — open-faced silver-and-gold sallet helm with crimson crest plume,
+    silver plate cuirass with gold trim, layered pauldrons, crimson gold-lined cape, faulds,
+    armored vambraces and greaves, and a silver-and-gold scabbard."""
+    sc = _sc()
+    mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
+    sc.hair_cap(ctx)
+    _vane_marks(ctx, sc)
+
+    with mb.bound_to("head"):
+        # Open-faced silver sallet helm so Vane's brow scar and smirk stay visible
+        mb.sphere(_at(ctx, 0, 0.03, 0.095), (0.226 * s, 0.23 * s, 0.185 * s), q["head_s"], 5 if hq else 3, "silver", smooth=hq)
+        # Gold brow trim & raised visor brow
+        mb.path(
+            [_at(ctx, -0.19, -0.11, 0.105), _at(ctx, -0.105, -0.215, 0.112), _at(ctx, 0, -0.238, 0.102),
+             _at(ctx, 0.105, -0.215, 0.112), _at(ctx, 0.19, -0.11, 0.105)],
+            [0.015 * s] * 5, 5 if hq else 3, "gold",
+        )
+        mb.plate(
+            [_at(ctx, -0.17, -0.14, 0.13), _at(ctx, 0, -0.255, 0.145), _at(ctx, 0.17, -0.14, 0.13), _at(ctx, 0, -0.215, 0.235)],
+            0.014 * s, "silver",
+        )
+        # Cheek guards and rear lobster-tail neck guard
+        for sign in (1, -1):
+            mb.plate(
+                [_at(ctx, sign * 0.19, -0.02, 0.08), _at(ctx, sign * 0.215, -0.11, 0.02),
+                 _at(ctx, sign * 0.18, -0.14, -0.12), _at(ctx, sign * 0.17, 0.06, -0.10)],
+                0.016 * s, "silver",
+            )
+            if hq:
+                mb.tube(_at(ctx, sign * 0.195, -0.11, 0.01), _at(ctx, sign * 0.18, -0.14, -0.11), 0.008 * s, sides=4, color="gold")
+        mb.plate([_at(ctx, -0.17, 0.17, 0.065), _at(ctx, 0.17, 0.17, 0.065), _at(ctx, 0.21, 0.27, -0.13), _at(ctx, -0.21, 0.27, -0.13)], 0.018 * s, "silver")
+        # Gold crest ridge and crimson plume
+        mb.plate([_at(ctx, 0, -0.14, 0.22), _at(ctx, 0, 0.04, 0.305), _at(ctx, 0, 0.21, 0.22), _at(ctx, 0, 0.04, 0.24)], 0.016 * s, "gold")
+        mb.path(
+            [_at(ctx, 0, 0.02, 0.29), _at(ctx, 0, 0.16, 0.34), _at(ctx, 0, 0.30, 0.24), _at(ctx, 0, 0.34, 0.08)],
+            [0.026 * s, 0.042 * s, 0.032 * s, 0.006 * s], 5 if hq else 3, "gem_red",
+        )
+
+    # Silver cuirass, gold trim, pauldrons, and crimson cape
+    sc.cuirass(ctx, "silver", "gold")
+    with mb.bound_to("chest"):
+        mb.lathe([(0.165 * w * s, 1.35 * s), (0.175 * w * s, 1.40 * s)], q["limb"], "gold", smooth=False, caps=(False, False))
+        if hq:
+            for sign in (1, -1):
+                mb.tube((0, -0.205 * g * s, 1.12 * s), (sign * 0.16 * w * s, -0.18 * g * s, 1.29 * s), 0.01 * s, sides=4, color="gold")
+    sc.pauldrons(ctx, "silver", False, "gold")
+    sc.cape(ctx, "gem_red", length=0.78, lining="gold")
+
+    # Articulated waist belt and silver/gold tassets
+    with mb.bound_to("hips"):
+        mb.lathe([(0.23 * w * s * g ** 0.3, 0.84 * s), (0.23 * w * s * g ** 0.3, 0.94 * s)], q["torso"], "leather_dark", smooth=False)
+        mb.box((0, -0.225 * g * s, 0.89 * s), (0.08 * s, 0.02 * s, 0.068 * s), "gold")
+        for sign in (1, -1):
+            mb.plate(
+                [(sign * 0.08 * w * s, -0.19 * g * s, 0.84 * s), (sign * 0.24 * w * s, -0.12 * g * s, 0.84 * s),
+                 (sign * 0.27 * w * s, -0.14 * g * s, 0.61 * s), (sign * 0.09 * w * s, -0.21 * g * s, 0.61 * s)],
+                0.018 * s, "silver",
+            )
+            if hq:
+                mb.tube((sign * 0.09 * w * s, -0.215 * g * s, 0.62 * s), (sign * 0.27 * w * s, -0.145 * g * s, 0.62 * s), 0.008 * s, sides=4, color="gold")
+
+    _cuffs(ctx, "silver", start=0.38, flare=1.22)
+    if hq:
+        for side in ("L", "R"):
+            elbow, wrist = (Vector(p) for p in ctx.joints[f"lower_arm.{side}"])
+            r1 = 0.05 * s * g * ctx.hero.arm_bulk
+            with mb.bound_to(f"lower_arm.{side}"):
+                mb.tube(elbow.lerp(wrist, 0.88), elbow.lerp(wrist, 0.98), r1 * 1.24, r1 * 1.26, sides=8, color="gold")
+    _greaves(ctx, "silver", trim="gold")
+    if hq:
+        for side in ("L", "R"):
+            knee = Vector(ctx.joints[f"shin.{side}"][0])
+            with mb.bound_to(f"shin.{side}"):
+                mb.sphere(knee + Vector((0, -0.08 * g * s, 0.02 * s)), (0.068 * s, 0.055 * s, 0.068 * s), 6, 3, "gold", smooth=False)
+    sc._scabbard(ctx, "silver", "gold")
+
+
+def vane_thief(ctx):
+    """Vane: Shadow Thief — deep dark cowl hood over his hair, stealth tunic with dark leather harness
+    and silver buckles, dark cloak, twin hip dagger sheaths, wrapped forearm bracers, and stealth boots."""
+    sc = _sc()
+    mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
+    sc.hair_cap(ctx)
+    _vane_marks(ctx, sc)
+    sc.sorcerer_hood(ctx, lining="leather_dark", shell="cloth_black")
+
+    # Dark stealth collar & front hair locks peeking under the hood
+    with mb.bound_to("head"):
+        if hq:
+            for sign in (1, -1):
+                mb.path([_at(ctx, sign * 0.14, -0.11, 0.09), _at(ctx, sign * 0.165, -0.14, -0.02)], [0.026 * s, 0.012 * s], 4, ctx.hero.hair)
+
+    _shell(ctx, "chest", [(0.245, 0.17, 1.06), (0.305, 0.18, 1.28), (0.15, 0.115, 1.38)], "cloth_black")
+    _shell(ctx, "spine", [(0.215, 0.16, 0.92), (0.245, 0.17, 1.08)], "cloth_black")
+    _shell(ctx, "hips", [(0.22, 0.165, 0.95), (0.245, 0.18, 0.78)], "cloth_black")
+
+    # Leather chest harness with silver buckles and dark neck scarf
+    with mb.bound_to("chest"):
+        mb.lathe([(0.165 * w * s, 1.32 * s), (0.175 * w * s, 1.42 * s)], q["limb"], "leather_dark", smooth=False)
+        for sign in (1, -1):
+            mb.tube((sign * -0.23 * w * s, -0.14 * g * s, 1.31 * s), (sign * 0.21 * w * s, -0.185 * g * s, 1.07 * s), 0.022 * s, sides=4, color="leather_dark", flat=1.4)
+        mb.box((0, -0.195 * g * s, 1.19 * s), (0.052 * s, 0.022 * s, 0.052 * s), "silver")
+        if hq:
+            for sign in (1, -1):
+                mb.box((sign * 0.13 * w * s, -0.185 * g * s, 1.26 * s), (0.025 * s, 0.018 * s, 0.03 * s), "silver")
+
+    sc.cape(ctx, "cloth_black", length=0.72, lining="abyss")
+
+    # Utility belt with dark pouches & spare throwing dagger sheaths
+    with mb.bound_to("hips"):
+        mb.lathe([(0.228 * w * s * g ** 0.3, 0.84 * s), (0.228 * w * s * g ** 0.3, 0.93 * s)], q["torso"], "leather_dark", smooth=False)
+        mb.box((0, -0.21 * g * s, 0.885 * s), (0.068 * s, 0.018 * s, 0.056 * s), "silver")
+        for x, h in ((-0.2, 0.11), (0.19, 0.1)):
+            mb.box((x * w * s, -0.13 * g * s, (0.84 - h / 2) * s), (0.08 * s, 0.058 * s, h * s), "leather_dark")
+    sc.dagger_sheaths(ctx)
+
+    _cuffs(ctx, "leather_dark", start=0.46, flare=1.18)
+    if hq:
+        for side in ("L", "R"):
+            elbow, wrist = (Vector(p) for p in ctx.joints[f"lower_arm.{side}"])
+            r1 = 0.05 * s * g * ctx.hero.arm_bulk
+            with mb.bound_to(f"lower_arm.{side}"):
+                mb.sphere(elbow.lerp(wrist, 0.72) + Vector((0, -r1 * 1.18, 0)), 0.014 * s, 4, 3, "silver", smooth=False)
+    _boot_cuffs_wrap(ctx, "leather_dark", "cloth_black")
+
+
+def vane_cowboy(ctx):
+    """Vane: Crimson Outlaw — pirate captain's black-and-gold tricorn hat over his red bandana,
+    tailored crimson coat modeled on Morrow's green coat with flared skirts and gold-edged lapels,
+    red cowboy neckerchief, brass cartridge bandolier, twin gunbelt holsters, and spurred boots."""
+    sc = _sc()
+    mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
+    sc._vane_head(ctx, 3)
+    sc._vane_hat(ctx)
+
+    # Tailored coat matching Morrow's green coat silhouette (story_characters.morrow_finery), in Crimson faction_a
+    _shell(ctx, "chest", [(0.25, 0.175, 1.06), (0.315, 0.19, 1.28), (0.16, 0.12, 1.38)], "faction_a")
+    _shell(ctx, "spine", [(0.22, 0.165, 0.92), (0.25, 0.175, 1.1)], "faction_a")
+    _shell(ctx, "hips", [(0.235, 0.17, 0.96), (0.285, 0.21, 0.72)], "faction_a")
+    columns = 6 if hq else 4
+    for side, sign in (("L", 1), ("R", -1)):
+        rings = []
+        for rx, ry, z in ((0.26, 0.195, 0.78), (0.3, 0.235, 0.6), (0.36, 0.28, 0.42)):
+            ring = []
+            for k in range(columns):
+                a = math.radians(-93 + 186 * k / (columns - 1))
+                ring.append((sign * rx * w * s * math.cos(a), ry * g * s * math.sin(a), z * s))
+            rings.append(ring if sign > 0 else ring[::-1])
+        with mb.bound_to(f"thigh.{side}"):
+            mb.loft(rings, "faction_a", smooth=False)
+
+    def front_plate(bone, half_top, half_low, z_top, z_low, depth_top, depth_low, color, thick=0.024):
+        with mb.bound_to(bone):
+            mb.plate([(-half_top * s, -depth_top * g * s, z_top * s), (half_top * s, -depth_top * g * s, z_top * s),
+                      (half_low * s, -depth_low * g * s, z_low * s), (-half_low * s, -depth_low * g * s, z_low * s)], thick * s, color)
+
+    front_plate("chest", 0.06, 0.07, 1.33, 1.06, 0.185, 0.18, "cloth_black")
+    front_plate("spine", 0.07, 0.07, 1.08, 0.94, 0.175, 0.165, "cloth_black")
+    front_plate("hips", 0.07, 0.08, 0.92, 0.66, 0.17, 0.21, "cloth_black")
+
+    with mb.bound_to("chest"):
+        for sign in (1, -1):
+            # Wide lapels with gold edge and polished brass/gold coat buttons, matching Morrow's coat
+            mb.plate([(sign * 0.06 * s, -0.198 * g * s, 1.35 * s), (sign * 0.22 * w * s, -0.158 * g * s, 1.33 * s), (sign * 0.1 * s, -0.198 * g * s, 1.1 * s)], 0.02 * s, "faction_c")
+            mb.plate([(sign * 0.215 * w * s, -0.166 * g * s, 1.335 * s), (sign * 0.235 * w * s, -0.158 * g * s, 1.33 * s), (sign * 0.105 * s, -0.206 * g * s, 1.09 * s), (sign * 0.09 * s, -0.206 * g * s, 1.09 * s)], 0.022 * s, "gold")
+            for z in (1.2, 1.1) if hq else (1.14,):
+                mb.sphere((sign * 0.1 * s, -0.208 * g * s, z * s), 0.018 * s, 5 if hq else 4, 3, "gold", smooth=False)
+        # Cowboy neckerchief knotted at the throat
+        mb.lathe([(0.155 * w * s, 1.34 * s), (0.165 * w * s, 1.40 * s)], q["limb"], "gem_red", smooth=False)
+        mb.sphere((0, -0.155 * g * s, 1.35 * s), (0.055 * s, 0.04 * s, 0.04 * s), 6 if hq else 4, 3, "gem_red", smooth=False)
+        mb.plate([(-0.045 * s, -0.198 * g * s, 1.34 * s), (0.045 * s, -0.198 * g * s, 1.34 * s), (0.0, -0.222 * g * s, 1.19 * s)], 0.018 * s, "gem_red")
+        # Cartridge bandolier across the coat (bowed forward over chest and lapels)
+        b0 = Vector((-0.26 * w * s, -0.145 * g * s, 1.32 * s))
+        b1 = Vector((-0.02 * w * s, -0.222 * g * s, 1.195 * s))
+        b2 = Vector((0.21 * w * s, -0.195 * g * s, 1.07 * s))
+        mb.path([b0, b1, b2], [0.024 * s, 0.024 * s, 0.024 * s], 4, "leather")
+        if hq:
+            for i in range(5):
+                k = (i + 0.5) / 5
+                pos = b0.lerp(b1, k * 2) if k <= 0.5 else b1.lerp(b2, (k - 0.5) * 2)
+                pos.y -= 0.014 * g * s
+                mb.tube(pos - Vector((0, 0, 0.024 * s)), pos + Vector((0, 0, 0.024 * s)), 0.011 * s, 0.008 * s, sides=5, color="brass")
+
+    # Flared gold-dark & white sleeve cuffs matching Morrow's coat
+    for side in ("L", "R"):
+        elbow, wrist = (Vector(p) for p in ctx.joints[f"lower_arm.{side}"][:2])
+        with mb.bound_to(f"lower_arm.{side}"):
+            mb.tube(elbow + (wrist - elbow) * 0.62, elbow + (wrist - elbow) * 0.82, 0.062 * s, 0.066 * s, sides=6 if hq else 4, color="gold_dark")
+            mb.tube(elbow + (wrist - elbow) * 0.82, wrist + (wrist - elbow) * 0.08, 0.05 * s, 0.075 * s, sides=6 if hq else 4, color="cloth_white")
+
+    # Western gunbelt with gold buckle and twin open revolver holsters on the hips
+    with mb.bound_to("hips"):
+        mb.lathe([(0.245 * w * s * g ** 0.3, 0.84 * s), (0.245 * w * s * g ** 0.3, 0.93 * s)], q["torso"], "leather_dark", smooth=False)
+        mb.box((0, -0.235 * g * s, 0.885 * s), (0.092 * s, 0.02 * s, 0.076 * s), "gold")
+        for sign in (1, -1):
+            mb.tube((sign * 0.28 * w * s, -0.06 * g * s, 0.86 * s), (sign * 0.34 * w * s, -0.02 * g * s, 0.61 * s), 0.042 * s, 0.022 * s, sides=6 if hq else 4, color="leather_dark")
+            if hq:
+                mb.box((sign * 0.295 * w * s, -0.095 * g * s, 0.78 * s), (0.024 * s, 0.024 * s, 0.024 * s), "brass")
+
+    # Spurred cowboy boots
+    sc._boot_cuffs(ctx, "leather_dark", flare=1.28)
+    for side in ("L", "R"):
+        ankle = Vector(ctx.joints[f"foot.{side}"][0])
+        with mb.bound_to(f"foot.{side}"):
+            heel = Vector((ankle.x, 0.05 * s, 0.04 * s))
+            mb.box(tuple(heel), (0.1 * s, 0.03 * s, 0.07 * s), "gold")
+            if hq:
+                mb.tube(heel + Vector((0, 0.01, 0.02)) * s, heel + Vector((0, 0.07, 0.03)) * s, 0.005 * s, sides=3, color="gold")
+                mb.sphere(heel + Vector((0, 0.08, 0.03)) * s, (0.004 * s, 0.018 * s, 0.018 * s), 6, 3, "gold", smooth=False)
+
+
+def vane_warlord(ctx):
+    """Vane: Underworld Warlord — horned obsidian-and-iron crown-helm with glowing ember brow rune,
+    spiked iron plate cuirass and pauldrons with ember trim, chest chain, crimson-lined abyss cape,
+    ember-buckled warlord tassets, iron greaves, and dark scabbard."""
+    sc = _sc()
+    mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
+    sc.hair_cap(ctx)
+    _vane_marks(ctx, sc)
+
+    with mb.bound_to("head"):
+        # Open-faced obsidian-and-iron warlord crown-helm leaving Vane's eyes, scar, and smirk clear
+        mb.sphere(_at(ctx, 0, 0.03, 0.095), (0.228 * s, 0.232 * s, 0.185 * s), q["head_s"], 5 if hq else 3, "abyss", smooth=hq)
+        # Jagged iron brow rim + glowing ember warlord rune at center brow
+        mb.path(
+            [_at(ctx, -0.195, -0.105, 0.105), _at(ctx, -0.11, -0.215, 0.115), _at(ctx, 0, -0.242, 0.095),
+             _at(ctx, 0.11, -0.215, 0.115), _at(ctx, 0.195, -0.105, 0.105)],
+            [0.018 * s] * 5, 5 if hq else 3, "iron_light",
+        )
+        mb.plate([_at(ctx, -0.045, -0.238, 0.12), _at(ctx, 0.045, -0.238, 0.12), _at(ctx, 0, -0.252, 0.22)], 0.012 * s, "ember")
+        # Cheek plates and sweeping curved warlord horns
+        for sign in (1, -1):
+            mb.plate(
+                [_at(ctx, sign * 0.19, -0.02, 0.08), _at(ctx, sign * 0.22, -0.115, 0.015),
+                 _at(ctx, sign * 0.185, -0.145, -0.13), _at(ctx, sign * 0.17, 0.06, -0.10)],
+                0.016 * s, "iron",
+            )
+            mb.path(
+                [_at(ctx, sign * 0.18, -0.02, 0.14), _at(ctx, sign * 0.30, -0.06, 0.21),
+                 _at(ctx, sign * 0.34, -0.12, 0.34), _at(ctx, sign * 0.26, -0.17, 0.45)],
+                [0.046 * s, 0.036 * s, 0.022 * s, 0.004 * s], 6 if hq else 4, "enamel",
+            )
+            if hq:
+                mb.tube(_at(ctx, sign * 0.18, -0.02, 0.14), _at(ctx, sign * 0.22, -0.035, 0.165), 0.05 * s, sides=6, color="iron_light")
+        # Rear neck guard
+        mb.plate([_at(ctx, -0.17, 0.17, 0.065), _at(ctx, 0.17, 0.17, 0.065), _at(ctx, 0.21, 0.27, -0.13), _at(ctx, -0.21, 0.27, -0.13)], 0.018 * s, "abyss")
+
+    # Dark iron cuirass, ember trim, spiked pauldrons, iron chest chain, and crimson-lined abyss cape
+    sc.cuirass(ctx, "iron", "ember")
+    with mb.bound_to("chest"):
+        mb.lathe([(0.165 * w * s, 1.35 * s), (0.18 * w * s, 1.42 * s)], q["limb"], "abyss", smooth=False, caps=(False, False))
+        if hq:
+            for sign in (1, -1):
+                mb.tube((0, -0.205 * g * s, 1.12 * s), (sign * 0.16 * w * s, -0.18 * g * s, 1.29 * s), 0.011 * s, sides=4, color="ember")
+    sc.pauldrons(ctx, "iron", True, "ember")
+    sc.chain_wrap(ctx)
+    sc.cape(ctx, "abyss", length=0.84, lining="gem_red")
+
+    # Warlord belt, ember buckle, and dark spiked tassets
+    with mb.bound_to("hips"):
+        mb.lathe([(0.232 * w * s * g ** 0.3, 0.84 * s), (0.232 * w * s * g ** 0.3, 0.94 * s)], q["torso"], "leather_dark", smooth=False)
+        mb.box((0, -0.228 * g * s, 0.89 * s), (0.086 * s, 0.022 * s, 0.072 * s), "ember")
+        for sign in (1, -1):
+            mb.plate(
+                [(sign * 0.08 * w * s, -0.19 * g * s, 0.84 * s), (sign * 0.245 * w * s, -0.12 * g * s, 0.84 * s),
+                 (sign * 0.275 * w * s, -0.14 * g * s, 0.59 * s), (sign * 0.09 * w * s, -0.21 * g * s, 0.59 * s)],
+                0.018 * s, "abyss",
+            )
+            if hq:
+                mb.tube((sign * 0.09 * w * s, -0.215 * g * s, 0.60 * s), (sign * 0.275 * w * s, -0.145 * g * s, 0.60 * s), 0.008 * s, sides=4, color="gem_red")
+
+    _cuffs(ctx, "iron", start=0.38, flare=1.24)
+    if hq:
+        for side in ("L", "R"):
+            elbow, wrist = (Vector(p) for p in ctx.joints[f"lower_arm.{side}"])
+            r1 = 0.05 * s * g * ctx.hero.arm_bulk
+            with mb.bound_to(f"lower_arm.{side}"):
+                mb.tube(elbow.lerp(wrist, 0.88), elbow.lerp(wrist, 0.98), r1 * 1.26, r1 * 1.28, sides=8, color="ember")
+    _greaves(ctx, "iron", trim="ember")
+    if hq:
+        for side in ("L", "R"):
+            knee = Vector(ctx.joints[f"shin.{side}"][0])
+            with mb.bound_to(f"shin.{side}"):
+                mb.sphere(knee + Vector((0, -0.082 * g * s, 0.02 * s)), (0.07 * s, 0.058 * s, 0.072 * s), 6, 3, "abyss", smooth=False)
+                mb.tube(knee + Vector((0, -0.095 * g * s, 0.02 * s)), knee + Vector((0, -0.15 * g * s, 0.04 * s)), 0.02 * s, 0.003 * s, sides=4, color="iron_light")
+    sc._scabbard(ctx, "abyss", "ember")
+
+
 # ---- registration -------------------------------------------------------------------------------
 
 STYLE_FEATURES = {
@@ -848,11 +1250,13 @@ STYLE_FEATURES = {
         mirren_bombardier, mirren_pyro,
         odessa_machinist, odessa_matron,
         tobin_navigator, tobin_castaway,
+        rue_gilded, rue_warden,
+        vane_knight, vane_thief, vane_cowboy, vane_warlord,
     )
 }
 
 
-def register(features, cast, extra_clips, *, ROOK_CLIPS, LYRA_CLIPS, SABLE_CLIPS, IVO_CLIPS, MORROW_CLIPS, ROXANNE_CLIPS):
+def register(features, cast, extra_clips, *, VANE_CLIPS, ROOK_CLIPS, LYRA_CLIPS, SABLE_CLIPS, IVO_CLIPS, MORROW_CLIPS, ROXANNE_CLIPS):
     sc = _sc()
     Hero = sc.Hero
     features.update(STYLE_FEATURES)
@@ -901,8 +1305,20 @@ def register(features, cast, extra_clips, *, ROOK_CLIPS, LYRA_CLIPS, SABLE_CLIPS
         # 14. Tobin
         "TobinNavigator": Hero(skin="skin_mid", hair="hair_white", iris="steel", top="cloth_white", legs="navy", boots="leather_dark", belt="gold", sleeve="navy", forearm="navy", scale=1.08, width=0.95, girth=0.9, arm_bulk=0.9, leg_bulk=0.95, brow=-1, features=[("tobin_navigator",)]),
         "TobinCastaway": Hero(skin="skin_mid", hair="hair_gray", iris="steel", top="canvas_dark", legs="cloth_brown", boots="rope", belt="rope", sleeve="skin_mid", forearm="skin_mid", scale=1.08, width=0.95, girth=0.9, arm_bulk=0.9, leg_bulk=0.95, brow=-1, features=[("tobin_castaway",)]),
+        # 15. Rue
+        "RueGilded": Hero(mouth=False, skin="faction_a", hair="hair_brown", brow_color="hair_black", top="canvas", legs="velvet", boots="leather_dark", belt="faction_b", sleeve="canvas", forearm="canvas", scale=0.52, width=1.16, girth=1.26, arm_bulk=0.96, leg_bulk=1.04, brow=-1, iris="hair_brown", eye_scale=1.22, features=[("rue_gilded",)]),
+        "RueWarden": Hero(mouth=False, skin="faction_a", hair="hair_brown", brow_color="hair_black", top="canvas", legs="cloth_brown", boots="leather", belt="leather", sleeve="canvas", forearm="canvas", scale=0.52, width=1.16, girth=1.26, arm_bulk=0.96, leg_bulk=1.04, brow=-1, iris="hair_brown", eye_scale=1.22, features=[("rue_warden",)]),
+        # 16. Vane (Store Wardrobe)
+        "VaneKnight": Hero(mouth=False, skin="skin_mid", hair="wood_mid", brow_color="hair_brown", iris="toxic_dark", top="silver", legs="cloth_black", boots="silver", belt="leather_dark", sleeve="silver", forearm="silver", glove="silver", width=0.96, girth=0.88, arm_bulk=0.95, features=[("vane_knight",)]),
+        "VaneThief": Hero(mouth=False, skin="skin_mid", hair="wood_mid", brow_color="hair_brown", iris="toxic_dark", top="cloth_black", legs="cloth_black", boots="leather_dark", belt="leather_dark", sleeve="cloth_black", forearm="leather_dark", glove="leather_dark", width=0.96, girth=0.88, arm_bulk=0.95, features=[("vane_thief",)]),
+        "VaneCowboy": Hero(mouth=False, skin="skin_mid", hair="wood_mid", brow_color="hair_brown", iris="toxic_dark", top="gold_dark", legs="cloth_black", boots="leather_dark", belt="leather_dark", sleeve="faction_a", forearm="faction_a", glove="leather_dark", width=0.96, girth=0.88, arm_bulk=0.95, features=[("vane_cowboy",)]),
+        "VaneWarlord": Hero(mouth=False, skin="skin_mid", hair="wood_mid", brow_color="hair_brown", iris="ember", brow=2, top="iron", legs="cloth_black", boots="iron", belt="leather_dark", sleeve="iron", forearm="iron", glove="abyss", width=0.96, girth=0.88, arm_bulk=0.95, features=[("vane_warlord",)]),
     })
 
+    extra_clips["VaneKnight"] = VANE_CLIPS
+    extra_clips["VaneThief"] = VANE_CLIPS
+    extra_clips["VaneCowboy"] = VANE_CLIPS
+    extra_clips["VaneWarlord"] = VANE_CLIPS
     extra_clips["RookArmada"] = ROOK_CLIPS
     extra_clips["RookFoundry"] = ROOK_CLIPS
     extra_clips["LyraTempest"] = LYRA_CLIPS

@@ -127,7 +127,13 @@
       "SM_Prop_FleetCutlass",
       "SM_Prop_RegulatorKey",
       "SM_Prop_WeatherStaff",
-      "SM_Prop_Bomb"
+      "SM_Prop_Bomb",
+      "SM_Prop_ForagerStaff",
+      "SM_Prop_Blowgun",
+      "SM_Prop_GnomeHammer",
+      "SM_Prop_KnightBroadsword",
+      "SM_Prop_SilverDagger",
+      "SM_Prop_WarlordBlade"
     ],
     "weapon.L": [
       "SM_Prop_Cutlass",
@@ -157,7 +163,13 @@
       "SM_Prop_FleetCutlass",
       "SM_Prop_RegulatorKey",
       "SM_Prop_WeatherStaff",
-      "SM_Prop_Bomb"
+      "SM_Prop_Bomb",
+      "SM_Prop_ForagerStaff",
+      "SM_Prop_Blowgun",
+      "SM_Prop_GnomeHammer",
+      "SM_Prop_KnightBroadsword",
+      "SM_Prop_SilverDagger",
+      "SM_Prop_WarlordBlade"
     ],
     "gun.R": [
       "SM_Prop_Flintlock",
@@ -165,7 +177,8 @@
       "SM_Prop_HandMortar",
       "SM_Prop_ArmadaMusket",
       "SM_Prop_Blunderbuss",
-      "SM_Prop_GatlingGun"
+      "SM_Prop_GatlingGun",
+      "SM_Prop_Revolver"
     ],
     "gun.L": [
       "SM_Prop_Flintlock",
@@ -173,7 +186,8 @@
       "SM_Prop_HandMortar",
       "SM_Prop_ArmadaMusket",
       "SM_Prop_Blunderbuss",
-      "SM_Prop_GatlingGun"
+      "SM_Prop_GatlingGun",
+      "SM_Prop_Revolver"
     ]
   },
   "palette_atlases": {
@@ -224,6 +238,10 @@
     "Shadow": {
       "HQ": "T_Palette_Shadow_HQ.png",
       "LQ": "T_Palette_Shadow_LQ.png"
+    },
+    "Gnome": {
+      "HQ": "T_Palette_Gnome_HQ.png",
+      "LQ": "T_Palette_Gnome_LQ.png"
     }
   },
   "emissive_atlas": {
@@ -2822,6 +2840,19 @@
         }
       }
     },
+    "Ship_DelphinusRoyal": {
+      "source_model": "SM_Ship_DelphinusRoyal",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Ship_DelphinusRoyal_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Ship_DelphinusRoyal_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Ship_DragonJunker": {
       "source_model": "SM_Ship_DragonJunker",
       "variants": {
@@ -2922,6 +2953,19 @@
         },
         "LQ": {
           "file": "T_Icon_Ship_FleetCarrierArctic_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Ship_FleetCarrierRoyal": {
+      "source_model": "SM_Ship_FleetCarrierRoyal",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Ship_FleetCarrierRoyal_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Ship_FleetCarrierRoyal_LQ.png",
           "size": 128
         }
       }
@@ -3654,6 +3698,45 @@
         }
       }
     },
+    "Ship_Sporehaven": {
+      "source_model": "SM_Ship_Sporehaven",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Ship_Sporehaven_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Ship_Sporehaven_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Ship_SporehavenAutumn": {
+      "source_model": "SM_Ship_SporehavenAutumn",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Ship_SporehavenAutumn_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Ship_SporehavenAutumn_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Ship_SporehavenMoonspore": {
+      "source_model": "SM_Ship_SporehavenMoonspore",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Ship_SporehavenMoonspore_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Ship_SporehavenMoonspore_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Ship_StarlightCruiser": {
       "source_model": "SM_Ship_StarlightCruiser",
       "variants": {
@@ -3702,6 +3785,32 @@
         },
         "LQ": {
           "file": "T_Icon_Ship_SteelDreadnought_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Ship_SteelDreadnoughtRoyal": {
+      "source_model": "SM_Ship_SteelDreadnoughtRoyal",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Ship_SteelDreadnoughtRoyal_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Ship_SteelDreadnoughtRoyal_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Ship_SunThrone": {
+      "source_model": "SM_Ship_SunThrone",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Ship_SunThrone_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Ship_SunThrone_LQ.png",
           "size": 128
         }
       }
@@ -4200,6 +4309,32 @@
         }
       }
     },
+    "Skill_GildedCascade": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_GildedCascade_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_GildedCascade_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_GnomeHammer": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_GnomeHammer_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_GnomeHammer_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_Gunslinger": {
       "source_model": null,
       "variants": {
@@ -4265,6 +4400,19 @@
         }
       }
     },
+    "Skill_Hurricane": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_Hurricane_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_Hurricane_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_Impale": {
       "source_model": null,
       "variants": {
@@ -4287,6 +4435,19 @@
         },
         "LQ": {
           "file": "T_Icon_Skill_Javelin_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_LanternVigil": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_LanternVigil_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_LanternVigil_LQ.png",
           "size": 128
         }
       }
@@ -4330,6 +4491,19 @@
         }
       }
     },
+    "Skill_MatronRebuke": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_MatronRebuke_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_MatronRebuke_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_Mutiny": {
       "source_model": null,
       "variants": {
@@ -4352,6 +4526,19 @@
         },
         "LQ": {
           "file": "T_Icon_Skill_Necromancy_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_Omniheal": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_Omniheal_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_Omniheal_LQ.png",
           "size": 128
         }
       }
@@ -4395,6 +4582,19 @@
         }
       }
     },
+    "Skill_PoisonDart": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_PoisonDart_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_PoisonDart_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_PoisonSmog": {
       "source_model": null,
       "variants": {
@@ -4434,19 +4634,6 @@
         }
       }
     },
-    "Skill_Rally": {
-      "source_model": null,
-      "variants": {
-        "HQ": {
-          "file": "T_Icon_Skill_Rally_HQ.png",
-          "size": 256
-        },
-        "LQ": {
-          "file": "T_Icon_Skill_Rally_LQ.png",
-          "size": 128
-        }
-      }
-    },
     "Skill_Scattershot": {
       "source_model": null,
       "variants": {
@@ -4469,6 +4656,19 @@
         },
         "LQ": {
           "file": "T_Icon_Skill_SetCharge_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_SevenSpears": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_SevenSpears_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_SevenSpears_LQ.png",
           "size": 128
         }
       }
@@ -4824,6 +5024,19 @@
         }
       }
     },
+    "Weapon_ForagerStaff": {
+      "source_model": "SM_Prop_ForagerStaff",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Weapon_ForagerStaff_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Weapon_ForagerStaff_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Weapon_GildedRapier": {
       "source_model": "SM_Prop_GildedRapier",
       "variants": {
@@ -4889,6 +5102,19 @@
         }
       }
     },
+    "Weapon_KnightBroadsword": {
+      "source_model": "SM_Prop_KnightBroadsword",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Weapon_KnightBroadsword_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Weapon_KnightBroadsword_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Weapon_LightningStaff": {
       "source_model": "SM_Prop_LightningStaff",
       "variants": {
@@ -4941,6 +5167,19 @@
         }
       }
     },
+    "Weapon_Revolver": {
+      "source_model": "SM_Prop_Revolver",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Weapon_Revolver_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Weapon_Revolver_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Weapon_RoyalSabre": {
       "source_model": "SM_Prop_RoyalSabre",
       "variants": {
@@ -4980,6 +5219,19 @@
         }
       }
     },
+    "Weapon_SilverDagger": {
+      "source_model": "SM_Prop_SilverDagger",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Weapon_SilverDagger_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Weapon_SilverDagger_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Weapon_SwordCane": {
       "source_model": "SM_Prop_SwordCane",
       "variants": {
@@ -5015,6 +5267,19 @@
         },
         "LQ": {
           "file": "T_Icon_Weapon_WardenFlail_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Weapon_WarlordBlade": {
+      "source_model": "SM_Prop_WarlordBlade",
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Weapon_WarlordBlade_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Weapon_WarlordBlade_LQ.png",
           "size": 128
         }
       }
@@ -17678,6 +17943,265 @@
         }
       },
       "default_faction": "Scrap"
+    },
+    "SM_Ship_Sporehaven": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3596
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 963
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "afterburner_L": [
+            6.0024,
+            2.7945,
+            -11.2938
+          ],
+          "afterburner_R": [
+            -5.9976,
+            2.7945,
+            -11.2938
+          ],
+          "boarding_L": [
+            4.6024,
+            4.4945,
+            -2.7038
+          ],
+          "boarding_R": [
+            -4.5976,
+            4.4945,
+            -2.7038
+          ],
+          "deck_centre": [
+            0.0024,
+            4.4945,
+            -2.7038
+          ],
+          "envelope_centre": [
+            0.0024,
+            13.0945,
+            -2.7038
+          ],
+          "fire_0": [
+            1.8424,
+            4.4945,
+            -1.4738
+          ],
+          "fire_1": [
+            -1.8376,
+            4.4945,
+            -2.7038
+          ],
+          "fire_2": [
+            0.9224,
+            4.4945,
+            -4.1388
+          ],
+          "helm": [
+            0.0024,
+            4.8945,
+            -6.7938
+          ],
+          "lift_core": [
+            0.0024,
+            6.9945,
+            -1.3788
+          ],
+          "muzzle_F0": [
+            0.0024,
+            7.8945,
+            15.7462
+          ],
+          "muzzle_L0": [
+            5.4085,
+            3.0945,
+            3.1262
+          ],
+          "muzzle_L1": [
+            5.4764,
+            3.0945,
+            -0.5838
+          ],
+          "muzzle_L2": [
+            5.4764,
+            3.0945,
+            -4.2938
+          ],
+          "muzzle_L3": [
+            5.4764,
+            3.0945,
+            -8.0038
+          ],
+          "muzzle_R0": [
+            -5.4037,
+            3.0945,
+            3.1262
+          ],
+          "muzzle_R1": [
+            -5.4716,
+            3.0945,
+            -0.5838
+          ],
+          "muzzle_R2": [
+            -5.4716,
+            3.0945,
+            -4.2938
+          ],
+          "muzzle_R3": [
+            -5.4716,
+            3.0945,
+            -8.0038
+          ],
+          "propeller_L0": [
+            6.0024,
+            2.7945,
+            -11.2638
+          ],
+          "propeller_R0": [
+            -5.9976,
+            2.7945,
+            -11.2638
+          ],
+          "ram_tip": [
+            0.0024,
+            7.8945,
+            15.7462
+          ],
+          "smoke_vent": [
+            2.0524,
+            10.2445,
+            -11.0438
+          ]
+        },
+        "LQ": {
+          "afterburner_L": [
+            6.0115,
+            2.6677,
+            -11.2747
+          ],
+          "afterburner_R": [
+            -5.9885,
+            2.6677,
+            -11.2747
+          ],
+          "boarding_L": [
+            4.6115,
+            4.3677,
+            -2.6847
+          ],
+          "boarding_R": [
+            -4.5885,
+            4.3677,
+            -2.6847
+          ],
+          "deck_centre": [
+            0.0115,
+            4.3677,
+            -2.6847
+          ],
+          "envelope_centre": [
+            0.0115,
+            12.9677,
+            -2.6847
+          ],
+          "fire_0": [
+            1.8515,
+            4.3677,
+            -1.4547
+          ],
+          "fire_1": [
+            -1.8285,
+            4.3677,
+            -2.6847
+          ],
+          "fire_2": [
+            0.9315,
+            4.3677,
+            -4.1197
+          ],
+          "helm": [
+            0.0115,
+            4.7677,
+            -6.7747
+          ],
+          "lift_core": [
+            0.0115,
+            6.8677,
+            -1.3597
+          ],
+          "muzzle_F0": [
+            0.0115,
+            7.7677,
+            15.7653
+          ],
+          "muzzle_L0": [
+            5.4177,
+            2.9677,
+            3.1453
+          ],
+          "muzzle_L1": [
+            5.4855,
+            2.9677,
+            -0.5647
+          ],
+          "muzzle_L2": [
+            5.4855,
+            2.9677,
+            -4.2747
+          ],
+          "muzzle_L3": [
+            5.4855,
+            2.9677,
+            -7.9847
+          ],
+          "muzzle_R0": [
+            -5.3946,
+            2.9677,
+            3.1453
+          ],
+          "muzzle_R1": [
+            -5.4625,
+            2.9677,
+            -0.5647
+          ],
+          "muzzle_R2": [
+            -5.4625,
+            2.9677,
+            -4.2747
+          ],
+          "muzzle_R3": [
+            -5.4625,
+            2.9677,
+            -7.9847
+          ],
+          "propeller_L0": [
+            6.0115,
+            2.6677,
+            -11.2447
+          ],
+          "propeller_R0": [
+            -5.9885,
+            2.6677,
+            -11.2447
+          ],
+          "ram_tip": [
+            0.0115,
+            7.7677,
+            15.7653
+          ],
+          "smoke_vent": [
+            2.0615,
+            10.1177,
+            -11.0247
+          ]
+        }
+      },
+      "default_faction": "Gnome"
     },
     "SM_Ship_ScrapRaiderToxic": {
       "variants": {
@@ -32973,6 +33497,1560 @@
       },
       "default_faction": "Gilded"
     },
+    "SM_Ship_SunThrone": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2326
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1080
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "boarding_L": [
+            6.195,
+            4.104,
+            -1.3
+          ],
+          "boarding_R": [
+            -6.195,
+            4.104,
+            -1.3
+          ],
+          "deck_centre": [
+            0.0,
+            4.104,
+            -1.3
+          ],
+          "envelope_centre": [
+            0.0,
+            8.964,
+            -1.3
+          ],
+          "fire_0": [
+            2.478,
+            4.104,
+            0.3282
+          ],
+          "fire_1": [
+            -2.478,
+            4.104,
+            -1.3
+          ],
+          "fire_2": [
+            1.239,
+            4.104,
+            -3.1995
+          ],
+          "helm": [
+            0.0,
+            7.452,
+            0.4808
+          ],
+          "lift_core": [
+            0.0,
+            2.376,
+            -1.8936
+          ],
+          "muzzle_F0": [
+            -0.8221,
+            4.8335,
+            11.4862
+          ],
+          "muzzle_F1": [
+            0.0,
+            4.8335,
+            11.4862
+          ],
+          "muzzle_F2": [
+            0.8221,
+            4.8335,
+            11.4862
+          ],
+          "muzzle_L0": [
+            6.6822,
+            3.456,
+            2.2616
+          ],
+          "muzzle_L1": [
+            6.6822,
+            3.456,
+            -0.7064
+          ],
+          "muzzle_L2": [
+            6.6822,
+            3.456,
+            -3.6744
+          ],
+          "muzzle_L3": [
+            6.6822,
+            3.456,
+            -6.6424
+          ],
+          "muzzle_L4": [
+            6.6822,
+            3.456,
+            -9.0168
+          ],
+          "muzzle_R0": [
+            -6.6822,
+            3.456,
+            2.2616
+          ],
+          "muzzle_R1": [
+            -6.6822,
+            3.456,
+            -0.7064
+          ],
+          "muzzle_R2": [
+            -6.6822,
+            3.456,
+            -3.6744
+          ],
+          "muzzle_R3": [
+            -6.6822,
+            3.456,
+            -6.6424
+          ],
+          "muzzle_R4": [
+            -6.6822,
+            3.456,
+            -9.0168
+          ],
+          "propeller_L0": [
+            6.195,
+            2.268,
+            -14.2956
+          ],
+          "propeller_R0": [
+            -6.195,
+            2.268,
+            -14.2956
+          ],
+          "siege_muzzle": [
+            0.0,
+            4.806,
+            11.3988
+          ],
+          "smoke_vent": [
+            0.0,
+            8.64,
+            -4.0136
+          ]
+        },
+        "LQ": {
+          "boarding_L": [
+            6.195,
+            4.104,
+            -1.3
+          ],
+          "boarding_R": [
+            -6.195,
+            4.104,
+            -1.3
+          ],
+          "deck_centre": [
+            0.0,
+            4.104,
+            -1.3
+          ],
+          "envelope_centre": [
+            0.0,
+            8.964,
+            -1.3
+          ],
+          "fire_0": [
+            2.478,
+            4.104,
+            0.3282
+          ],
+          "fire_1": [
+            -2.478,
+            4.104,
+            -1.3
+          ],
+          "fire_2": [
+            1.239,
+            4.104,
+            -3.1995
+          ],
+          "helm": [
+            0.0,
+            7.452,
+            0.4808
+          ],
+          "lift_core": [
+            0.0,
+            2.376,
+            -1.8936
+          ],
+          "muzzle_F0": [
+            -0.8221,
+            4.8335,
+            11.4862
+          ],
+          "muzzle_F1": [
+            0.0,
+            4.8335,
+            11.4862
+          ],
+          "muzzle_F2": [
+            0.8221,
+            4.8335,
+            11.4862
+          ],
+          "muzzle_L0": [
+            6.6822,
+            3.456,
+            2.2616
+          ],
+          "muzzle_L1": [
+            6.6822,
+            3.456,
+            -0.7064
+          ],
+          "muzzle_L2": [
+            6.6822,
+            3.456,
+            -3.6744
+          ],
+          "muzzle_L3": [
+            6.6822,
+            3.456,
+            -6.6424
+          ],
+          "muzzle_L4": [
+            6.6822,
+            3.456,
+            -9.0168
+          ],
+          "muzzle_R0": [
+            -6.6822,
+            3.456,
+            2.2616
+          ],
+          "muzzle_R1": [
+            -6.6822,
+            3.456,
+            -0.7064
+          ],
+          "muzzle_R2": [
+            -6.6822,
+            3.456,
+            -3.6744
+          ],
+          "muzzle_R3": [
+            -6.6822,
+            3.456,
+            -6.6424
+          ],
+          "muzzle_R4": [
+            -6.6822,
+            3.456,
+            -9.0168
+          ],
+          "propeller_L0": [
+            6.195,
+            2.268,
+            -14.2956
+          ],
+          "propeller_R0": [
+            -6.195,
+            2.268,
+            -14.2956
+          ],
+          "siege_muzzle": [
+            0.0,
+            4.806,
+            11.3988
+          ],
+          "smoke_vent": [
+            0.0,
+            8.64,
+            -4.0136
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Ship_SteelDreadnoughtRoyal": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2046
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 874
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "boarding_L": [
+            5.9,
+            3.8,
+            -1.05
+          ],
+          "boarding_R": [
+            -5.9,
+            3.8,
+            -1.05
+          ],
+          "deck_centre": [
+            0.0,
+            3.8,
+            -1.05
+          ],
+          "envelope_centre": [
+            0.0,
+            8.3,
+            -1.05
+          ],
+          "fire_0": [
+            2.36,
+            3.8,
+            0.486
+          ],
+          "fire_1": [
+            -2.36,
+            3.8,
+            -1.05
+          ],
+          "fire_2": [
+            1.18,
+            3.8,
+            -2.842
+          ],
+          "helm": [
+            0.0,
+            6.9,
+            0.63
+          ],
+          "lift_core": [
+            0.0,
+            2.2,
+            -1.61
+          ],
+          "muzzle_F0": [
+            -0.783,
+            4.4755,
+            11.0125
+          ],
+          "muzzle_F1": [
+            0.0,
+            4.4755,
+            11.0125
+          ],
+          "muzzle_F2": [
+            0.783,
+            4.4755,
+            11.0125
+          ],
+          "muzzle_L0": [
+            6.364,
+            3.2,
+            2.31
+          ],
+          "muzzle_L1": [
+            6.364,
+            3.2,
+            -0.49
+          ],
+          "muzzle_L2": [
+            6.364,
+            3.2,
+            -3.29
+          ],
+          "muzzle_L3": [
+            6.364,
+            3.2,
+            -6.09
+          ],
+          "muzzle_L4": [
+            6.364,
+            3.2,
+            -8.33
+          ],
+          "muzzle_R0": [
+            -6.364,
+            3.2,
+            2.31
+          ],
+          "muzzle_R1": [
+            -6.364,
+            3.2,
+            -0.49
+          ],
+          "muzzle_R2": [
+            -6.364,
+            3.2,
+            -3.29
+          ],
+          "muzzle_R3": [
+            -6.364,
+            3.2,
+            -6.09
+          ],
+          "muzzle_R4": [
+            -6.364,
+            3.2,
+            -8.33
+          ],
+          "propeller_L0": [
+            5.9,
+            2.1,
+            -13.31
+          ],
+          "propeller_R0": [
+            -5.9,
+            2.1,
+            -13.31
+          ],
+          "siege_muzzle": [
+            0.0,
+            4.45,
+            10.93
+          ],
+          "smoke_vent": [
+            0.0,
+            8.0,
+            -3.61
+          ]
+        },
+        "LQ": {
+          "boarding_L": [
+            5.9,
+            3.8,
+            -1.05
+          ],
+          "boarding_R": [
+            -5.9,
+            3.8,
+            -1.05
+          ],
+          "deck_centre": [
+            0.0,
+            3.8,
+            -1.05
+          ],
+          "envelope_centre": [
+            0.0,
+            8.3,
+            -1.05
+          ],
+          "fire_0": [
+            2.36,
+            3.8,
+            0.486
+          ],
+          "fire_1": [
+            -2.36,
+            3.8,
+            -1.05
+          ],
+          "fire_2": [
+            1.18,
+            3.8,
+            -2.842
+          ],
+          "helm": [
+            0.0,
+            6.9,
+            0.63
+          ],
+          "lift_core": [
+            0.0,
+            2.2,
+            -1.61
+          ],
+          "muzzle_F0": [
+            -0.783,
+            4.4755,
+            11.0125
+          ],
+          "muzzle_F1": [
+            0.0,
+            4.4755,
+            11.0125
+          ],
+          "muzzle_F2": [
+            0.783,
+            4.4755,
+            11.0125
+          ],
+          "muzzle_L0": [
+            6.364,
+            3.2,
+            2.31
+          ],
+          "muzzle_L1": [
+            6.364,
+            3.2,
+            -0.49
+          ],
+          "muzzle_L2": [
+            6.364,
+            3.2,
+            -3.29
+          ],
+          "muzzle_L3": [
+            6.364,
+            3.2,
+            -6.09
+          ],
+          "muzzle_L4": [
+            6.364,
+            3.2,
+            -8.33
+          ],
+          "muzzle_R0": [
+            -6.364,
+            3.2,
+            2.31
+          ],
+          "muzzle_R1": [
+            -6.364,
+            3.2,
+            -0.49
+          ],
+          "muzzle_R2": [
+            -6.364,
+            3.2,
+            -3.29
+          ],
+          "muzzle_R3": [
+            -6.364,
+            3.2,
+            -6.09
+          ],
+          "muzzle_R4": [
+            -6.364,
+            3.2,
+            -8.33
+          ],
+          "propeller_L0": [
+            5.9,
+            2.1,
+            -13.31
+          ],
+          "propeller_R0": [
+            -5.9,
+            2.1,
+            -13.31
+          ],
+          "siege_muzzle": [
+            0.0,
+            4.45,
+            10.93
+          ],
+          "smoke_vent": [
+            0.0,
+            8.0,
+            -3.61
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Ship_FleetCarrierRoyal": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 1766
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 732
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "boarding_L": [
+            6.2,
+            4.65,
+            -1.67
+          ],
+          "boarding_R": [
+            -6.2,
+            4.65,
+            -1.67
+          ],
+          "deck_centre": [
+            0.0,
+            4.65,
+            -1.67
+          ],
+          "envelope_centre": [
+            0.0,
+            8.4,
+            -1.67
+          ],
+          "fire_0": [
+            2.48,
+            4.65,
+            -0.626
+          ],
+          "fire_1": [
+            -2.48,
+            4.65,
+            -1.67
+          ],
+          "fire_2": [
+            1.24,
+            4.65,
+            -2.888
+          ],
+          "glider_launch_L": [
+            1.8,
+            4.75,
+            7.61
+          ],
+          "glider_launch_R": [
+            -1.8,
+            4.75,
+            7.61
+          ],
+          "helm": [
+            -4.224,
+            7.7,
+            0.65
+          ],
+          "lift_core": [
+            0.0,
+            2.3,
+            -2.17
+          ],
+          "muzzle_F0": [
+            -2.2,
+            4.9935,
+            12.6325
+          ],
+          "muzzle_L0": [
+            6.134,
+            3.5,
+            5.29
+          ],
+          "muzzle_L1": [
+            6.214,
+            3.5,
+            0.07
+          ],
+          "muzzle_L2": [
+            6.214,
+            3.5,
+            -5.15
+          ],
+          "muzzle_L3": [
+            6.2058,
+            3.5,
+            -10.37
+          ],
+          "muzzle_R0": [
+            -6.134,
+            3.5,
+            5.29
+          ],
+          "muzzle_R1": [
+            -6.214,
+            3.5,
+            0.07
+          ],
+          "muzzle_R2": [
+            -6.214,
+            3.5,
+            -5.15
+          ],
+          "muzzle_R3": [
+            -6.2058,
+            3.5,
+            -10.37
+          ],
+          "propeller_L0": [
+            6.2,
+            2.2,
+            -14.41
+          ],
+          "propeller_R0": [
+            -6.2,
+            2.2,
+            -14.41
+          ],
+          "smoke_vent": [
+            0.0,
+            9.0,
+            -3.41
+          ]
+        },
+        "LQ": {
+          "boarding_L": [
+            6.2,
+            4.65,
+            -1.67
+          ],
+          "boarding_R": [
+            -6.2,
+            4.65,
+            -1.67
+          ],
+          "deck_centre": [
+            0.0,
+            4.65,
+            -1.67
+          ],
+          "envelope_centre": [
+            0.0,
+            8.4,
+            -1.67
+          ],
+          "fire_0": [
+            2.48,
+            4.65,
+            -0.626
+          ],
+          "fire_1": [
+            -2.48,
+            4.65,
+            -1.67
+          ],
+          "fire_2": [
+            1.24,
+            4.65,
+            -2.888
+          ],
+          "glider_launch_L": [
+            1.8,
+            4.75,
+            7.61
+          ],
+          "glider_launch_R": [
+            -1.8,
+            4.75,
+            7.61
+          ],
+          "helm": [
+            -4.224,
+            7.7,
+            0.65
+          ],
+          "lift_core": [
+            0.0,
+            2.3,
+            -2.17
+          ],
+          "muzzle_F0": [
+            -2.2,
+            4.9935,
+            12.6325
+          ],
+          "muzzle_L0": [
+            6.134,
+            3.5,
+            5.29
+          ],
+          "muzzle_L1": [
+            6.214,
+            3.5,
+            0.07
+          ],
+          "muzzle_L2": [
+            6.214,
+            3.5,
+            -5.15
+          ],
+          "muzzle_L3": [
+            6.2058,
+            3.5,
+            -10.37
+          ],
+          "muzzle_R0": [
+            -6.134,
+            3.5,
+            5.29
+          ],
+          "muzzle_R1": [
+            -6.214,
+            3.5,
+            0.07
+          ],
+          "muzzle_R2": [
+            -6.214,
+            3.5,
+            -5.15
+          ],
+          "muzzle_R3": [
+            -6.2058,
+            3.5,
+            -10.37
+          ],
+          "propeller_L0": [
+            6.2,
+            2.2,
+            -14.41
+          ],
+          "propeller_R0": [
+            -6.2,
+            2.2,
+            -14.41
+          ],
+          "smoke_vent": [
+            0.0,
+            9.0,
+            -3.41
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Ship_DelphinusRoyal": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 1966
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 874
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "afterburner_L": [
+            1.4,
+            3.75,
+            -12.545
+          ],
+          "afterburner_R": [
+            -1.4,
+            3.75,
+            -12.545
+          ],
+          "boarding_L": [
+            3.05,
+            4.3,
+            -0.125
+          ],
+          "boarding_R": [
+            -3.05,
+            4.3,
+            -0.125
+          ],
+          "deck_centre": [
+            0.0,
+            4.3,
+            -0.125
+          ],
+          "envelope_centre": [
+            0.0,
+            6.5,
+            -0.125
+          ],
+          "fire_0": [
+            1.22,
+            4.3,
+            4.105
+          ],
+          "fire_1": [
+            -1.22,
+            4.3,
+            -0.125
+          ],
+          "fire_2": [
+            0.61,
+            4.3,
+            -5.06
+          ],
+          "helm": [
+            0.0,
+            8.8,
+            -7.125
+          ],
+          "lift_core": [
+            0.0,
+            2.6,
+            -3.365
+          ],
+          "muzzle_F0": [
+            0.0,
+            3.42,
+            13.635
+          ],
+          "muzzle_L0": [
+            3.023,
+            3.85,
+            3.655
+          ],
+          "muzzle_L1": [
+            3.493,
+            3.85,
+            -0.665
+          ],
+          "muzzle_L2": [
+            3.493,
+            3.85,
+            -4.985
+          ],
+          "muzzle_R0": [
+            -3.023,
+            3.85,
+            3.655
+          ],
+          "muzzle_R1": [
+            -3.493,
+            3.85,
+            -0.665
+          ],
+          "muzzle_R2": [
+            -3.493,
+            3.85,
+            -4.985
+          ],
+          "propeller_C0": [
+            0.0,
+            3.65,
+            -14.005
+          ],
+          "siege_muzzle": [
+            0.0,
+            3.42,
+            13.635
+          ],
+          "smoke_vent": [
+            0.0,
+            9.3,
+            -7.175
+          ]
+        },
+        "LQ": {
+          "afterburner_L": [
+            1.4,
+            3.75,
+            -12.545
+          ],
+          "afterburner_R": [
+            -1.4,
+            3.75,
+            -12.545
+          ],
+          "boarding_L": [
+            3.05,
+            4.3,
+            -0.125
+          ],
+          "boarding_R": [
+            -3.05,
+            4.3,
+            -0.125
+          ],
+          "deck_centre": [
+            0.0,
+            4.3,
+            -0.125
+          ],
+          "envelope_centre": [
+            0.0,
+            6.5,
+            -0.125
+          ],
+          "fire_0": [
+            1.22,
+            4.3,
+            4.105
+          ],
+          "fire_1": [
+            -1.22,
+            4.3,
+            -0.125
+          ],
+          "fire_2": [
+            0.61,
+            4.3,
+            -5.06
+          ],
+          "helm": [
+            0.0,
+            8.8,
+            -7.125
+          ],
+          "lift_core": [
+            0.0,
+            2.6,
+            -3.365
+          ],
+          "muzzle_F0": [
+            0.0,
+            3.42,
+            13.635
+          ],
+          "muzzle_L0": [
+            3.023,
+            3.85,
+            3.655
+          ],
+          "muzzle_L1": [
+            3.493,
+            3.85,
+            -0.665
+          ],
+          "muzzle_L2": [
+            3.493,
+            3.85,
+            -4.985
+          ],
+          "muzzle_R0": [
+            -3.023,
+            3.85,
+            3.655
+          ],
+          "muzzle_R1": [
+            -3.493,
+            3.85,
+            -0.665
+          ],
+          "muzzle_R2": [
+            -3.493,
+            3.85,
+            -4.985
+          ],
+          "propeller_C0": [
+            0.0,
+            3.65,
+            -14.005
+          ],
+          "siege_muzzle": [
+            0.0,
+            3.42,
+            13.635
+          ],
+          "smoke_vent": [
+            0.0,
+            9.3,
+            -7.175
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Ship_SporehavenAutumn": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3604
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 971
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "afterburner_L": [
+            6.0024,
+            2.7945,
+            -11.2938
+          ],
+          "afterburner_R": [
+            -5.9976,
+            2.7945,
+            -11.2938
+          ],
+          "boarding_L": [
+            4.6024,
+            4.4945,
+            -2.7038
+          ],
+          "boarding_R": [
+            -4.5976,
+            4.4945,
+            -2.7038
+          ],
+          "deck_centre": [
+            0.0024,
+            4.4945,
+            -2.7038
+          ],
+          "envelope_centre": [
+            0.0024,
+            13.0945,
+            -2.7038
+          ],
+          "fire_0": [
+            1.8424,
+            4.4945,
+            -1.4738
+          ],
+          "fire_1": [
+            -1.8376,
+            4.4945,
+            -2.7038
+          ],
+          "fire_2": [
+            0.9224,
+            4.4945,
+            -4.1388
+          ],
+          "helm": [
+            0.0024,
+            4.8945,
+            -6.7938
+          ],
+          "lift_core": [
+            0.0024,
+            6.9945,
+            -1.3788
+          ],
+          "muzzle_F0": [
+            0.0024,
+            7.8945,
+            15.7462
+          ],
+          "muzzle_L0": [
+            5.4085,
+            3.0945,
+            3.1262
+          ],
+          "muzzle_L1": [
+            5.4764,
+            3.0945,
+            -0.5838
+          ],
+          "muzzle_L2": [
+            5.4764,
+            3.0945,
+            -4.2938
+          ],
+          "muzzle_L3": [
+            5.4764,
+            3.0945,
+            -8.0038
+          ],
+          "muzzle_R0": [
+            -5.4037,
+            3.0945,
+            3.1262
+          ],
+          "muzzle_R1": [
+            -5.4716,
+            3.0945,
+            -0.5838
+          ],
+          "muzzle_R2": [
+            -5.4716,
+            3.0945,
+            -4.2938
+          ],
+          "muzzle_R3": [
+            -5.4716,
+            3.0945,
+            -8.0038
+          ],
+          "propeller_L0": [
+            6.0024,
+            2.7945,
+            -11.2638
+          ],
+          "propeller_R0": [
+            -5.9976,
+            2.7945,
+            -11.2638
+          ],
+          "ram_tip": [
+            0.0024,
+            7.8945,
+            15.7462
+          ],
+          "smoke_vent": [
+            2.0524,
+            10.2445,
+            -11.0438
+          ]
+        },
+        "LQ": {
+          "afterburner_L": [
+            6.0115,
+            2.6677,
+            -11.2747
+          ],
+          "afterburner_R": [
+            -5.9885,
+            2.6677,
+            -11.2747
+          ],
+          "boarding_L": [
+            4.6115,
+            4.3677,
+            -2.6847
+          ],
+          "boarding_R": [
+            -4.5885,
+            4.3677,
+            -2.6847
+          ],
+          "deck_centre": [
+            0.0115,
+            4.3677,
+            -2.6847
+          ],
+          "envelope_centre": [
+            0.0115,
+            12.9677,
+            -2.6847
+          ],
+          "fire_0": [
+            1.8515,
+            4.3677,
+            -1.4547
+          ],
+          "fire_1": [
+            -1.8285,
+            4.3677,
+            -2.6847
+          ],
+          "fire_2": [
+            0.9315,
+            4.3677,
+            -4.1197
+          ],
+          "helm": [
+            0.0115,
+            4.7677,
+            -6.7747
+          ],
+          "lift_core": [
+            0.0115,
+            6.8677,
+            -1.3597
+          ],
+          "muzzle_F0": [
+            0.0115,
+            7.7677,
+            15.7653
+          ],
+          "muzzle_L0": [
+            5.4177,
+            2.9677,
+            3.1453
+          ],
+          "muzzle_L1": [
+            5.4855,
+            2.9677,
+            -0.5647
+          ],
+          "muzzle_L2": [
+            5.4855,
+            2.9677,
+            -4.2747
+          ],
+          "muzzle_L3": [
+            5.4855,
+            2.9677,
+            -7.9847
+          ],
+          "muzzle_R0": [
+            -5.3946,
+            2.9677,
+            3.1453
+          ],
+          "muzzle_R1": [
+            -5.4625,
+            2.9677,
+            -0.5647
+          ],
+          "muzzle_R2": [
+            -5.4625,
+            2.9677,
+            -4.2747
+          ],
+          "muzzle_R3": [
+            -5.4625,
+            2.9677,
+            -7.9847
+          ],
+          "propeller_L0": [
+            6.0115,
+            2.6677,
+            -11.2447
+          ],
+          "propeller_R0": [
+            -5.9885,
+            2.6677,
+            -11.2447
+          ],
+          "ram_tip": [
+            0.0115,
+            7.7677,
+            15.7653
+          ],
+          "smoke_vent": [
+            2.0615,
+            10.1177,
+            -11.0247
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Ship_SporehavenMoonspore": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3604
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 971
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "afterburner_L": [
+            6.0024,
+            2.7945,
+            -11.2938
+          ],
+          "afterburner_R": [
+            -5.9976,
+            2.7945,
+            -11.2938
+          ],
+          "boarding_L": [
+            4.6024,
+            4.4945,
+            -2.7038
+          ],
+          "boarding_R": [
+            -4.5976,
+            4.4945,
+            -2.7038
+          ],
+          "deck_centre": [
+            0.0024,
+            4.4945,
+            -2.7038
+          ],
+          "envelope_centre": [
+            0.0024,
+            13.0945,
+            -2.7038
+          ],
+          "fire_0": [
+            1.8424,
+            4.4945,
+            -1.4738
+          ],
+          "fire_1": [
+            -1.8376,
+            4.4945,
+            -2.7038
+          ],
+          "fire_2": [
+            0.9224,
+            4.4945,
+            -4.1388
+          ],
+          "helm": [
+            0.0024,
+            4.8945,
+            -6.7938
+          ],
+          "lift_core": [
+            0.0024,
+            6.9945,
+            -1.3788
+          ],
+          "muzzle_F0": [
+            0.0024,
+            7.8945,
+            15.7462
+          ],
+          "muzzle_L0": [
+            5.4085,
+            3.0945,
+            3.1262
+          ],
+          "muzzle_L1": [
+            5.4764,
+            3.0945,
+            -0.5838
+          ],
+          "muzzle_L2": [
+            5.4764,
+            3.0945,
+            -4.2938
+          ],
+          "muzzle_L3": [
+            5.4764,
+            3.0945,
+            -8.0038
+          ],
+          "muzzle_R0": [
+            -5.4037,
+            3.0945,
+            3.1262
+          ],
+          "muzzle_R1": [
+            -5.4716,
+            3.0945,
+            -0.5838
+          ],
+          "muzzle_R2": [
+            -5.4716,
+            3.0945,
+            -4.2938
+          ],
+          "muzzle_R3": [
+            -5.4716,
+            3.0945,
+            -8.0038
+          ],
+          "propeller_L0": [
+            6.0024,
+            2.7945,
+            -11.2638
+          ],
+          "propeller_R0": [
+            -5.9976,
+            2.7945,
+            -11.2638
+          ],
+          "ram_tip": [
+            0.0024,
+            7.8945,
+            15.7462
+          ],
+          "smoke_vent": [
+            2.0524,
+            10.2445,
+            -11.0438
+          ]
+        },
+        "LQ": {
+          "afterburner_L": [
+            6.0115,
+            2.6677,
+            -11.2747
+          ],
+          "afterburner_R": [
+            -5.9885,
+            2.6677,
+            -11.2747
+          ],
+          "boarding_L": [
+            4.6115,
+            4.3677,
+            -2.6847
+          ],
+          "boarding_R": [
+            -4.5885,
+            4.3677,
+            -2.6847
+          ],
+          "deck_centre": [
+            0.0115,
+            4.3677,
+            -2.6847
+          ],
+          "envelope_centre": [
+            0.0115,
+            12.9677,
+            -2.6847
+          ],
+          "fire_0": [
+            1.8515,
+            4.3677,
+            -1.4547
+          ],
+          "fire_1": [
+            -1.8285,
+            4.3677,
+            -2.6847
+          ],
+          "fire_2": [
+            0.9315,
+            4.3677,
+            -4.1197
+          ],
+          "helm": [
+            0.0115,
+            4.7677,
+            -6.7747
+          ],
+          "lift_core": [
+            0.0115,
+            6.8677,
+            -1.3597
+          ],
+          "muzzle_F0": [
+            0.0115,
+            7.7677,
+            15.7653
+          ],
+          "muzzle_L0": [
+            5.4177,
+            2.9677,
+            3.1453
+          ],
+          "muzzle_L1": [
+            5.4855,
+            2.9677,
+            -0.5647
+          ],
+          "muzzle_L2": [
+            5.4855,
+            2.9677,
+            -4.2747
+          ],
+          "muzzle_L3": [
+            5.4855,
+            2.9677,
+            -7.9847
+          ],
+          "muzzle_R0": [
+            -5.3946,
+            2.9677,
+            3.1453
+          ],
+          "muzzle_R1": [
+            -5.4625,
+            2.9677,
+            -0.5647
+          ],
+          "muzzle_R2": [
+            -5.4625,
+            2.9677,
+            -4.2747
+          ],
+          "muzzle_R3": [
+            -5.4625,
+            2.9677,
+            -7.9847
+          ],
+          "propeller_L0": [
+            6.0115,
+            2.6677,
+            -11.2447
+          ],
+          "propeller_R0": [
+            -5.9885,
+            2.6677,
+            -11.2447
+          ],
+          "ram_tip": [
+            0.0115,
+            7.7677,
+            15.7653
+          ],
+          "smoke_vent": [
+            2.0615,
+            10.1177,
+            -11.0247
+          ]
+        }
+      },
+      "default_faction": "Sorcerer"
+    },
     "SM_VFX_Flame": {
       "variants": {
         "HQ": {
@@ -35774,6 +37852,318 @@
         }
       }
     },
+    "SM_Prop_ForagerStaff": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 374
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 162
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            -0.0034,
+            0.6605,
+            -0.0547
+          ],
+          "trail_tip": [
+            -0.0034,
+            1.3105,
+            -0.0047
+          ]
+        },
+        "LQ": {
+          "grip": [
+            -0.0025,
+            0.6606,
+            -0.0562
+          ],
+          "trail_tip": [
+            -0.0025,
+            1.3106,
+            -0.0062
+          ]
+        }
+      },
+      "default_faction": "Gnome"
+    },
+    "SM_Prop_Blowgun": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 188
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 80
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            -0.0025,
+            0.22,
+            -0.0
+          ],
+          "trail_tip": [
+            -0.0025,
+            0.81,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.22,
+            -0.0024
+          ],
+          "trail_tip": [
+            0.0,
+            0.81,
+            -0.0024
+          ]
+        }
+      },
+      "default_faction": "Gnome"
+    },
+    "SM_Prop_PoisonDart": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 136
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 56
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "tip": [
+            0.0,
+            0.4808,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "tip": [
+            0.0,
+            0.48,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Gnome"
+    },
+    "SM_Prop_GnomeHammer": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 552
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 210
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            0.338,
+            -0.0
+          ],
+          "trail_tip": [
+            0.44,
+            1.358,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.335,
+            -0.0
+          ],
+          "trail_tip": [
+            0.44,
+            1.355,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Gnome"
+    },
+    "SM_Prop_KnightBroadsword": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 230
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 60
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            0.1117,
+            -0.0034
+          ],
+          "trail_tip": [
+            0.0,
+            1.0417,
+            -0.0034
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.1117,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            1.0417,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Prop_SilverDagger": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 120
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 52
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            0.0845,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            0.4845,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.0845,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            0.4845,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Obsidian"
+    },
+    "SM_Prop_Revolver": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 220
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 84
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            -0.035,
+            0.0677,
+            -0.0
+          ],
+          "muzzle": [
+            0.08,
+            0.5627,
+            -0.0
+          ],
+          "trail_tip": [
+            0.08,
+            0.5627,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            -0.0242,
+            0.068,
+            -0.0
+          ],
+          "muzzle": [
+            0.0908,
+            0.563,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0908,
+            0.563,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Crimson"
+    },
+    "SM_Prop_WarlordBlade": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 302
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 128
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            0.135,
+            -0.0036
+          ],
+          "trail_tip": [
+            0.0,
+            1.105,
+            -0.0036
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.1114,
+            -0.002
+          ],
+          "trail_tip": [
+            0.0,
+            1.0814,
+            -0.002
+          ]
+        }
+      },
+      "default_faction": "Obsidian"
+    },
     "SM_Env_SkyVault": {
       "variants": {
         "HQ": {
@@ -37900,6 +40290,5762 @@
       },
       "default_faction": "Gilded"
     },
+    "SM_Env_Deck_RustWing": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 572
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 308
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0576
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0576
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6576
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.6076
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5576
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.4924
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6576
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.6076
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5576
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.4924
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0576
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0576
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6576
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.6076
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5576
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.4924
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6576
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.6076
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5576
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.4924
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_Deck_ScrapRaider": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 540
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 320
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            -0.2913,
+            2.87,
+            0.9456
+          ],
+          "centre_stage": [
+            -0.2913,
+            1.77,
+            0.9456
+          ],
+          "enemy_slot_1": [
+            4.1087,
+            1.77,
+            2.5456
+          ],
+          "enemy_slot_2": [
+            5.1087,
+            1.77,
+            1.4956
+          ],
+          "enemy_slot_3": [
+            4.1087,
+            1.77,
+            0.4456
+          ],
+          "enemy_slot_4": [
+            5.1087,
+            1.77,
+            -0.6044
+          ],
+          "party_slot_1": [
+            -4.6913,
+            1.77,
+            2.5456
+          ],
+          "party_slot_2": [
+            -5.6913,
+            1.77,
+            1.4956
+          ],
+          "party_slot_3": [
+            -4.6913,
+            1.77,
+            0.4456
+          ],
+          "party_slot_4": [
+            -5.6913,
+            1.77,
+            -0.6044
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            -0.2913,
+            2.87,
+            0.8475
+          ],
+          "centre_stage": [
+            -0.2913,
+            1.77,
+            0.8475
+          ],
+          "enemy_slot_1": [
+            4.1087,
+            1.77,
+            2.4475
+          ],
+          "enemy_slot_2": [
+            5.1087,
+            1.77,
+            1.3975
+          ],
+          "enemy_slot_3": [
+            4.1087,
+            1.77,
+            0.3475
+          ],
+          "enemy_slot_4": [
+            5.1087,
+            1.77,
+            -0.7025
+          ],
+          "party_slot_1": [
+            -4.6913,
+            1.77,
+            2.4475
+          ],
+          "party_slot_2": [
+            -5.6913,
+            1.77,
+            1.3975
+          ],
+          "party_slot_3": [
+            -4.6913,
+            1.77,
+            0.3475
+          ],
+          "party_slot_4": [
+            -5.6913,
+            1.77,
+            -0.7025
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_Deck_SmugglerRunner": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 540
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 368
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.851
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.851
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.451
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.401
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.351
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.699
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.451
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.401
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.351
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.699
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.7618
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.7618
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.3618
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3118
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.2618
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7882
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.3618
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3118
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.2618
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7882
+          ]
+        }
+      },
+      "default_faction": "Syndicate"
+    },
+    "SM_Env_Deck_Mirage": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 592
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 396
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.3775
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.3775
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.9775
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.9275
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.8775
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.1725
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.9775
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.9275
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.8775
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.1725
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.233
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.233
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.833
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.783
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.733
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.317
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.833
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.783
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.733
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.317
+          ]
+        }
+      },
+      "default_faction": "Obsidian"
+    },
+    "SM_Env_Deck_Bastion": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 548
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 248
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9879
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9879
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5879
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5379
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4879
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5621
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5879
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5379
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4879
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5621
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8853
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8853
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4853
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4353
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3853
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6647
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4853
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4353
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3853
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6647
+          ]
+        }
+      },
+      "default_faction": "Warden"
+    },
+    "SM_Env_Deck_TartarusAloft": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 592
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 360
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.205
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.205
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.805
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.755
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.295
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.345
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.805
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.755
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.295
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.345
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.205
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.205
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.805
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.755
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.295
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.345
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.805
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.755
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.295
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.345
+          ]
+        }
+      },
+      "default_faction": "Warden"
+    },
+    "SM_Env_Deck_ArmadaCorvette": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 488
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 332
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9956
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9956
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5956
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5456
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4956
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5544
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5956
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5456
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4956
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5544
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8975
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8975
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4975
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4475
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3975
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6525
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4975
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4475
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3975
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6525
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_Deck_ArmadaFrigate": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 572
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 402
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9929
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9929
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5929
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5429
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4929
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5571
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5929
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5429
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4929
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5571
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8903
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8903
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4903
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4403
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3903
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6597
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4903
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4403
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3903
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6597
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_Deck_AssaultGlider": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 300
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 236
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.2552
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.2552
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.8552
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.8052
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.7552
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.2948
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.8552
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.8052
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.7552
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.2948
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.2552
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.2552
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.8552
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.8052
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.7552
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.2948
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.8552
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.8052
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.7552
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.2948
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_Deck_Tidebreaker": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 456
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 308
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8956
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8956
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4956
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4456
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3956
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6544
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4956
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4456
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3956
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6544
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.7975
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.7975
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.3975
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3475
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.2975
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7525
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.3975
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3475
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.2975
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7525
+          ]
+        }
+      },
+      "default_faction": "Azure"
+    },
+    "SM_Env_Deck_TempestSpire": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 1028
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 388
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0929
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0929
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6929
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.6429
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5929
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.4571
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6929
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.6429
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5929
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.4571
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9903
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9903
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5903
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5403
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4903
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5597
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5903
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5403
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4903
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5597
+          ]
+        }
+      },
+      "default_faction": "Sorcerer"
+    },
+    "SM_Env_Deck_Earthshaker": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 444
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 324
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.61
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.61
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.21
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.16
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.11
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.94
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.21
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.16
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.11
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.94
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.5657
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.5657
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.1657
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.1157
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.0657
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.9843
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.1657
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.1157
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.0657
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.9843
+          ]
+        }
+      },
+      "default_faction": "Emerald"
+    },
+    "SM_Env_Deck_InfernoForge": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 576
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 356
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0902
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0902
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6902
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.6402
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5902
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.4598
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6902
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.6402
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5902
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.4598
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9832
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9832
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5832
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5332
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4832
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5668
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5832
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5332
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4832
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5668
+          ]
+        }
+      },
+      "default_faction": "Obsidian"
+    },
+    "SM_Env_Deck_ZephyrLotus": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 500
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 388
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.521
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.521
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            3.121
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            2.071
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            1.021
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.029
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            3.121
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            2.071
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            1.021
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.029
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.521
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.521
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            3.121
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            2.071
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            1.021
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.029
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            3.121
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            2.071
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            1.021
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.029
+          ]
+        }
+      },
+      "default_faction": "Nomad"
+    },
+    "SM_Env_Deck_GlacierFang": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 446
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 330
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0992
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0992
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6992
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.6492
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5992
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.4508
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6992
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.6492
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5992
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.4508
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9475
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9475
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5475
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4975
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4475
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6025
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5475
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4975
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4475
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6025
+          ]
+        }
+      },
+      "default_faction": "Azure"
+    },
+    "SM_Env_Deck_StarlightCruiser": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 628
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 432
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            3.9986,
+            0.075
+          ],
+          "centre_stage": [
+            0.0,
+            2.8986,
+            0.075
+          ],
+          "enemy_slot_1": [
+            4.4,
+            2.8986,
+            1.675
+          ],
+          "enemy_slot_2": [
+            5.4,
+            2.8986,
+            0.625
+          ],
+          "enemy_slot_3": [
+            4.4,
+            2.8986,
+            -0.425
+          ],
+          "enemy_slot_4": [
+            5.4,
+            2.8986,
+            -1.475
+          ],
+          "party_slot_1": [
+            -4.4,
+            2.8986,
+            1.675
+          ],
+          "party_slot_2": [
+            -5.4,
+            2.8986,
+            0.625
+          ],
+          "party_slot_3": [
+            -4.4,
+            2.8986,
+            -0.425
+          ],
+          "party_slot_4": [
+            -5.4,
+            2.8986,
+            -1.475
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            4.14,
+            0.075
+          ],
+          "centre_stage": [
+            0.0,
+            3.04,
+            0.075
+          ],
+          "enemy_slot_1": [
+            4.4,
+            3.04,
+            1.675
+          ],
+          "enemy_slot_2": [
+            5.4,
+            3.04,
+            0.625
+          ],
+          "enemy_slot_3": [
+            4.4,
+            3.04,
+            -0.425
+          ],
+          "enemy_slot_4": [
+            5.4,
+            3.04,
+            -1.475
+          ],
+          "party_slot_1": [
+            -4.4,
+            3.04,
+            1.675
+          ],
+          "party_slot_2": [
+            -5.4,
+            3.04,
+            0.625
+          ],
+          "party_slot_3": [
+            -4.4,
+            3.04,
+            -0.425
+          ],
+          "party_slot_4": [
+            -5.4,
+            3.04,
+            -1.475
+          ]
+        }
+      },
+      "default_faction": "Syndicate"
+    },
+    "SM_Env_Deck_NebulaSaucer": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 648
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 376
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.895
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.895
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            3.495
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            2.445
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            1.395
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            0.345
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            3.495
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            2.445
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            1.395
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            0.345
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.895
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.895
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            3.495
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            2.445
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            1.395
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            0.345
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            3.495
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            2.445
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            1.395
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            0.345
+          ]
+        }
+      },
+      "default_faction": "Sorcerer"
+    },
+    "SM_Env_Deck_VoidInterceptor": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 360
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 288
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.7572
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.7572
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.3572
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3072
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.2572
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7928
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.3572
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3072
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.2572
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7928
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.7572
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.7572
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.3572
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3072
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.2572
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7928
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.3572
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3072
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.2572
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7928
+          ]
+        }
+      },
+      "default_faction": "Shadow"
+    },
+    "SM_Env_Deck_OrbitalCarrier": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 288
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 240
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.6
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.55
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.5
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.55
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.6
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.55
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.5
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.55
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.6
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.55
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.5
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.55
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.6
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.55
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.5
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.55
+          ]
+        }
+      },
+      "default_faction": "Warden"
+    },
+    "SM_Env_Deck_PlasmaLancer": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 660
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 376
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8108
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8108
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4108
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3608
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3108
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7392
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4108
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3608
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3108
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7392
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8108
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8108
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4108
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3608
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3108
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7392
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4108
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3608
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3108
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7392
+          ]
+        }
+      },
+      "default_faction": "Syndicate"
+    },
+    "SM_Env_Deck_SolarArk": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 580
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 356
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.075
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.075
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.675
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.625
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.575
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.475
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.675
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.625
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.575
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.475
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8915
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8915
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4915
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4415
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3915
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6585
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4915
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4415
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3915
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6585
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_Deck_SteelDreadnought": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 548
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 392
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.085
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.085
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.685
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.635
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.415
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.465
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.685
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.635
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.415
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.465
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.08
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.08
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.68
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.63
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.42
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.47
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.68
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.63
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.42
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.47
+          ]
+        }
+      },
+      "default_faction": "Warden"
+    },
+    "SM_Env_Deck_AegisDestroyer": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 372
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 302
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.105
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.105
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.705
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.655
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.395
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.445
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.705
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.655
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.395
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.445
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.105
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.105
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.705
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.655
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.395
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.445
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.705
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.655
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.395
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.445
+          ]
+        }
+      },
+      "default_faction": "Syndicate"
+    },
+    "SM_Env_Deck_Delphinus": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 544
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 412
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.4672
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.4672
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.0672
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.0172
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.0328
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.0828
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.0672
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.0172
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.0328
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.0828
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.4672
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.4672
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.0672
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.0172
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.0328
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.0828
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.0672
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.0172
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.0328
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.0828
+          ]
+        }
+      },
+      "default_faction": "Azure"
+    },
+    "SM_Env_Deck_SkySubmarine": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 416
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 324
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.03
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.03
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.63
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.58
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.47
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.52
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.63
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.58
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.47
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.52
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.03
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.03
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.63
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.58
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.47
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.52
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.63
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.58
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.47
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.52
+          ]
+        }
+      },
+      "default_faction": "Obsidian"
+    },
+    "SM_Env_Deck_FleetCarrier": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 332
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 276
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.6
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.55
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.5
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.55
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.6
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.55
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.5
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.55
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.6
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.55
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.5
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.55
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.6
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.55
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.5
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.55
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_Deck_HeavyCruiser": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 564
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 352
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0429
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0429
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6429
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5929
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5429
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5071
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6429
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5929
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5429
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5071
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9403
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9403
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5403
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4903
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4403
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6097
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5403
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4903
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4403
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6097
+          ]
+        }
+      },
+      "default_faction": "Warden"
+    },
+    "SM_Env_Deck_GunshipMonitor": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 592
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 418
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.3975
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.3975
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.9975
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.9475
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.1025
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.1525
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.9975
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.9475
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.1025
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.1525
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.3538
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.3538
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            1.9538
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            0.9038
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            -0.1462
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -1.1962
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            1.9538
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            0.9038
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            -0.1462
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -1.1962
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_Deck_ClockworkSovereign": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 816
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 552
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0721
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0721
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6721
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.6221
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5721
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.4779
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6721
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.6221
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5721
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.4779
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9454
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9454
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5454
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4954
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4454
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6046
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5454
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4954
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4454
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6046
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_Deck_SkyNautilus": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 552
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 372
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            -0.0138,
+            2.87,
+            0.5863
+          ],
+          "centre_stage": [
+            -0.0138,
+            1.77,
+            0.5863
+          ],
+          "enemy_slot_1": [
+            4.3862,
+            1.77,
+            2.1863
+          ],
+          "enemy_slot_2": [
+            5.3862,
+            1.77,
+            1.1363
+          ],
+          "enemy_slot_3": [
+            4.3862,
+            1.77,
+            0.0863
+          ],
+          "enemy_slot_4": [
+            5.3862,
+            1.77,
+            -0.9637
+          ],
+          "party_slot_1": [
+            -4.4138,
+            1.77,
+            2.1863
+          ],
+          "party_slot_2": [
+            -5.4138,
+            1.77,
+            1.1363
+          ],
+          "party_slot_3": [
+            -4.4138,
+            1.77,
+            0.0863
+          ],
+          "party_slot_4": [
+            -5.4138,
+            1.77,
+            -0.9637
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            -0.0138,
+            2.87,
+            0.5863
+          ],
+          "centre_stage": [
+            -0.0138,
+            1.77,
+            0.5863
+          ],
+          "enemy_slot_1": [
+            4.3862,
+            1.77,
+            2.1863
+          ],
+          "enemy_slot_2": [
+            5.3862,
+            1.77,
+            1.1363
+          ],
+          "enemy_slot_3": [
+            4.3862,
+            1.77,
+            0.0863
+          ],
+          "enemy_slot_4": [
+            5.3862,
+            1.77,
+            -0.9637
+          ],
+          "party_slot_1": [
+            -4.4138,
+            1.77,
+            2.1863
+          ],
+          "party_slot_2": [
+            -5.4138,
+            1.77,
+            1.1363
+          ],
+          "party_slot_3": [
+            -4.4138,
+            1.77,
+            0.0863
+          ],
+          "party_slot_4": [
+            -5.4138,
+            1.77,
+            -0.9637
+          ]
+        }
+      },
+      "default_faction": "Nomad"
+    },
+    "SM_Env_Deck_BoneRevenant": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 658
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 432
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9483
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9483
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5483
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4983
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4483
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6017
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5483
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4983
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4483
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6017
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8546
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8546
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4546
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4046
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3546
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6954
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4546
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4046
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3546
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6954
+          ]
+        }
+      },
+      "default_faction": "Sorcerer"
+    },
+    "SM_Env_Deck_CrystalSanctum": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 524
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 382
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.165
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.165
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.765
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.715
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.665
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.385
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.765
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.715
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.665
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.385
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.165
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.165
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.765
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.715
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.665
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.385
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.765
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.715
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.665
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.385
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_Deck_DragonJunker": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 584
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 420
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.951
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.951
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.551
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.501
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.451
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.599
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.551
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.501
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.451
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.599
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8618
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8618
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4618
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4118
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3618
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6882
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4618
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4118
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3618
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6882
+          ]
+        }
+      },
+      "default_faction": "Crimson"
+    },
+    "SM_Env_Deck_BeetleScarab": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 352
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 280
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8061
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8061
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4061
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3561
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3061
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7439
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4061
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3561
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3061
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7439
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8061
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8061
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4061
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3561
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3061
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7439
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4061
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3561
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3061
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7439
+          ]
+        }
+      },
+      "default_faction": "Emerald"
+    },
+    "SM_Env_Deck_GyroCopter": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 612
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 450
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9012
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9012
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5012
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4512
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4012
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6488
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5012
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4512
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4012
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6488
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8076
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8076
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4076
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3576
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3076
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7424
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4076
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3576
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3076
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7424
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_Deck_WhalerHarpooner": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 508
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 348
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9456
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9456
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5456
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4956
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4456
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6044
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5456
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4956
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4456
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6044
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8475
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8475
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4475
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3975
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3475
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7025
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4475
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3975
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3475
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7025
+          ]
+        }
+      },
+      "default_faction": "Bosun"
+    },
+    "SM_Env_Deck_LuxuryYacht": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 468
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 296
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0429
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0429
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6429
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5929
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5429
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5071
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6429
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5929
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5429
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5071
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9403
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9403
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5403
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4903
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4403
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6097
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5403
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4903
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4403
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6097
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_Deck_ShadowStalker": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 268
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 220
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.7559
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.7559
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.3559
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3059
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.2559
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7941
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.3559
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3059
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.2559
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7941
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.7559
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.7559
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.3559
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.3059
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.2559
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.7941
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.3559
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.3059
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.2559
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.7941
+          ]
+        }
+      },
+      "default_faction": "Shadow"
+    },
+    "SM_Env_Deck_PowderKeg": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 636
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 400
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.0902
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.0902
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.6902
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.6402
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.5902
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.4598
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.6902
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.6402
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.5902
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.4598
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9832
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9832
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5832
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5332
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4832
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5668
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5832
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5332
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4832
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5668
+          ]
+        }
+      },
+      "default_faction": "Crimson"
+    },
+    "SM_Env_Deck_CloudTrain": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 792
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 456
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.9956
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.9956
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.5956
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.5456
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.4956
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.5544
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.5956
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.5456
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.4956
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.5544
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            0.8975
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            0.8975
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.4975
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.4475
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.3975
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.6525
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.4975
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.4475
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.3975
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.6525
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_Deck_Sporehaven": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 866
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 465
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.4199
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.4199
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            3.0199
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.9699
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.9199
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.1301
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            3.0199
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.9699
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.9199
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.1301
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.87,
+            1.2286
+          ],
+          "centre_stage": [
+            0.0,
+            1.77,
+            1.2286
+          ],
+          "enemy_slot_1": [
+            4.4,
+            1.77,
+            2.8286
+          ],
+          "enemy_slot_2": [
+            5.4,
+            1.77,
+            1.7786
+          ],
+          "enemy_slot_3": [
+            4.4,
+            1.77,
+            0.7286
+          ],
+          "enemy_slot_4": [
+            5.4,
+            1.77,
+            -0.3214
+          ],
+          "party_slot_1": [
+            -4.4,
+            1.77,
+            2.8286
+          ],
+          "party_slot_2": [
+            -5.4,
+            1.77,
+            1.7786
+          ],
+          "party_slot_3": [
+            -4.4,
+            1.77,
+            0.7286
+          ],
+          "party_slot_4": [
+            -5.4,
+            1.77,
+            -0.3214
+          ]
+        }
+      },
+      "default_faction": "Gnome"
+    },
+    "SM_Env_Cloud_CumulusTower": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 684
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 182
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_FlatStratus": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 556
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 162
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_WispyCirrus": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 216
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 112
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_AnvilStorm": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 480
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 208
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_ArchBridge": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 380
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 186
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_ClusterPuffs": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 364
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 130
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_SpiralVortex": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 272
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 108
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_ShelfBank": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 364
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 130
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_LenticularCap": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 492
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 276
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_Cloud_TwinPlume": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 192
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 108
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_FreeSkiesPondIsle": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 774
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 328
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            -0.1736,
+            10.487,
+            0.8328
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            -0.5323,
+            10.487,
+            -0.1115
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesLagoonAtoll": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 882
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 460
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            -1.3605,
+            10.109,
+            -0.0787
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            -1.9948,
+            10.109,
+            0.0075
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesCraterLake": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 744
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 368
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            0.1231,
+            11.21,
+            1.0444
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            -0.1946,
+            11.21,
+            0.4617
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesMarbleBasin": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 708
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 352
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            2.2775,
+            11.898,
+            -0.4015
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            2.3314,
+            11.898,
+            -0.5508
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_FreeSkiesTerracePools": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 658
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 354
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            2.3934,
+            10.909,
+            1.1166
+          ],
+          "waterfall_source": [
+            11.4434,
+            11.009,
+            1.1166
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            2.4971,
+            10.909,
+            0.1155
+          ],
+          "waterfall_source": [
+            11.5471,
+            11.009,
+            0.1155
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesWaterfallMesa": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 558
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 288
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "waterfall_source": [
+            9.7215,
+            14.581,
+            0.4768
+          ]
+        },
+        "LQ": {
+          "waterfall_source": [
+            9.1088,
+            14.581,
+            0.3215
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesAqueductSpire": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 296
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 216
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "waterfall_source": [
+            8.1372,
+            19.31,
+            0.3251
+          ]
+        },
+        "LQ": {
+          "waterfall_source": [
+            7.6275,
+            19.31,
+            0.2377
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_FreeSkiesTwinPeakCascade": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 428
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 264
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "waterfall_source": [
+            8.9312,
+            13.092,
+            0.1558
+          ]
+        },
+        "LQ": {
+          "waterfall_source": [
+            8.9833,
+            13.092,
+            0.8662
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesStormSpillCrag": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 428
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 264
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "waterfall_source": [
+            9.1431,
+            14.27,
+            1.5393
+          ]
+        },
+        "LQ": {
+          "waterfall_source": [
+            8.5779,
+            14.27,
+            -0.9538
+          ]
+        }
+      },
+      "default_faction": "Obsidian"
+    },
+    "SM_Env_FreeSkiesNaturalArch": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 414
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 202
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_FreeSkiesNeedleSpire": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 342
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 142
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_FreeSkiesCrystalCluster": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 424
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 204
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Azure"
+    },
+    "SM_Env_FreeSkiesScrapHulk": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 252
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 172
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_FreeSkiesWindmillButte": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 504
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 288
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Crimson"
+    },
+    "SM_Env_FreeSkiesObeliskSanctum": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 358
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 310
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_FreeSkiesLShapeIsle": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 390
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 228
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            3.8298,
+            11.7011,
+            -3.8444
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            4.4074,
+            11.5107,
+            -4.374
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesCShapeAtoll": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 476
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 224
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            -4.3555,
+            11.7869,
+            0.1768
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            -4.1175,
+            11.6508,
+            0.1181
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesSShapeRidge": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 300
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 210
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "waterfall_source": [
+            11.0766,
+            12.264,
+            -2.0878
+          ]
+        },
+        "LQ": {
+          "waterfall_source": [
+            11.0626,
+            12.4053,
+            -2.072
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesRingAtoll": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 384
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 168
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_FreeSkiesTwinBridgeIsle": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 368
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 276
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_FreeSkiesTShapeBastion": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 196
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 196
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_FreeSkiesTabletopMesa": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 526
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 378
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "waterfall_source": [
+            10.0177,
+            11.12,
+            -0.4698
+          ]
+        },
+        "LQ": {
+          "waterfall_source": [
+            8.9218,
+            11.12,
+            -0.3911
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesOverhangShelf": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 94
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 82
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "waterfall_source": [
+            9.4114,
+            16.15,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "waterfall_source": [
+            9.2826,
+            16.15,
+            -0.0
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesSteppedCascade": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 492
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 438
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            5.7345,
+            9.3,
+            -0.0108
+          ],
+          "waterfall_source": [
+            10.8345,
+            9.32,
+            -0.0108
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            5.7345,
+            9.3,
+            -0.0108
+          ],
+          "waterfall_source": [
+            10.8345,
+            9.32,
+            -0.0108
+          ]
+        }
+      }
+    },
+    "SM_Env_FreeSkiesArchipelagoCluster": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 510
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 344
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      }
+    },
+    "SM_Env_FreeSkiesCrossSanctum": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 328
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 292
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "pond_center": [
+            -0.0003,
+            11.938,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "pond_center": [
+            -0.0003,
+            11.938,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_FreeSkiesForkedScrapyard": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 116
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 116
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_FreeSkiesShatteredJaws": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 248
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 200
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Obsidian"
+    },
+    "SM_Env_FreeSkiesFloatingRibs": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 324
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 212
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_FreeSkiesSkyPagodaSteps": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 400
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 400
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "waterfall_source": [
+            7.893,
+            17.62,
+            -0.6116
+          ]
+        },
+        "LQ": {
+          "waterfall_source": [
+            7.893,
+            17.62,
+            -0.6116
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
     "SK_PirateCaptain": {
       "variants": {
         "HQ": {
@@ -38056,11 +46202,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 2992
+          "tris": 3088
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 952
+          "tris": 984
         }
       },
       "sockets": {
@@ -38127,11 +46273,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 3252
+          "tris": 3348
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 908
+          "tris": 940
         }
       },
       "sockets": {
@@ -38198,11 +46344,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 3924
+          "tris": 3278
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 1234
+          "tris": 992
         }
       },
       "sockets": {
@@ -38210,34 +46356,34 @@
           "chest_centre": [
             0.0,
             1.2,
-            -0.0089
+            0.0845
           ],
           "head_top": [
             0.0,
             1.85,
-            -0.0089
+            0.0845
           ],
           "portrait_look_at": [
             0.0,
             1.56,
-            -0.0089
+            0.0845
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.2,
-            0.0291
+            0.0712
           ],
           "head_top": [
             0.0,
             1.85,
-            0.0291
+            0.0712
           ],
           "portrait_look_at": [
             0.0,
             1.56,
-            0.0291
+            0.0712
           ]
         }
       },
@@ -40122,50 +48268,99 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 2540
+          "tris": 3684
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 944
+          "tris": 1324
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            -0.0111,
+            1.98,
+            -0.0137
+          ],
+          "head_top": [
+            -0.0111,
+            3.0525,
+            -0.0137
+          ],
+          "portrait_look_at": [
+            -0.0111,
+            2.574,
+            -0.0137
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            -0.0208,
+            1.98,
+            0.0156
+          ],
+          "head_top": [
+            -0.0208,
+            3.0525,
+            0.0156
+          ],
+          "portrait_look_at": [
+            -0.0208,
+            2.574,
+            0.0156
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SK_Rue": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3432
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1048
         }
       },
       "sockets": {
         "HQ": {
           "chest_centre": [
             0.0,
-            1.368,
-            0.0782
+            0.624,
+            0.0005
           ],
           "head_top": [
             0.0,
-            2.109,
-            0.0782
+            0.962,
+            0.0005
           ],
           "portrait_look_at": [
             0.0,
-            1.7784,
-            0.0782
+            0.8112,
+            0.0005
           ]
         },
         "LQ": {
           "chest_centre": [
-            0.0016,
-            1.368,
-            0.0526
+            0.0,
+            0.624,
+            -0.0
           ],
           "head_top": [
-            0.0016,
-            2.109,
-            0.0526
+            0.0,
+            0.962,
+            -0.0
           ],
           "portrait_look_at": [
-            0.0016,
-            1.7784,
-            0.0526
+            0.0,
+            0.8112,
+            -0.0
           ]
         }
       },
-      "default_faction": "Gilded"
+      "default_faction": "Gnome"
     },
     "SK_RookArmada": {
       "variants": {
@@ -41752,6 +49947,388 @@
         }
       },
       "default_faction": "Scrap"
+    },
+    "SK_RueGilded": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2928
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 812
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            0.624,
+            -0.0
+          ],
+          "head_top": [
+            0.0,
+            0.962,
+            -0.0
+          ],
+          "portrait_look_at": [
+            0.0,
+            0.8112,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            0.624,
+            -0.0
+          ],
+          "head_top": [
+            0.0,
+            0.962,
+            -0.0
+          ],
+          "portrait_look_at": [
+            0.0,
+            0.8112,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Gnome"
+    },
+    "SK_RueWarden": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3006
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 884
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            0.624,
+            0.0355
+          ],
+          "head_top": [
+            0.0,
+            0.962,
+            0.0355
+          ],
+          "portrait_look_at": [
+            0.0,
+            0.8112,
+            0.0355
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            0.624,
+            0.022
+          ],
+          "head_top": [
+            0.0,
+            0.962,
+            0.022
+          ],
+          "portrait_look_at": [
+            0.0,
+            0.8112,
+            0.022
+          ]
+        }
+      },
+      "default_faction": "Gnome"
+    },
+    "SK_VaneKnight": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2556
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 782
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.2,
+            0.0695
+          ],
+          "head_top": [
+            0.0,
+            1.85,
+            0.0695
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.56,
+            0.0695
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.2,
+            0.0495
+          ],
+          "head_top": [
+            0.0,
+            1.85,
+            0.0495
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.56,
+            0.0495
+          ]
+        }
+      },
+      "default_faction": "Gilded",
+      "extra_clips": {
+        "SlashCombo": {
+          "loop": false,
+          "frames": 46,
+          "seconds": 1.917
+        },
+        "SwordThrow": {
+          "loop": false,
+          "frames": 26,
+          "seconds": 1.083
+        },
+        "OverheadSlash": {
+          "loop": false,
+          "frames": 36,
+          "seconds": 1.5
+        },
+        "DiveRoll": {
+          "loop": false,
+          "frames": 32,
+          "seconds": 1.333
+        }
+      }
+    },
+    "SK_VaneThief": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2618
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 892
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.2,
+            0.0845
+          ],
+          "head_top": [
+            0.0,
+            1.85,
+            0.0845
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.56,
+            0.0845
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.2,
+            0.0796
+          ],
+          "head_top": [
+            0.0,
+            1.85,
+            0.0796
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.56,
+            0.0796
+          ]
+        }
+      },
+      "default_faction": "Obsidian",
+      "extra_clips": {
+        "SlashCombo": {
+          "loop": false,
+          "frames": 46,
+          "seconds": 1.917
+        },
+        "SwordThrow": {
+          "loop": false,
+          "frames": 26,
+          "seconds": 1.083
+        },
+        "OverheadSlash": {
+          "loop": false,
+          "frames": 36,
+          "seconds": 1.5
+        },
+        "DiveRoll": {
+          "loop": false,
+          "frames": 32,
+          "seconds": 1.333
+        }
+      }
+    },
+    "SK_VaneCowboy": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3200
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1134
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.2,
+            -0.0089
+          ],
+          "head_top": [
+            0.0,
+            1.85,
+            -0.0089
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.56,
+            -0.0089
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.2,
+            0.0291
+          ],
+          "head_top": [
+            0.0,
+            1.85,
+            0.0291
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.56,
+            0.0291
+          ]
+        }
+      },
+      "default_faction": "Crimson",
+      "extra_clips": {
+        "SlashCombo": {
+          "loop": false,
+          "frames": 46,
+          "seconds": 1.917
+        },
+        "SwordThrow": {
+          "loop": false,
+          "frames": 26,
+          "seconds": 1.083
+        },
+        "OverheadSlash": {
+          "loop": false,
+          "frames": 36,
+          "seconds": 1.5
+        },
+        "DiveRoll": {
+          "loop": false,
+          "frames": 32,
+          "seconds": 1.333
+        }
+      }
+    },
+    "SK_VaneWarlord": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2758
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 832
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.2,
+            0.0685
+          ],
+          "head_top": [
+            0.0,
+            1.85,
+            0.0685
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.56,
+            0.0685
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.2,
+            0.0485
+          ],
+          "head_top": [
+            0.0,
+            1.85,
+            0.0485
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.56,
+            0.0485
+          ]
+        }
+      },
+      "default_faction": "Obsidian",
+      "extra_clips": {
+        "SlashCombo": {
+          "loop": false,
+          "frames": 46,
+          "seconds": 1.917
+        },
+        "SwordThrow": {
+          "loop": false,
+          "frames": 26,
+          "seconds": 1.083
+        },
+        "OverheadSlash": {
+          "loop": false,
+          "frames": 36,
+          "seconds": 1.5
+        },
+        "DiveRoll": {
+          "loop": false,
+          "frames": 32,
+          "seconds": 1.333
+        }
+      }
     },
     "SK_Cinder": {
       "variants": {

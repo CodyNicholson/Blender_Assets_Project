@@ -108,6 +108,8 @@ FACTIONS = {
     "Bosun": {"faction_a": (52, 62, 118), "faction_b": (232, 226, 206), "faction_c": (58, 58, 64)},
     # Sable: a dark grey coat, pewter buttons and beads, and crimson for her scar and the blood on her blade.
     "Shadow": {"faction_a": (66, 68, 78), "faction_b": (150, 154, 162), "faction_c": (172, 30, 40)},
+    # Rue: pale sage-green gnome skin, plum utility belt, quilted mahogany-rust bodice.
+    "Gnome": {"faction_a": (188, 212, 168), "faction_b": (112, 68, 128), "faction_c": (138, 64, 52)},
 }
 
 SWATCH_INDEX = {name: i for i, (name, _, _) in enumerate(SWATCHES)}

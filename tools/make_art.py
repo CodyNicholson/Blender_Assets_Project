@@ -30,8 +30,13 @@ def main():
             sys.exit(f"[art] add these to fx_catalog.MODEL_ICONS first: {unknown or 'no names given'}")
         written = fx_icons.generate_model_icons(tempfile.mkdtemp(prefix="icons_"), names)
     elif kind == "glyphs":
+        import fx_catalog
         import fx_icons
-        written = fx_icons.generate_glyphs()
+        if names:
+            unknown = [n for n in names if n not in fx_catalog.GLYPH_ICONS]
+            if unknown:
+                sys.exit(f"[art] unknown glyph icon(s): {unknown}")
+        written = fx_icons.generate_glyphs(names or None)
     elif kind == "portraits":
         import portraits
         written = portraits.render_all(names or None)

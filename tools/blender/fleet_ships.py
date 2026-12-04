@@ -1615,6 +1615,178 @@ def cloud_train(mb, hq):
     mb.socket("helm", (0, y_of(0.72), deck_z + 2.0))
 
 
+def _mushroom(mb, cx, cy, base_z, stem_h, cap_r, cap_h, cap_col, hq, spots=True,
+              stem_col="canvas", gill_col="parchment", spot_col="canvas", lean_x=0.0, lean_y=0.0):
+    """Builds an organic gnome toadstool with tapered stem, pale under-gills, domed cap, and optional spots."""
+    stem_top_x = cx + lean_x * stem_h * 0.45
+    stem_top_y = cy + lean_y * stem_h * 0.45
+    stem_top_z = base_z + stem_h
+    stem_sides = _q(hq, 8, 5)
+    cap_sides = _q(hq, 12, 7)
+
+    # Flared stem anchored slightly into the base
+    mb.path(
+        [
+            (cx, cy, base_z - 0.15),
+            (cx + lean_x * stem_h * 0.2, cy + lean_y * stem_h * 0.2, base_z + stem_h * 0.5),
+            (stem_top_x, stem_top_y, stem_top_z + cap_h * 0.18),
+        ],
+        [cap_r * 0.34, cap_r * 0.24, cap_r * 0.28],
+        stem_sides,
+        stem_col,
+        smooth=hq,
+    )
+
+    with mb.xf(Matrix.Translation((stem_top_x, stem_top_y, stem_top_z))):
+        # Pale ribbed gill underside
+        mb.lathe(
+            [(cap_r * 0.98, 0.0), (cap_r * 0.22, cap_h * 0.18)],
+            cap_sides,
+            gill_col,
+            smooth=False,
+            caps=(False, False),
+        )
+        # Curved mushroom cap dome
+        profile = [
+            (cap_r, 0.0),
+            (cap_r * 0.96, cap_h * 0.28),
+            (cap_r * 0.72, cap_h * 0.68),
+            (cap_r * 0.36, cap_h * 0.94),
+            (0.0, cap_h),
+        ] if hq else [
+            (cap_r, 0.0),
+            (cap_r * 0.76, cap_h * 0.62),
+            (0.0, cap_h),
+        ]
+        mb.lathe(profile, cap_sides, cap_col, smooth=hq, caps=(False, True))
+
+        if spots:
+            ring_spots = _q(hq, 7, 4)
+            spot_r = cap_r * (0.14 if hq else 0.17)
+            for j in range(ring_spots):
+                a = 2.0 * math.pi * j / ring_sides_divisor(ring_spots)
+                r_at = cap_r * 0.72
+                sx = r_at * math.cos(a)
+                sy = r_at * math.sin(a)
+                sz = cap_h * 0.66
+                mb.sphere((sx, sy, sz), (spot_r, spot_r, spot_r * 0.55), _q(hq, 5, 4), 3, spot_col, smooth=False)
+            if hq:
+                mb.sphere((cap_r * 0.25, -cap_r * 0.28, cap_h * 0.92), (spot_r * 0.9, spot_r * 0.9, spot_r * 0.45), 5, 3, spot_col, smooth=False)
+                mb.sphere((-cap_r * 0.32, cap_r * 0.18, cap_h * 0.90), (spot_r * 0.85, spot_r * 0.85, spot_r * 0.45), 5, 3, spot_col, smooth=False)
+
+
+def ring_sides_divisor(n):
+    return max(1, n)
+
+
+def sporehaven(mb, hq):
+    """31. Rue's Unique Ship: Colossal living-oak & woven-wicker gnome druid ark crowned with a giant spotted toadstool canopy, terraced moss gardens, and apothecary cottage."""
+    length, half, deck_z = 26.5, 4.6, 4.2
+    y_of = lambda t: -length / 2 + t * length
+
+    # Rich rounded wooden & wicker-woven druid ark hull with mossy upper terraces and plum gunwale sash.
+    stations, width_fn = _hull_stations(
+        length, half, deck_z, _q(hq, 12, 6),
+        bow_t=0.34, stern_t=0.72, stern_taper=0.22,
+        keel_bow=0.42, keel_stern=0.30, sheer_bow=0.24, sheer_stern=0.28,
+    )
+    paints = {0: "wood_dark", 1: "wood_mid", 2: "rope", 3: "faction_b", 4: "grass_dark"} if hq else {0: "wood_dark", 1: "wood_mid", 2: "grass_dark"}
+    shell(mb, stations, _q(hq, 5, 3), lambda r: paints[r], power=0.62, tumble=0.14, deck_color="grass")
+
+    # Gnarled living-oak root boughs cradling the underside of the hull like an ancient sky-grove.
+    for sign in (1, -1):
+        mb.path(
+            [(sign * 1.1, y_of(0.18), 1.4), (sign * 2.4, y_of(0.45), 0.2), (sign * 1.4, y_of(0.82), 1.2)],
+            [0.36, 0.52, 0.32],
+            _q(hq, 5, 4),
+            "wood_dark",
+        )
+
+    # Rue's Giant Shepherd-Crook Staff Bowsprit with hanging glowing brass bell-lantern, holly leaves, and berries.
+    bow_y = y_of(0.0)
+    mb.path(
+        [
+            (0.0, bow_y + 1.2, deck_z - 0.1),
+            (0.0, bow_y - 2.2, deck_z + 1.1),
+            (0.0, bow_y - 4.4, deck_z + 2.5),
+            (0.0, bow_y - 5.2, deck_z + 3.6),
+            (0.0, bow_y - 4.3, deck_z + 4.3),
+            (0.0, bow_y - 3.6, deck_z + 3.8),
+        ],
+        [0.44, 0.34, 0.28, 0.24, 0.20, 0.14],
+        _q(hq, 6, 4),
+        "wood_mid",
+    )
+    # Hanging brass bell & warm lantern beneath the shepherd's crook
+    hook_y, hook_z = bow_y - 4.2, deck_z + 4.0
+    mb.tube((0.0, hook_y, hook_z), (0.0, hook_y, hook_z - 1.35), 0.06, sides=4, color="rope")
+    mb.sphere((0.0, hook_y, hook_z - 1.48), (0.34, 0.34, 0.42), _q(hq, 6, 4), 4, "brass", smooth=False)
+    mb.sphere((0.0, hook_y, hook_z - 1.65), 0.24, _q(hq, 6, 4), 3, "lamp")
+    # Holly leaves & berries tucked on the crook bowsprit
+    for side_x in (0.36, -0.36):
+        mb.plate(
+            [(0.0, bow_y - 3.6, deck_z + 2.2), (side_x * 1.8, bow_y - 3.8, deck_z + 3.1), (side_x * 0.7, bow_y - 3.0, deck_z + 2.6)],
+            0.09,
+            "grass_dark",
+        )
+    mb.sphere((0.18, bow_y - 3.9, deck_z + 2.7), 0.18, 5, 3, "gem_red", smooth=False)
+    mb.sphere((-0.18, bow_y - 3.8, deck_z + 2.6), 0.16, 5, 3, "gem_red", smooth=False)
+    mb.socket("ram_tip", (0.0, bow_y - 5.2, deck_z + 3.4))
+    mb.socket("muzzle_F0", (0.0, bow_y - 5.2, deck_z + 3.4))
+
+    # Colossal Midship Spotted Toadstool Mushroom Canopy (Rue's iconic centerpiece replacing a canvas gasbag).
+    env_z = deck_z + 8.6
+    _mushroom(mb, 0.0, y_of(0.45), deck_z - 0.1, 4.9, 6.4, 3.8, "gem_red", hq, spots=True, stem_col="canvas", gill_col="parchment", spot_col="canvas")
+
+    # Twin flanking terracotta & bioluminescent druid mushrooms rising beside the main stalk.
+    _mushroom(mb, 2.7, y_of(0.32), deck_z - 0.1, 2.6, 2.2, 1.5, "wood_red", hq, spots=hq, lean_x=0.35, lean_y=-0.15)
+    _mushroom(mb, -2.7, y_of(0.34), deck_z - 0.1, 2.3, 2.0, 1.4, "toxic", hq, spots=False, stem_col="parchment", gill_col="liftstone", lean_x=-0.35, lean_y=-0.12)
+    if hq:
+        _mushroom(mb, -1.9, y_of(0.18), deck_z, 1.3, 1.15, 0.8, "wood_red", True, spots=True, lean_x=-0.2)
+        _mushroom(mb, 1.8, y_of(0.20), deck_z, 1.15, 0.95, 0.7, "gem_red", True, spots=True, lean_x=0.2)
+        # Giant corked blue & toxic alchemy apothecary flasks stowed on the fore garden deck
+        mb.tube((-1.4, y_of(0.14), deck_z - 0.05), (-1.4, y_of(0.14), deck_z + 1.3), 0.42, 0.26, sides=6, color="gem_blue")
+        mb.tube((-1.4, y_of(0.14), deck_z + 1.3), (-1.4, y_of(0.14), deck_z + 1.55), 0.2, 0.22, sides=5, color="leather")
+        mb.tube((1.5, y_of(0.15), deck_z - 0.05), (1.5, y_of(0.15), deck_z + 1.05), 0.34, 0.22, sides=6, color="toxic")
+
+    # Glowing fairy lanterns & braided vine rigging hanging from the colossal mushroom rim to the hull rails.
+    for lx, ly in ((4.2, -3.2), (-4.2, -3.2), (4.6, 1.4), (-4.6, 1.4)):
+        rope(mb, (lx * 0.92, y_of(0.45) + ly * 0.9, deck_z + 4.8), (lx * 0.76, y_of(0.45) + ly * 0.65, deck_z + 0.2), 0.08, hq, "grass_dark")
+        if hq:
+            mb.sphere((lx * 0.88, y_of(0.45) + ly * 0.85, deck_z + 3.6), 0.28, 6, 3, "lamp", smooth=False)
+
+    # Cozy Gnome Apothecary Cottage Cabin at the stern with mahogany mushroom-cap roof, warm windows & chimney.
+    cab_y = y_of(0.76)
+    mb.box((0.0, cab_y, deck_z + 1.35), (5.2, 4.8, 2.5), "canvas", top_scale=0.92)
+    mb.box((0.0, cab_y, deck_z + 0.25), (5.45, 5.05, 0.5), "wood_mid")
+    mb.box((0.0, cab_y, deck_z + 2.6), (5.5, 5.1, 0.28), "wood_dark")
+    # Curved mahogany cottage roof + overhanging eaves
+    with mb.xf(Matrix.Translation((0.0, cab_y, deck_z + 2.7)) @ Matrix.Diagonal((1.05, 1.1, 1.0, 1.0))):
+        mb.lathe([(3.55, 0.0), (2.9, 1.15), (1.6, 2.15), (0.0, 2.55)], _q(hq, 10, 6), "faction_c", smooth=hq, caps=(False, True))
+    # Crooked stone chimney & glowing cottage windows
+    mb.tube((1.65, cab_y + 1.2, deck_z + 3.2), (2.05, cab_y + 1.45, deck_z + 5.7), 0.45, 0.36, sides=_q(hq, 6, 4), color="rock")
+    mb.sphere((2.05, cab_y + 1.45, deck_z + 5.75), 0.26, 5, 3, "ember")
+    _window_strip(mb, (-1.4, 0.0, 1.4), cab_y - 2.38, deck_z + 1.45, (0.65, 0.72), 0.14, "lamp")
+    _window_strip(mb, (-1.2, 1.2), cab_y + 2.38, deck_z + 1.45, (0.7, 0.65), 0.14, "lamp")
+    if hq:
+        # Round gnome cottage hobbit-door at front cabin wall & small stern balcony mushroom
+        mb.sphere((0.0, cab_y - 2.35, deck_z + 0.85), (0.62, 0.18, 0.75), 8, 4, "wood_mid", smooth=False)
+        mb.sphere((0.0, cab_y - 2.48, deck_z + 0.88), 0.10, 5, 3, "brass")
+
+    # Wide leaf-veined druid glider wings & gnarled oak-and-brass engine pods.
+    for sign, label in ((1, "L"), (-1, "R")):
+        wing(mb, sign, sign * 3.8, y_of(0.32), y_of(0.60), 2.5, 4.6, 1.35, hq, color="grass", spar="wood_mid", thick=0.11)
+        nacelle(mb, sign * 6.0, y_of(0.76), 2.5, 1.65, 0.76, hq, label, root_x=sign * 3.9, color="wood_mid", pylon_color="grass_dark")
+        mb.box((sign * 6.0, y_of(0.76), 2.5), (0.35, 1.9, 0.35), "brass") if hq else None
+        mb.socket(f"afterburner_{label}", (sign * 6.0, y_of(0.76) + 1.7, 2.5))
+
+    broadside(mb, [y_of(t) for t in (0.28, 0.42, 0.56, 0.70)], 2.8, lambda y: width_fn((y + length / 2) / length), 1.15, 0.18, hq, color="brass", carriage="wood_dark")
+    base_sockets(mb, half, deck_z, env_z, 2.05, deck_z + 5.75)
+    mb.socket("smoke_vent", (2.05, cab_y + 1.45, deck_z + 5.75))
+    mb.socket("lift_core", (0.0, y_of(0.45), deck_z + 2.5))
+    mb.socket("helm", (0.0, cab_y - 2.8, deck_z + 0.4))
+
+
 # ==============================================================================
 # REGISTRY MAPS FOR CATALOG & FX ICONS
 # ==============================================================================
@@ -1656,6 +1828,8 @@ FLEET_SHIPS = {
     "SM_Ship_ShadowStalker": shadow_stalker,
     "SM_Ship_PowderKeg": powder_keg,
     "SM_Ship_CloudTrain": cloud_train,
+    # Unique Character Capital Ship (31)
+    "SM_Ship_Sporehaven": sporehaven,
 }
 
 FLEET_FACTIONS = {
@@ -1690,6 +1864,7 @@ FLEET_FACTIONS = {
     "SM_Ship_ShadowStalker": "Shadow",
     "SM_Ship_PowderKeg": "Crimson",
     "SM_Ship_CloudTrain": "Scrap",
+    "SM_Ship_Sporehaven": "Gnome",
 }
 
 FLEET_ICONS = {name.replace("SM_", ""): name for name in FLEET_SHIPS}

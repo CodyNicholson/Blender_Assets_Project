@@ -63,21 +63,50 @@ PALE = (0.98, 0.9, 0.64)
 SMOKE = (0.72, 0.74, 0.78)
 SPARK = (1.0, 0.9, 0.36)
 GLASS = (0.62, 0.84, 0.9)
+PALE_STORM = (0.86, 0.92, 0.96)
+STORM_CLOUD = (0.34, 0.38, 0.5)
 BORE = (0.08, 0.06, 0.08)
 SKILL_PHYSICAL = (0.46, 0.13, 0.12)
 SKILL_MAGIC = (0.2, 0.16, 0.46)
 SKILL_HEAL = (0.09, 0.38, 0.3)
 SKILL_COMPANION = (0.5, 0.22, 0.07)
+BORDER_GOLD = (GOLD_DARK, GOLD)
+BORDER_GREEN = ((0.10, 0.44, 0.18), (0.28, 0.86, 0.40))
+BORDER_RED = ((0.40, 0.03, 0.04), (0.90, 0.16, 0.13))
+SKILL_BORDERS = {
+    # Green: healing, counter, or ally-benefiting support skills.
+    "Skill_PatchUp": BORDER_GREEN, "Skill_Omniheal": BORDER_GREEN, "Skill_SmellingSalts": BORDER_GREEN,
+    "Skill_DarkMending": BORDER_GREEN, "Skill_Concoction": BORDER_GREEN, "Skill_VeilOfLife": BORDER_GREEN,
+    "Skill_EnergySong": BORDER_GREEN, "Skill_HookSwing": BORDER_GREEN, "Skill_Counter": BORDER_GREEN,
+    # Gold: group of enemies or multiple random enemies.
+    "Skill_Cleave": BORDER_GOLD, "Skill_Scattershot": BORDER_GOLD, "Skill_Squall": BORDER_GOLD, "Skill_Hurricane": BORDER_GOLD, "Skill_LanternVigil": BORDER_GOLD,
+    "Skill_SmokeBomb": BORDER_GOLD, "Skill_AirSupport": BORDER_GOLD, "Skill_CinderFlame": BORDER_GOLD,
+    "Skill_BombCharge": BORDER_GOLD, "Skill_StormBallad": BORDER_GOLD,
+    "Skill_PoisonArrows": BORDER_GOLD, "Skill_Necromancy": BORDER_GOLD, "Skill_Mutiny": BORDER_GOLD,
+    "Skill_ElectricCyclone": BORDER_GOLD, "Skill_Flurry": BORDER_GOLD, "Skill_PoisonSmog": BORDER_GOLD,
+    "Skill_Helicopter": BORDER_GOLD, "Skill_StaticSnare": BORDER_GOLD, "Skill_RaiseTheFallen": BORDER_GOLD,
+    "Skill_GildedCascade": BORDER_GOLD,
+    # Red: single-enemy target.
+    "Skill_GatlingGun": BORDER_RED, "Skill_CrushingBlow": BORDER_RED, "Skill_AimedShot": BORDER_RED, "Skill_LightningBolt": BORDER_RED,
+    "Skill_Backstab": BORDER_RED, "Skill_CutlassFury": BORDER_RED, "Skill_PiratesWrath": BORDER_RED,
+    "Skill_GaleSlash": BORDER_RED, "Skill_DaggerDance": BORDER_RED, "Skill_ShadowSpear": BORDER_RED,
+    "Skill_Gunslinger": BORDER_RED, "Skill_HiddenCannon": BORDER_RED, "Skill_BelayingPin": BORDER_RED,
+    "Skill_QuickDraw": BORDER_RED, "Skill_Fireball": BORDER_RED, "Skill_Impale": BORDER_RED,
+    "Skill_Massacure": BORDER_RED, "Skill_ChopJab": BORDER_RED, "Skill_Javelin": BORDER_RED,
+    "Skill_HeavyFlak": BORDER_RED, "Skill_SetCharge": BORDER_RED, "Skill_Tailwind": BORDER_RED,
+    "Skill_SevenSpears": BORDER_RED, "Skill_PoisonDart": BORDER_RED, "Skill_GnomeHammer": BORDER_RED,
+    "Skill_MarkWeakPoint": BORDER_RED, "Skill_MatronRebuke": BORDER_RED,
+}
 SKILL_MEDALS = {
     "Skill_Cleave": SKILL_PHYSICAL, "Skill_CrushingBlow": SKILL_PHYSICAL, "Skill_HookSwing": SKILL_PHYSICAL,
     "Skill_AimedShot": SKILL_PHYSICAL, "Skill_CinderFlame": SKILL_COMPANION, "Skill_HeavyFlak": SKILL_PHYSICAL,
-    "Skill_LightningBolt": SKILL_MAGIC, "Skill_Squall": SKILL_MAGIC, "Skill_Tailwind": SKILL_HEAL,
+    "Skill_LightningBolt": SKILL_MAGIC, "Skill_Squall": SKILL_MAGIC, "Skill_Hurricane": SKILL_MAGIC, "Skill_LanternVigil": SKILL_MAGIC, "Skill_Tailwind": SKILL_HEAL,
     "Skill_Backstab": SKILL_PHYSICAL, "Skill_SmokeBomb": SKILL_MAGIC, "Skill_SetCharge": SKILL_PHYSICAL,
     "Skill_DarkMending": SKILL_HEAL, "Skill_VeilOfLife": SKILL_HEAL, "Skill_RaiseTheFallen": SKILL_HEAL,
     "Skill_Scattershot": SKILL_PHYSICAL, "Skill_MarkWeakPoint": SKILL_PHYSICAL, "Skill_BelayingPin": SKILL_PHYSICAL,
-    "Skill_QuickDraw": SKILL_PHYSICAL, "Skill_PatchUp": SKILL_HEAL, "Skill_Rally": SKILL_HEAL,
+    "Skill_QuickDraw": SKILL_PHYSICAL, "Skill_PatchUp": SKILL_HEAL, "Skill_Omniheal": SKILL_HEAL,
     "Skill_SmellingSalts": SKILL_HEAL, "Skill_StaticSnare": SKILL_MAGIC,
-    "Skill_ShadowSpear": SKILL_MAGIC, "Skill_Necromancy": SKILL_MAGIC,
+    "Skill_ShadowSpear": SKILL_MAGIC, "Skill_SevenSpears": SKILL_MAGIC, "Skill_Necromancy": SKILL_MAGIC,
     "Skill_CutlassFury": SKILL_PHYSICAL, "Skill_AirSupport": SKILL_COMPANION, "Skill_PiratesWrath": SKILL_PHYSICAL,
     "Skill_GatlingGun": SKILL_PHYSICAL, "Skill_BombCharge": SKILL_PHYSICAL,
     "Skill_GaleSlash": SKILL_MAGIC, "Skill_EnergySong": SKILL_HEAL, "Skill_StormBallad": SKILL_MAGIC,
@@ -87,6 +116,7 @@ SKILL_MEDALS = {
     "Skill_Concoction": SKILL_HEAL, "Skill_PoisonSmog": SKILL_MAGIC, "Skill_Massacure": SKILL_PHYSICAL,
     "Skill_ChopJab": SKILL_PHYSICAL, "Skill_Javelin": SKILL_PHYSICAL, "Skill_Helicopter": SKILL_PHYSICAL,
     "Skill_Impale": SKILL_PHYSICAL, "Skill_Counter": SKILL_PHYSICAL, "Skill_Flurry": SKILL_PHYSICAL,
+    "Skill_PoisonDart": SKILL_PHYSICAL, "Skill_MatronRebuke": SKILL_PHYSICAL, "Skill_GnomeHammer": SKILL_PHYSICAL, "Skill_GildedCascade": SKILL_MAGIC,
 }
 MEDALS.update(SKILL_MEDALS)
 
@@ -304,6 +334,30 @@ def _skill_layers(name, g):
         rain = union(g.line(-0.45, -0.08, -0.6, -0.5, 0.055), g.line(-0.12, -0.12, -0.27, -0.54, 0.055), g.line(0.42, -0.08, 0.27, -0.5, 0.055))
         bolt = g.poly((0.14, -0.02), (-0.08, -0.46), (0.06, -0.46), (-0.04, -0.9), (0.28, -0.34), (0.12, -0.34), (0.26, -0.02))
         return [(rain, CYAN), (bolt, SPARK), (_cloud(g, 0.32), SMOKE)]
+    if name == "Skill_LanternVigil":
+        # Odessa's silver lantern held high, pouring searing azure rays down and outward.
+        rays = union(*(g.line(0.0, 0.1, 0.92 * np.sin(a), 0.1 - 0.92 * np.cos(a), 0.05) for a in (-1.05, -0.55, 0.0, 0.55, 1.05)))
+        halo = g.circle(0.0, 0.1, 0.42)
+        lantern = union(g.box(0.0, 0.08, 0.22, 0.28, rnd=0.07), g.box(0.0, 0.42, 0.13, 0.06), g.box(0.0, -0.24, 0.16, 0.05))
+        handle = clip(g.ring(0.0, 0.58, 0.14, 0.045), g.box(0.0, 0.72, 0.2, 0.14))
+        flame = union(g.circle(0.0, -0.02, 0.09), g.poly((-0.085, 0.0), (-0.03, 0.2), (0.0, 0.12), (0.04, 0.26), (0.085, 0.0)))
+        return [(rays, CYAN), (halo, GLASS), (handle, STEEL), (lantern, STEEL), (g.box(0.0, 0.06, 0.14, 0.2, rnd=0.05), CYAN), (flame, WHITE)]
+    if name == "Skill_MatronRebuke":
+        # Odessa's forager staff swung down overhead, her silver lantern swinging from its crook, stars for the stun.
+        staff = g.line(-0.66, -0.78, 0.4, 0.5, 0.075)
+        crook = clip(g.ring(0.5, 0.36, 0.17, 0.065), g.box(0.5, 0.5, 0.22, 0.16))
+        lantern = union(g.box(0.58, -0.04, 0.16, 0.2, rnd=0.05), g.box(0.58, 0.2, 0.08, 0.05))
+        chain = g.line(0.64, 0.38, 0.58, 0.24, 0.025)
+        glow = g.box(0.58, -0.04, 0.09, 0.13, rnd=0.04)
+        stars = union(g.star(-0.42, 0.5, 0.2, 0.08, 5), g.star(-0.02, 0.78, 0.14, 0.055, 5), g.star(-0.72, 0.12, 0.13, 0.05, 5))
+        return [(stars, GOLD), (staff, BROWN), (crook, BROWN), (chain, STEEL), (lantern, STEEL), (glow, PALE)]
+    if name == "Skill_Hurricane":
+        # Tobin's hurricane: a black thundercloud dropping a twisting funnel, with driving rain and a lightning fork.
+        funnel = union(*(g.line(x - w, y, x + w, y, 0.075) for x, y, w in
+                         ((0.0, 0.08, 0.4), (0.07, -0.16, 0.3), (-0.02, -0.39, 0.21), (0.06, -0.6, 0.13), (0.11, -0.79, 0.06))))
+        rain = union(g.line(-0.58, -0.06, -0.74, -0.46, 0.045), g.line(-0.4, -0.3, -0.56, -0.7, 0.045), g.line(-0.78, -0.42, -0.9, -0.72, 0.045))
+        bolt = g.poly((0.62, 0.02), (0.44, -0.32), (0.56, -0.32), (0.46, -0.72), (0.78, -0.22), (0.64, -0.22), (0.76, 0.02))
+        return [(rain, CYAN), (funnel, PALE_STORM), (bolt, SPARK), (_cloud(g, 0.46), STORM_CLOUD)]
     if name == "Skill_Tailwind":
         lines = union(g.line(-0.86, 0.36, -0.22, 0.36, 0.06), g.line(-0.92, 0.0, -0.32, 0.0, 0.06), g.line(-0.86, -0.36, -0.22, -0.36, 0.06))
         chevrons = union(_side_chevron(g, 0.06, 0, 0.46, True, t=0.11), _side_chevron(g, 0.52, 0, 0.46, True, t=0.11))
@@ -358,12 +412,14 @@ def _skill_layers(name, g):
         pad = g.box(0, 0, 0.2, 0.16, rot=0.6, rnd=0.04)
         cross = union(g.box(0, 0, 0.06, 0.15), g.box(0, 0, 0.15, 0.06))
         return [(g.box(0, 0, 0.7, 0.28, rot=0.6, rnd=0.13), PALE), (pad, WHITE), (cross, RED)]
-    if name == "Skill_Rally":
-        bugle = union(g.poly((0.22, 0.28), (0.7, 0.62), (0.7, -0.32), (0.22, 0.0)), g.line(-0.7, 0.14, 0.28, 0.14, 0.08), g.circle(-0.72, 0.14, 0.09))
-        loop = clip(g.ring(-0.18, -0.12, 0.24, 0.06), g.box(-0.18, -0.3, 0.4, 0.2))
-        arcs = union(clip(g.ring(0.66, 0.15, 0.24, 0.035), g.box(0.98, 0.15, 0.2, 0.6)), clip(g.ring(0.66, 0.15, 0.36, 0.035), g.box(1.06, 0.15, 0.24, 0.6)))
-        plus = union(g.box(-0.4, 0.62, 0.05, 0.16), g.box(-0.4, 0.62, 0.16, 0.05))
-        return [(arcs, WHITE), (plus, MINT), (loop, BRASS), (bugle, BRASS)]
+    if name == "Skill_Omniheal":
+        # Three red plus signs in a triangle, one for every ally: a heal for the whole party.
+        def plus(cx, cy, r, w):
+            return union(g.box(cx, cy, w, r, rnd=w * 0.35), g.box(cx, cy, r, w, rnd=w * 0.35))
+        spots = ((0.0, 0.36, 0.34, 0.12), (-0.44, -0.4, 0.28, 0.1), (0.44, -0.4, 0.28, 0.1))
+        rims = union(*(plus(x, y, r + 0.07, w + 0.07) for x, y, r, w in spots))
+        crosses = union(*(plus(x, y, r, w) for x, y, r, w in spots))
+        return [(rims, WHITE), (crosses, RED)]
     if name == "Skill_SmellingSalts":
         bottle = union(g.box(0, -0.28, 0.36, 0.4, rnd=0.14), g.box(0, 0.22, 0.13, 0.16))
         liquid = clip(g.box(0, -0.28, 0.28, 0.32, rnd=0.1), g.box(0, -0.48, 0.4, 0.22))
@@ -387,6 +443,76 @@ def _skill_layers(name, g):
         wisps = union(g.line(*along(0.1, 0.18), *along(0.3, 0.12), 0.03), g.line(*along(0.2, -0.2), *along(0.42, -0.13), 0.03))
         sparks = union(g.star(-0.5, 0.42, 0.16, 0.05, 4), g.star(0.46, -0.48, 0.13, 0.04, 4))
         return [(glow, VIOLET), (wisps, VIOLET), (sparks, WHITE), (shaft, BORE), (head, VIOLET), (barbs, BORE), (core, BORE)]
+    if name == "Skill_SevenSpears":
+        # Seven silver spears fanned in a crown, wreathed in swirling black smoke.
+        smoke_back_halo = union(
+            g.circle(-0.66, 0.24, 0.26), g.circle(-0.42, 0.52, 0.28), g.circle(-0.14, 0.68, 0.3),
+            g.circle(0.14, 0.68, 0.3), g.circle(0.42, 0.52, 0.28), g.circle(0.66, 0.24, 0.26),
+            g.circle(-0.7, -0.14, 0.25), g.circle(0.7, -0.14, 0.25),
+            g.circle(-0.56, -0.48, 0.24), g.circle(0.56, -0.48, 0.24),
+            g.circle(-0.28, -0.52, 0.24), g.circle(0.28, -0.52, 0.24), g.circle(0.0, -0.2, 0.32),
+            g.line(-0.86, 0.44, -0.52, 0.78, 0.09), g.line(0.86, 0.44, 0.52, 0.78, 0.09),
+            g.line(-0.84, -0.48, -0.52, -0.74, 0.085), g.line(0.84, -0.48, 0.52, -0.74, 0.085),
+        )
+        smoke_back = union(
+            g.circle(-0.66, 0.24, 0.21), g.circle(-0.42, 0.52, 0.23), g.circle(-0.14, 0.68, 0.25),
+            g.circle(0.14, 0.68, 0.25), g.circle(0.42, 0.52, 0.23), g.circle(0.66, 0.24, 0.21),
+            g.circle(-0.7, -0.14, 0.2), g.circle(0.7, -0.14, 0.2),
+            g.circle(-0.56, -0.48, 0.19), g.circle(0.56, -0.48, 0.19),
+            g.circle(-0.28, -0.52, 0.19), g.circle(0.28, -0.52, 0.19), g.circle(0.0, -0.2, 0.27),
+            g.line(-0.84, 0.44, -0.54, 0.76, 0.062), g.line(0.84, 0.44, 0.54, 0.76, 0.062),
+            g.line(-0.82, -0.48, -0.54, -0.72, 0.058), g.line(0.82, -0.48, 0.54, -0.72, 0.058),
+        )
+        sep_parts, shaft_parts, head_parts, highlight_parts = [], [], [], []
+        for i in range(-3, 4):
+            ang = i * 0.13
+            ux, uy = np.sin(ang), np.cos(ang)
+            sx, sy = uy, -ux
+            tx, ty = i * 0.175, -0.78 + abs(i) * 0.135
+            length = 1.02 - abs(i) * 0.025
+            bx, by = tx + ux * length, ty + uy * length
+            hx, hy = tx + ux * 0.36, ty + uy * 0.36
+            nx, ny = tx + ux * 0.28, ty + uy * 0.28
+            sep_parts.append(g.line(bx, by, hx, hy, 0.056))
+            sep_parts.append(g.poly(
+                (tx - ux * 0.035, ty - uy * 0.035),
+                (hx + sx * 0.102, hy + sy * 0.102),
+                (nx, ny),
+                (hx - sx * 0.102, hy - sy * 0.102),
+            ))
+            shaft_parts.append(g.line(bx, by, nx, ny, 0.032))
+            head_parts.append(g.poly(
+                (tx, ty),
+                (hx + sx * 0.076, hy + sy * 0.076),
+                (nx, ny),
+                (hx - sx * 0.076, hy - sy * 0.076),
+            ))
+            highlight_parts.append(g.poly(
+                (tx, ty),
+                (hx + sx * 0.076, hy + sy * 0.076),
+                (nx, ny),
+            ))
+        # Soft billowing black smoke wisps curling in front of the upper shafts (clear of all 7 spearheads).
+        smoke_front_halo = union(
+            g.circle(-0.56, 0.18, 0.14), g.circle(-0.4, 0.25, 0.115),
+            g.circle(0.56, 0.18, 0.14), g.circle(0.4, 0.25, 0.115),
+            g.circle(-0.04, 0.28, 0.125), g.circle(0.08, 0.24, 0.105),
+        )
+        smoke_front = union(
+            g.circle(-0.56, 0.18, 0.11), g.circle(-0.4, 0.25, 0.09),
+            g.circle(0.56, 0.18, 0.11), g.circle(0.4, 0.25, 0.09),
+            g.circle(-0.04, 0.28, 0.098), g.circle(0.08, 0.24, 0.08),
+        )
+        return [
+            (smoke_back_halo, IRON_DARK),
+            (smoke_back, BORE),
+            (union(*sep_parts), INK),
+            (union(*shaft_parts), STEEL),
+            (union(*head_parts), STEEL),
+            (union(*highlight_parts), WHITE),
+            (smoke_front_halo, IRON_DARK),
+            (smoke_front, BORE),
+        ]
     if name == "Skill_CutlassFury":
         # Three cuts in a row: three slash trails stacked across a cutlass.
         trails = union(*(clip(cut(g.circle(0.1, cy - 0.5, 0.9), g.circle(0.24, cy - 0.66, 0.84)), g.box(0.1, cy + 0.15, 0.95, 0.3)) for cy in (0.42, 0.04, -0.34)))
@@ -571,6 +697,60 @@ def _skill_layers(name, g):
         axe = g.poly((0.18, 0.04), (0.5, 0.38), (0.64, 0.16), (0.34, -0.02))
         hub = g.circle(0, 0, 0.15)
         return [(spin, CYAN), (shaft, BROWN), (axe, GOLD), (spear, WHITE), (hub, IRON_DARK)]
+    if name == "Skill_PoisonDart":
+        # Angled wood-and-brass blowgun puffing a venom-tipped dart with poison droplets.
+        tube = g.line(-0.78, -0.58, 0.08, 0.14, 0.075)
+        bands = union(g.line(-0.74, -0.55, -0.62, -0.45, 0.09), g.line(-0.04, 0.04, 0.08, 0.14, 0.09))
+        puff = union(g.circle(0.18, 0.22, 0.11), g.circle(0.28, 0.12, 0.07))
+        dart_shaft = g.line(0.26, 0.28, 0.68, 0.64, 0.03)
+        dart_tuft = g.poly((0.18, 0.22), (0.34, 0.26), (0.28, 0.36))
+        dart_tip = g.poly((0.62, 0.68), (0.88, 0.82), (0.72, 0.56))
+        drops = union(g.circle(0.76, 0.44, 0.065), g.circle(0.56, 0.74, 0.055), g.circle(0.86, 0.62, 0.045))
+        return [(puff, SMOKE), (tube, BROWN), (bands, BRASS), (dart_tuft, GREEN), (dart_shaft, IRON_DARK), (dart_tip, MINT), (drops, GREEN)]
+    if name == "Skill_GnomeHammer":
+        # Oversized brown-and-tan cylindrical mallet mid-swing with golden impact burst and sweep arc.
+        arc = clip(g.ring(-0.18, -0.18, 0.88, 0.075), g.box(-0.12, 0.38, 0.86, 0.56))
+        handle = g.line(-0.72, -0.72, 0.12, 0.12, 0.075)
+        barrel = g.box(0.22, 0.22, 0.30, 0.42, rot=0.785, rnd=0.08)
+        bands = union(g.box(0.02, 0.42, 0.30, 0.06, rot=0.785), g.box(0.42, 0.02, 0.30, 0.06, rot=0.785))
+        faces = union(g.box(-0.08, 0.52, 0.24, 0.065, rot=0.785, rnd=0.04), g.box(0.52, -0.08, 0.24, 0.065, rot=0.785, rnd=0.04))
+        emblem = g.star(0.22, 0.22, 0.18, 0.08, 5)
+        burst = g.star(0.68, -0.32, 0.28, 0.11, 6)
+        return [(arc, ORANGE), (burst, SPARK), (handle, BROWN_DARK), (barrel, BROWN), (bands, BROWN_DARK), (faces, PALE), (emblem, GOLD)]
+    if name == "Skill_GildedCascade":
+        # Spotted toadstool mushroom silhouetted in front of a radiant golden explosion burst.
+        blast_outer = g.star(0.0, 0.08, 0.90, 0.40, 10, rot=0.14)
+        blast_mid = g.star(0.0, 0.08, 0.84, 0.46, 10, rot=0.45)
+        blast_core = g.star(0.0, 0.06, 0.62, 0.34, 8, rot=0.22)
+        sparkles = union(
+            g.star(-0.68, 0.62, 0.13, 0.05, 4),
+            g.star(0.70, 0.58, 0.14, 0.05, 4),
+            g.star(-0.74, -0.44, 0.12, 0.04, 4),
+            g.star(0.74, -0.42, 0.12, 0.04, 4),
+        )
+        stem = union(
+            g.box(0.0, -0.35, 0.16, 0.36, rnd=0.06),
+            g.circle(0.0, -0.66, 0.19),
+        )
+        gills = clip(g.circle(0.0, -0.02, 0.46), g.box(0.0, -0.06, 0.50, 0.08))
+        cap = clip(g.circle(0.0, 0.02, 0.52), g.box(0.0, 0.31, 0.58, 0.31, rnd=0.04))
+        spots = union(
+            g.circle(-0.26, 0.18, 0.095),
+            g.circle(0.24, 0.20, 0.09),
+            g.circle(0.0, 0.38, 0.10),
+            g.circle(-0.08, 0.12, 0.065),
+            g.circle(0.14, 0.42, 0.055),
+        )
+        return [
+            (blast_outer, ORANGE),
+            (blast_mid, GOLD),
+            (blast_core, FLAME),
+            (sparkles, SPARK),
+            (stem, PALE),
+            (gills, GOLD_DARK),
+            (cap, RED),
+            (spots, WHITE),
+        ]
     return None
 
 
@@ -853,8 +1033,9 @@ def glyph_layers(name, g):
     raise KeyError(name)
 
 
-def _medal(g, colour):
-    return [(g.circle(0, 0, 0.98), GOLD_DARK), (g.circle(0, 0, 0.91), GOLD), (g.circle(0, 0, 0.8), colour)]
+def _medal(g, colour, border=BORDER_GOLD):
+    outer, inner = border
+    return [(g.circle(0, 0, 0.98), outer), (g.circle(0, 0, 0.91), inner), (g.circle(0, 0, 0.8), colour)]
 
 
 def render_glyph(name, size):
@@ -868,7 +1049,7 @@ def render_glyph(name, size):
     inner = G(x / scale, y / scale)
     aa = 2.0 / px * 1.2
     layers = [(sdf * scale, colour) for sdf, colour in glyph_layers(name, inner)]
-    base = _medal(full, medal) if medal else []
+    base = _medal(full, medal, SKILL_BORDERS.get(name, BORDER_GOLD)) if medal else []
     image = np.zeros((px, px, 3), dtype=np.float32)
     # Ink first, then every shape in order. The ink follows the union of the whole glyph.
     ink_width = 0.05
@@ -996,9 +1177,10 @@ def icon_path(name, quality):
     return palette.TEXTURE_DIR / f"T_Icon_{name}_{quality}.png"
 
 
-def generate_glyphs():
+def generate_glyphs(names=None):
     written = []
-    for name in fx_catalog.GLYPH_ICONS:
+    targets = names if names else fx_catalog.GLYPH_ICONS
+    for name in targets:
         for quality, size in fx_catalog.ICON_SIZES.items():
             path = icon_path(name, quality)
             write_png(path, render_glyph(name, size))

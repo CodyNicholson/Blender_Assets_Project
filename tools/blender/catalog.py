@@ -11,10 +11,12 @@ import bpy
 import characters
 import cinder
 import fleet_ships
+import free_skies_env
 import fx_catalog
 import kit
 import palette
 import props
+import ship_decks
 import ship_styles
 import ships
 import story_characters
@@ -160,6 +162,14 @@ STATIC = {
     "SM_Prop_DriftwoodLyre": (_PROP, story_props.driftwood_lyre),
     "SM_Prop_ArmadaHalberd": (_PROP, story_props.armada_halberd),
     "SM_Prop_ArmadaMusket": (_PROP, story_props.armada_musket),
+    "SM_Prop_ForagerStaff": (_PROP, story_props.forager_staff),
+    "SM_Prop_Blowgun": (_PROP, story_props.blowgun),
+    "SM_Prop_PoisonDart": (_PROP, story_props.poison_dart),
+    "SM_Prop_GnomeHammer": (_PROP, story_props.gnome_hammer),
+    "SM_Prop_KnightBroadsword": (_PROP, story_props.knight_broadsword),
+    "SM_Prop_SilverDagger": (_PROP, story_props.silver_dagger),
+    "SM_Prop_Revolver": (_PROP, story_props.revolver),
+    "SM_Prop_WarlordBlade": (_PROP, story_props.warlord_blade),
     "SM_Env_SkyVault": (_ENV, story_env.sky_vault),
     "SM_Env_ScrapIsle": (_ENV, story_env.scrap_isle),
     "SM_Env_LiftMine": (_ENV, story_env.lift_mine),
@@ -187,6 +197,10 @@ STATIC = {
     "SM_Env_FreeSkiesLiftMine": (_ENV, story_env.free_skies_lift_mine),
     "SM_Env_ThroneRoom": (_ENV, story_env.throne_room),
     "SM_Env_MarbleIsle": (_ENV, story_env.marble_isle),
+    # Per-ship boarding combat deck arenas.
+    **{name: (_ENV, fn) for name, fn in ship_decks.SHIP_DECKS.items()},
+    # Free Skies clouds and islands.
+    **{name: (_ENV, fn) for name, fn in free_skies_env.FREE_SKIES_ENV.items()},
 }
 SKELETAL = {
     "SK_PirateCaptain": "PirateCaptain",
@@ -299,18 +313,29 @@ DEFAULT_FACTIONS = {
     "SK_Roxanne": "Syndicate",
     "SK_May": "Gilded",
     "SK_Gimble": "Scrap",
+    "SK_Rue": "Gnome",
+    "SM_Prop_ForagerStaff": "Gnome",
+    "SM_Prop_Blowgun": "Gnome",
+    "SM_Prop_PoisonDart": "Gnome",
+    "SM_Prop_GnomeHammer": "Gnome",
     "SM_Prop_CorsairLance": "Syndicate",
     "SM_Prop_Chainsaw": "Emerald",
     "SM_Prop_PoisonFlask": "Emerald",
+    "SM_Prop_KnightBroadsword": "Gilded",
+    "SM_Prop_SilverDagger": "Obsidian",
+    "SM_Prop_Revolver": "Crimson",
+    "SM_Prop_WarlordBlade": "Obsidian",
     "SK_Malakor": "Warden",
     **fleet_ships.FLEET_FACTIONS,
     **ship_styles.STYLE_FACTIONS,
+    **ship_decks.SHIP_DECK_FACTIONS,
     **character_styles.STYLE_FACTIONS,
+    **free_skies_env.FREE_SKIES_FACTIONS,
 }
 
 
-HELD_MELEE = ["SM_Prop_Cutlass", "SM_Prop_BoardingAxe", "SM_Prop_HookSabre", "SM_Prop_RoyalSabre", "SM_Prop_ArabianSaif", "SM_Prop_AnchorHammer", "SM_Prop_TwinScimitar", "SM_Prop_CorsairLance", "SM_Prop_Chainsaw", "SM_Prop_WardenFlail", "SM_Prop_SableDagger", "SM_Prop_Spyglass", "SM_Prop_BigWrench", "SM_Prop_ArmadaHalberd", "SM_Prop_ShadowStaff", "SM_Prop_DriftwoodLyre", "SM_Prop_LightningStaff", "SM_Prop_Linstock", "SM_Prop_BoneSaw", "SM_Prop_ScrapCutlass", "SM_Prop_CaptainCutlass", "SM_Prop_KingCutlass", "SM_Prop_SwordCane", "SM_Prop_GildedRapier", "SM_Prop_FleetCutlass", "SM_Prop_RegulatorKey", "SM_Prop_WeatherStaff", "SM_Prop_Bomb"]
-HELD_GUNS = ["SM_Prop_Flintlock", "SM_Prop_DuelPistol", "SM_Prop_HandMortar", "SM_Prop_ArmadaMusket", "SM_Prop_Blunderbuss", "SM_Prop_GatlingGun"]
+HELD_MELEE = ["SM_Prop_Cutlass", "SM_Prop_BoardingAxe", "SM_Prop_HookSabre", "SM_Prop_RoyalSabre", "SM_Prop_ArabianSaif", "SM_Prop_AnchorHammer", "SM_Prop_TwinScimitar", "SM_Prop_CorsairLance", "SM_Prop_Chainsaw", "SM_Prop_WardenFlail", "SM_Prop_SableDagger", "SM_Prop_Spyglass", "SM_Prop_BigWrench", "SM_Prop_ArmadaHalberd", "SM_Prop_ShadowStaff", "SM_Prop_DriftwoodLyre", "SM_Prop_LightningStaff", "SM_Prop_Linstock", "SM_Prop_BoneSaw", "SM_Prop_ScrapCutlass", "SM_Prop_CaptainCutlass", "SM_Prop_KingCutlass", "SM_Prop_SwordCane", "SM_Prop_GildedRapier", "SM_Prop_FleetCutlass", "SM_Prop_RegulatorKey", "SM_Prop_WeatherStaff", "SM_Prop_Bomb", "SM_Prop_ForagerStaff", "SM_Prop_Blowgun", "SM_Prop_GnomeHammer", "SM_Prop_KnightBroadsword", "SM_Prop_SilverDagger", "SM_Prop_WarlordBlade"]
+HELD_GUNS = ["SM_Prop_Flintlock", "SM_Prop_DuelPistol", "SM_Prop_HandMortar", "SM_Prop_ArmadaMusket", "SM_Prop_Blunderbuss", "SM_Prop_GatlingGun", "SM_Prop_Revolver"]
 
 
 def all_variants():

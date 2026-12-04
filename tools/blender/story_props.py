@@ -1501,3 +1501,202 @@ def poison_flask(mb, hq):
     mb.socket("centre", (0, 0, 0.06))
 
 
+def forager_staff(mb, hq):
+    """Rue's gnarled wooden shepherd's-crook staff with a tied ribbon, brass bell, and a small chipmunk perched on top."""
+    sides = _q(hq, 6, 4)
+    h = 1.02
+    # Slightly gnarled wooden shaft
+    pts = [(0, 0, -0.04), (0.008, -0.006, 0.3), (-0.01, 0.008, 0.65), (0.006, -0.004, h)]
+    radii = [0.02, 0.022, 0.02, 0.021]
+    mb.path(pts, radii, sides, "wood_mid")
+    # Rooted shepherd's crook hook at top
+    crook = [
+        (0.006, -0.004, h),
+        (0.01, -0.02, h + 0.07),
+        (0.0, -0.06, h + 0.13),
+        (-0.01, -0.11, h + 0.12),
+        (-0.01, -0.13, h + 0.06),
+    ]
+    mb.path(crook, [0.021, 0.022, 0.021, 0.018, 0.012], sides, "wood_dark")
+    # Coiled rope tie, tan ribbon, and brass bell below the crook
+    mb.tube((0.004, -0.002, h - 0.12), (0.006, -0.004, h - 0.06), 0.026, 0.026, sides=sides, color="rope")
+    mb.plate([(0.026, -0.005, h - 0.09), (0.055, -0.01, h - 0.19), (0.032, -0.01, h - 0.20), (0.012, -0.004, h - 0.1)], 0.006, "parchment")
+    mb.sphere((-0.028, -0.012, h - 0.12), 0.022, _q(hq, 6, 4), _q(hq, 4, 3), "brass", smooth=False)
+    # Small chipmunk perched atop the crook
+    perch = (0.0, -0.055, h + 0.165)
+    mb.sphere(perch, (0.028, 0.04, 0.032), _q(hq, 6, 4), _q(hq, 4, 3), "wood_light", smooth=hq)
+    mb.sphere((0.0, -0.088, h + 0.195), (0.022, 0.024, 0.022), _q(hq, 6, 4), _q(hq, 4, 3), "wood_light", smooth=hq)
+    # Bushy upturned tail and stripes
+    mb.path([(0.0, -0.02, h + 0.165), (0.0, 0.015, h + 0.205), (0.0, 0.005, h + 0.25)], [0.014, 0.022, 0.01], _q(hq, 5, 3), "wood_mid")
+    if hq:
+        for sx in (-0.013, 0.013):
+            mb.sphere((sx, -0.088, h + 0.214), (0.006, 0.004, 0.01), 4, 3, "wood_dark", smooth=False)
+            mb.box((sx, -0.052, h + 0.19), (0.008, 0.05, 0.008), "wood_dark")
+        mb.sphere((0.0, -0.06, h + 0.145), (0.022, 0.03, 0.012), 4, 3, "canvas", smooth=False)
+    mb.socket("grip", (0, 0, 0.62))
+    mb.socket("trail_tip", (0, -0.05, h + 0.25))
+
+
+def blowgun(mb, hq):
+    """Rue's carved bamboo/wood blowgun: long slender tube with leather grip, brass collar, and leaf accent."""
+    sides = _q(hq, 8, 5)
+    mb.tube((0, 0, -0.08), (0, 0, 0.72), 0.022, 0.018, sides=sides, color="wood_light")
+    # Dark interior bore cap & brass mouthpiece/muzzle bands
+    mb.tube((0, 0, -0.08), (0, 0, -0.03), 0.025, 0.024, sides=sides, color="brass")
+    mb.tube((0, 0, 0.04), (0, 0, 0.24), 0.025, 0.025, sides=sides, color="leather_dark")
+    mb.tube((0, 0, 0.44), (0, 0, 0.48), 0.022, 0.022, sides=sides, color="brass")
+    mb.tube((0, 0, 0.68), (0, 0, 0.725), 0.023, 0.024, sides=sides, color="brass")
+    if hq:
+        mb.sphere((0, 0, 0.725), (0.012, 0.012, 0.004), 6, 3, "eye_dark", smooth=False)
+        mb.plate([(0.018, 0, 0.48), (0.055, 0, 0.54), (0.022, 0, 0.56)], 0.006, "grass")
+        mb.plate([(-0.018, 0, 0.50), (-0.05, 0, 0.56), (-0.02, 0, 0.58)], 0.006, "grass_dark")
+    mb.socket("grip", (0, 0, 0.14))
+    mb.socket("trail_tip", (0, 0, 0.73))
+
+
+def poison_dart(mb, hq):
+    """Rue's venom-tipped blowgun dart pointing along +Z, with green fletched tuft and glowing toxic point."""
+    sides = _q(hq, 6, 4)
+    mb.tube((0, 0, 0.0), (0, 0, 0.36), 0.007, 0.006, sides=sides, color="wood_dark")
+    # Bright green fluffy dart tail
+    mb.tube((0, 0, 0.0), (0, 0, 0.09), 0.028, 0.008, sides=sides, color="grass")
+    if hq:
+        mb.sphere((0, 0, 0.02), 0.024, 6, 3, "grass_dark", smooth=False)
+    # Steel needle & toxic venom bead
+    mb.tube((0, 0, 0.35), (0, 0, 0.48), 0.016, 0.002, sides=sides, color="iron_light")
+    mb.sphere((0, 0, 0.41), 0.018, _q(hq, 6, 4), _q(hq, 4, 3), "toxic", smooth=hq)
+    mb.socket("tip", (0, 0, 0.48))
+
+
+def gnome_hammer(mb, hq):
+    """Rue's giant brown-and-tan wooden mallet (King Dedede style): oversized barrel head with tan end faces,
+    brass hoops, and a heavy wooden handle gripped near the pommel."""
+    sides = _q(hq, 12, 7)
+    # Long thick wooden handle along +Z
+    mb.tube((0, 0, -0.14), (0, 0, 1.10), 0.036, 0.042, sides=_q(hq, 8, 4), color="wood_mid")
+    mb.tube((0, 0, -0.02), (0, 0, 0.34), 0.044, 0.044, sides=_q(hq, 8, 4), color="leather")
+    mb.sphere((0, 0, -0.15), 0.052, _q(hq, 8, 4), _q(hq, 4, 3), "brass", smooth=False)
+    # Giant brown barrel mallet head oriented along X (-0.42 to +0.42) so end faces strike cleanly
+    hz = 1.16
+    with mb.xf(Matrix.Translation((0, 0, hz)) @ Matrix.Rotation(math.pi / 2, 4, "Y")):
+        # Rich brown barrel body
+        mb.lathe([
+            (0.22, -0.40), (0.28, -0.32), (0.31, -0.16), (0.31, 0.16), (0.28, 0.32), (0.22, 0.40),
+        ], sides, "wood_mid", smooth=hq, caps=(False, False))
+        # Wide tan flat striking faces at both ends
+        for sign in (1, -1):
+            z0, z1 = sign * 0.38, sign * 0.44
+            lo, hi = min(z0, z1), max(z0, z1)
+            mb.lathe([(0.22, lo), (0.22, hi)], sides, "wood_deck", smooth=False, caps=(True, True))
+        # Dark brown / brass reinforcing hoops around barrel
+        for bx in (-0.28, 0.28):
+            mb.lathe([(0.295, bx - 0.035), (0.295, bx + 0.035)], sides, "wood_dark", smooth=False)
+        if hq:
+            for bx in (-0.36, 0.36):
+                mb.lathe([(0.245, bx - 0.02), (0.245, bx + 0.02)], sides, "brass", smooth=False)
+            # Tan/gold star-like emblem on the side of the brown barrel
+            for sy in (-0.312, 0.312):
+                mb.sphere((0, sy, 0), (0.09, 0.015, 0.09), 5, 3, "parchment", smooth=False)
+    mb.socket("grip", (0, 0, 0.14))
+    mb.socket("trail_tip", (0.44, 0, hz))
+
+
+def knight_broadsword(mb, hq):
+    """Vane Silver Knight's broadsword: straight double-edged silver blade with steel fuller, ornate gold
+    crossguard with swept quillons, dark leather grip, and faceted gold wheel pommel."""
+    sides = _q(hq, 6, 4)
+    mb.sphere((0, 0, 0.026), (0.032, 0.02, 0.032), sides, 3, "gold", smooth=False)
+    mb.tube((0, 0, 0.05), (0, 0, 0.19), 0.017, 0.019, sides=sides, color="leather_dark")
+    if hq:
+        for z in (0.09, 0.14):
+            mb.tube((0, 0, z - 0.005), (0, 0, z + 0.005), 0.022, sides=sides, color="gold")
+    mb.box((0, 0, 0.2), (0.21, 0.03, 0.022), "gold")
+    if hq:
+        for sign in (1, -1):
+            mb.path([(sign * 0.09, 0, 0.2), (sign * 0.135, 0, 0.22), (sign * 0.145, 0, 0.25)], [0.01, 0.008, 0.004], 4, "gold")
+        mb.sphere((0, 0, 0.205), (0.032, 0.024, 0.028), 6, 3, "gold", smooth=False)
+        mb.sphere((0, -0.02, 0.205), (0.014, 0.008, 0.014), 5, 3, "gem_red", smooth=False)
+        mb.plate([(-0.034, 0, 0.21), (0.034, 0, 0.21), (0.026, 0, 0.9), (0.0, 0, 1.04), (-0.026, 0, 0.9)], 0.008, "silver")
+        mb.plate([(-0.008, -0.005, 0.24), (0.008, -0.005, 0.24), (0.005, -0.005, 0.84), (-0.005, -0.005, 0.84)], 0.003, "steel")
+    else:
+        mb.plate([(-0.034, 0, 0.21), (0.034, 0, 0.21), (0.024, 0, 0.9), (0.0, 0, 1.04), (-0.024, 0, 0.9)], 0.011, "silver")
+    mb.socket("grip", (0, 0, 0.11))
+    mb.socket("trail_tip", (0, 0, 1.04))
+
+
+def silver_dagger(mb, hq):
+    """Vane Shadow Thief's dagger: sleek silver double-edged blade with steel fuller, slim crossguard, and dark grip."""
+    sides = _q(hq, 6, 4)
+    mb.sphere((0, 0, 0.018), (0.02, 0.02, 0.026), sides, 3, "silver", smooth=False)
+    mb.tube((0, 0, 0.034), (0, 0, 0.138), 0.015, 0.016, sides=sides, color="leather_dark")
+    if hq:
+        mb.tube((0, 0, 0.08), (0, 0, 0.09), 0.019, sides=sides, color="silver")
+        mb.path([(-0.068, 0, 0.16), (0, 0, 0.14), (0.068, 0, 0.16)], [0.008, 0.012, 0.008], 4, "silver")
+        mb.plate([(-0.02, 0, 0.15), (0.02, 0, 0.15), (0.012, 0, 0.4), (0, 0, 0.48), (-0.012, 0, 0.4)], 0.007, "silver")
+        mb.plate([(-0.004, -0.004, 0.18), (0.004, -0.004, 0.18), (0.002, -0.004, 0.38), (-0.002, -0.004, 0.38)], 0.002, "steel")
+    else:
+        mb.box((0, 0, 0.145), (0.11, 0.022, 0.016), "silver")
+        mb.plate([(-0.02, 0, 0.15), (0.02, 0, 0.15), (0, 0, 0.48)], 0.01, "silver")
+    mb.socket("grip", (0, 0, 0.08))
+    mb.socket("trail_tip", (0, 0, 0.48))
+
+
+def revolver(mb, hq):
+    """Vane Crimson Outlaw's six-shooter revolver, oriented for gun.R and gun.L like SM_Prop_DuelPistol."""
+    upright = Matrix(((0, 0, 1, 0), (-1, 0, 0, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
+    with mb.xf(upright):
+        z = 0.21
+        sides = _q(hq, 8, 5)
+        # Long barrel and ejector rod
+        mb.tube((0, -0.01, z), (0, -0.34, z), 0.015, 0.014, sides=sides, color="silver")
+        mb.box((0, -0.04, z - 0.012), (0.022, 0.17, 0.024), "iron")
+        # Revolving six-shot cylinder
+        with mb.xf(Matrix.Translation((0, 0.055, z - 0.005)) @ _y_axis()):
+            mb.lathe([(0.032, -0.036), (0.032, 0.036)], _q(hq, 8, 6), "iron_light", smooth=False)
+        # Curved wooden revolver grip
+        mb.path([(0, 0.095, z - 0.015), (0, 0.135, z - 0.065), (0, 0.175, z - 0.165), (0, 0.185, z - 0.195)],
+                [0.02, 0.023, 0.028, 0.031], sides, "wood_mid")
+        if hq:
+            # Top strap, front sight, hammer spur, trigger guard, and brass butt cap
+            mb.box((0, 0.045, z + 0.022), (0.018, 0.11, 0.012), "iron")
+            mb.plate([(0, -0.305, z + 0.012), (0, -0.33, z + 0.012), (0, -0.325, z + 0.032)], 0.005, "brass")
+            mb.tube((0, 0.09, z + 0.02), (0, 0.125, z + 0.048), 0.007, 0.004, sides=4, color="brass")
+            mb.path([(0, 0.01, z - 0.024), (0, 0.03, z - 0.062), (0, 0.08, z - 0.058), (0, 0.095, z - 0.024)], [0.005] * 4, 4, "brass")
+            mb.sphere((0, 0.185, z - 0.198), (0.024, 0.032, 0.014), 6, 3, "brass", smooth=False)
+        mb.socket("grip", (0, 0.145, z - 0.115))
+        mb.socket("muzzle", (0, -0.35, z))
+        mb.socket("trail_tip", (0, -0.35, z))
+
+
+def warlord_blade(mb, hq):
+    """Vane Underworld Warlord's greatsword: jagged dark-iron blade with glowing ember fuller, horned
+    iron crossguard with ember core, crimson-and-leather grip, and spiked pommel."""
+    sides = _q(hq, 6, 4)
+    mb.sphere((0, 0, 0.028), (0.034, 0.024, 0.034), sides, 3, "iron", smooth=False)
+    if hq:
+        mb.tube((0, 0, 0.0), (0, 0, -0.025), 0.012, 0.002, sides=4, color="iron_light")
+    mb.tube((0, 0, 0.05), (0, 0, 0.2), 0.018, 0.02, sides=sides, color="leather_dark")
+    if hq:
+        for z in (0.09, 0.13, 0.17):
+            mb.tube((0, 0, z - 0.005), (0, 0, z + 0.005), 0.023, sides=sides, color="gem_red")
+    mb.box((0, 0, 0.21), (0.24, 0.034, 0.026), "iron")
+    for sign in (1, -1):
+        mb.path([(sign * 0.1, 0, 0.21), (sign * 0.155, 0, 0.245), (sign * 0.17, 0, 0.29)],
+                [0.014, 0.01, 0.003], _q(hq, 4, 3), "iron_light")
+    mb.sphere((0, 0, 0.215), (0.034, 0.028, 0.03), 6 if hq else 4, 3, "iron", smooth=False)
+    mb.sphere((0, -0.022, 0.215), (0.016, 0.01, 0.016), 5 if hq else 4, 3, "ember", smooth=False)
+    if hq:
+        outline = [(-0.042, 0.22), (0.042, 0.22), (0.05, 0.42), (0.038, 0.48), (0.048, 0.62), (0.036, 0.68),
+                   (0.045, 0.84), (0.032, 0.94), (0.0, 1.08), (-0.032, 0.94), (-0.045, 0.84),
+                   (-0.036, 0.68), (-0.048, 0.62), (-0.038, 0.48), (-0.05, 0.42)]
+        mb.plate([(x, 0, z) for x, z in outline], 0.01, "iron")
+        mb.plate([(-0.009, -0.006, 0.25), (0.009, -0.006, 0.25), (0.006, -0.006, 0.88), (-0.006, -0.006, 0.88)], 0.003, "ember")
+    else:
+        mb.plate([(-0.042, 0, 0.22), (0.042, 0, 0.22), (0.038, 0, 0.92), (0.0, 0, 1.08), (-0.038, 0, 0.92)], 0.012, "iron")
+    mb.socket("grip", (0, 0, 0.11))
+    mb.socket("trail_tip", (0, 0, 1.08))
+
+
+
+
+
