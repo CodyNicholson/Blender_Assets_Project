@@ -4075,6 +4075,19 @@
         }
       }
     },
+    "Skill_ArcCoil": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_ArcCoil_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_ArcCoil_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_Backstab": {
       "source_model": null,
       "variants": {
@@ -4162,6 +4175,19 @@
         },
         "LQ": {
           "file": "T_Icon_Skill_Concoction_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_CoreInfusion": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_CoreInfusion_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_CoreInfusion_LQ.png",
           "size": 128
         }
       }
@@ -4439,6 +4465,19 @@
         }
       }
     },
+    "Skill_LanternLance": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_LanternLance_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_LanternLance_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_LanternVigil": {
       "source_model": null,
       "variants": {
@@ -4452,6 +4491,19 @@
         }
       }
     },
+    "Skill_LatticeOverload": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_LatticeOverload_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_LatticeOverload_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_LightningBolt": {
       "source_model": null,
       "variants": {
@@ -4461,6 +4513,19 @@
         },
         "LQ": {
           "file": "T_Icon_Skill_LightningBolt_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_LightningRod": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_LightningRod_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_LightningRod_LQ.png",
           "size": 128
         }
       }
@@ -4500,6 +4565,19 @@
         },
         "LQ": {
           "file": "T_Icon_Skill_MatronRebuke_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_MissileFlurry": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_MissileFlurry_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_MissileFlurry_LQ.png",
           "size": 128
         }
       }
@@ -4608,6 +4686,19 @@
         }
       }
     },
+    "Skill_PrimeCascade": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_PrimeCascade_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_PrimeCascade_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_QuickDraw": {
       "source_model": null,
       "variants": {
@@ -4630,6 +4721,19 @@
         },
         "LQ": {
           "file": "T_Icon_Skill_RaiseTheFallen_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_RiftRain": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_RiftRain_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_RiftRain_LQ.png",
           "size": 128
         }
       }
@@ -4725,6 +4829,19 @@
         }
       }
     },
+    "Skill_SquallLine": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_SquallLine_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_SquallLine_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_StaticSnare": {
       "source_model": null,
       "variants": {
@@ -4764,6 +4881,32 @@
         }
       }
     },
+    "Skill_ThunderclapDraw": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_ThunderclapDraw_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_ThunderclapDraw_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_UnleashedProtocol": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_UnleashedProtocol_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_UnleashedProtocol_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Skill_VeilOfLife": {
       "source_model": null,
       "variants": {
@@ -4773,6 +4916,19 @@
         },
         "LQ": {
           "file": "T_Icon_Skill_VeilOfLife_LQ.png",
+          "size": 128
+        }
+      }
+    },
+    "Skill_WarCinderRecharge": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Skill_WarCinderRecharge_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Skill_WarCinderRecharge_LQ.png",
           "size": 128
         }
       }
@@ -48166,6 +48322,55 @@
       },
       "default_faction": "Gilded"
     },
+    "SK_Brask": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2380
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 854
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.176,
+            0.0086
+          ],
+          "head_top": [
+            0.0,
+            1.813,
+            0.0086
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5288,
+            0.0086
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.176,
+            0.0086
+          ],
+          "head_top": [
+            0.0,
+            1.813,
+            0.0086
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5288,
+            0.0086
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
     "SK_MarshalVance": {
       "variants": {
         "HQ": {
@@ -48362,6 +48567,300 @@
       },
       "default_faction": "Gnome"
     },
+    "SK_Rachit": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3376
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1064
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.224,
+            0.0767
+          ],
+          "head_top": [
+            0.0,
+            1.887,
+            0.0767
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5912,
+            0.0767
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.224,
+            0.0741
+          ],
+          "head_top": [
+            0.0,
+            1.887,
+            0.0741
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5912,
+            0.0741
+          ]
+        }
+      },
+      "default_faction": "Crimson"
+    },
+    "SK_RachitNoble": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3660
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1092
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.224,
+            0.0633
+          ],
+          "head_top": [
+            0.0,
+            1.887,
+            0.0633
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5912,
+            0.0633
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.224,
+            0.0444
+          ],
+          "head_top": [
+            0.0,
+            1.887,
+            0.0444
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5912,
+            0.0444
+          ]
+        }
+      },
+      "default_faction": "Azure"
+    },
+    "SK_RachitSwordsman": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3178
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1016
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.224,
+            -0.0537
+          ],
+          "head_top": [
+            0.0,
+            1.887,
+            -0.0537
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5912,
+            -0.0537
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.224,
+            -0.0532
+          ],
+          "head_top": [
+            0.0,
+            1.887,
+            -0.0532
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5912,
+            -0.0532
+          ]
+        }
+      },
+      "default_faction": "Bosun"
+    },
+    "SK_Seraphyne": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3344
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 782
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.236,
+            0.0397
+          ],
+          "head_top": [
+            0.0,
+            1.9055,
+            0.0397
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.6068,
+            0.0397
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.236,
+            0.0522
+          ],
+          "head_top": [
+            0.0,
+            1.9055,
+            0.0522
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.6068,
+            0.0522
+          ]
+        }
+      },
+      "default_faction": "Syndicate"
+    },
+    "SK_SeraphyneTechnologist": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3178
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 810
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.236,
+            0.0397
+          ],
+          "head_top": [
+            0.0,
+            1.9055,
+            0.0397
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.6068,
+            0.0397
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.236,
+            0.046
+          ],
+          "head_top": [
+            0.0,
+            1.9055,
+            0.046
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.6068,
+            0.046
+          ]
+        }
+      },
+      "default_faction": "Azure"
+    },
+    "SK_SeraphyneBioengineer": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2876
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 638
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.236,
+            0.0397
+          ],
+          "head_top": [
+            0.0,
+            1.9055,
+            0.0397
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.6068,
+            0.0397
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.236,
+            0.0522
+          ],
+          "head_top": [
+            0.0,
+            1.9055,
+            0.0522
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.6068,
+            0.0522
+          ]
+        }
+      },
+      "default_faction": "Emerald"
+    },
     "SK_RookArmada": {
       "variants": {
         "HQ": {
@@ -48478,11 +48977,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1992
+          "tris": 2312
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 624
+          "tris": 708
         }
       },
       "sockets": {
@@ -48490,34 +48989,34 @@
           "chest_centre": [
             0.0,
             1.2,
-            0.1708
+            0.1771
           ],
           "head_top": [
             0.0,
             1.85,
-            0.1708
+            0.1771
           ],
           "portrait_look_at": [
             0.0,
             1.56,
-            0.1708
+            0.1771
           ]
         },
         "LQ": {
           "chest_centre": [
             -0.0004,
             1.2,
-            0.1882
+            0.1791
           ],
           "head_top": [
             -0.0004,
             1.85,
-            0.1882
+            0.1791
           ],
           "portrait_look_at": [
             -0.0004,
             1.56,
-            0.1882
+            0.1791
           ]
         }
       },
@@ -50415,6 +50914,274 @@
         "root",
         "hips",
         "chest",
+        "neck",
+        "head",
+        "jaw",
+        "muzzle",
+        "tail.1",
+        "tail.2",
+        "upper_leg.FL",
+        "lower_leg.FL",
+        "foot.FL",
+        "upper_leg.FR",
+        "lower_leg.FR",
+        "foot.FR",
+        "upper_leg.BL",
+        "lower_leg.BL",
+        "foot.BL",
+        "upper_leg.BR",
+        "lower_leg.BR",
+        "foot.BR"
+      ]
+    },
+    "SK_WarCinder": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 1728,
+          "clips": {
+            "Idle": {
+              "loop": true,
+              "frames": 48,
+              "seconds": 2.0
+            },
+            "Walk": {
+              "loop": true,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Run": {
+              "loop": true,
+              "frames": 18,
+              "seconds": 0.75
+            },
+            "AttackMelee": {
+              "loop": false,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "AttackRanged": {
+              "loop": false,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Hit": {
+              "loop": false,
+              "frames": 18,
+              "seconds": 0.75
+            },
+            "Block": {
+              "loop": false,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Death": {
+              "loop": false,
+              "frames": 36,
+              "seconds": 1.5
+            },
+            "Victory": {
+              "loop": true,
+              "frames": 36,
+              "seconds": 1.5
+            },
+            "Grapple": {
+              "loop": true,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Talk": {
+              "loop": true,
+              "frames": 32,
+              "seconds": 1.333
+            },
+            "Work": {
+              "loop": true,
+              "frames": 36,
+              "seconds": 1.5
+            },
+            "Surrender": {
+              "loop": false,
+              "frames": 28,
+              "seconds": 1.167
+            },
+            "Taunt": {
+              "loop": false,
+              "frames": 30,
+              "seconds": 1.25
+            },
+            "Fire": {
+              "loop": false,
+              "frames": 40,
+              "seconds": 1.667
+            },
+            "Recharge": {
+              "loop": false,
+              "frames": 44,
+              "seconds": 1.833
+            },
+            "MissileFlurry": {
+              "loop": false,
+              "frames": 60,
+              "seconds": 2.5
+            }
+          }
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1212,
+          "clips": {
+            "Idle": {
+              "loop": true,
+              "frames": 48,
+              "seconds": 2.0
+            },
+            "Walk": {
+              "loop": true,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Run": {
+              "loop": true,
+              "frames": 18,
+              "seconds": 0.75
+            },
+            "AttackMelee": {
+              "loop": false,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "AttackRanged": {
+              "loop": false,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Hit": {
+              "loop": false,
+              "frames": 18,
+              "seconds": 0.75
+            },
+            "Block": {
+              "loop": false,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Death": {
+              "loop": false,
+              "frames": 36,
+              "seconds": 1.5
+            },
+            "Victory": {
+              "loop": true,
+              "frames": 36,
+              "seconds": 1.5
+            },
+            "Grapple": {
+              "loop": true,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Talk": {
+              "loop": true,
+              "frames": 32,
+              "seconds": 1.333
+            },
+            "Work": {
+              "loop": true,
+              "frames": 36,
+              "seconds": 1.5
+            },
+            "Surrender": {
+              "loop": false,
+              "frames": 28,
+              "seconds": 1.167
+            },
+            "Taunt": {
+              "loop": false,
+              "frames": 30,
+              "seconds": 1.25
+            },
+            "Fire": {
+              "loop": false,
+              "frames": 40,
+              "seconds": 1.667
+            },
+            "Recharge": {
+              "loop": false,
+              "frames": 44,
+              "seconds": 1.833
+            },
+            "MissileFlurry": {
+              "loop": false,
+              "frames": 60,
+              "seconds": 2.5
+            }
+          }
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.02,
+            -0.0017
+          ],
+          "head_top": [
+            0.0,
+            1.98,
+            0.6783
+          ],
+          "missile_port_L": [
+            0.27,
+            1.36,
+            -0.0017
+          ],
+          "missile_port_R": [
+            -0.27,
+            1.36,
+            -0.0017
+          ],
+          "muzzle": [
+            0.0,
+            1.24,
+            1.5183
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.02,
+            -0.0017
+          ],
+          "head_top": [
+            0.0,
+            1.98,
+            0.6783
+          ],
+          "missile_port_L": [
+            0.27,
+            1.36,
+            -0.0017
+          ],
+          "missile_port_R": [
+            -0.27,
+            1.36,
+            -0.0017
+          ],
+          "muzzle": [
+            0.0,
+            1.24,
+            1.5183
+          ]
+        }
+      },
+      "default_faction": "Crimson",
+      "skeleton": [
+        "root",
+        "hips",
+        "chest",
+        "hatch.L",
+        "hatch.R",
         "neck",
         "head",
         "jaw",

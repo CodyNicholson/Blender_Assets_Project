@@ -48,7 +48,13 @@ Scrap Syndicate Warden Sorcerer Nomad Bosun Shadow); set the default in `catalog
 3. Skeleton (shared, 22 bones): `root hips spine chest neck head upper_arm/lower_arm/hand/weapon/gun.L|R
    thigh/shin/foot.L|R`. Clips (shared): Idle Walk AttackMelee AttackRanged Hit Block Death Victory Run
    Grapple Talk Work Surrender Taunt.
-4. Portrait: `portrait_cast.py`, `def <name>(p)` + `CAST["Name"] = _spec(...)`. Paint skin with
+4. Portrait: **Gemini first.** Write `assets/portrait_briefs/<Name>.md` (template in that folder's `README.md`), then
+   `python3 tools/gen_portrait.py generate <Name> [--likeness <review sheet>]` → look at the draft in
+   `../portrait-drafts/<Name>/` → `python3 tools/gen_portrait.py install <Name> <draft>` (both repos + `SUPPLIED`).
+   The key is `GEMINI_API_KEY` in the workspace `.env`, loaded by the script only: never open or print it.
+   If it exits 3 (free quota used up) tell the user the reset time it prints, or if it exits 4 (no image model on
+   the key) say so, and fall back to the renderer below; the name stays in `../portrait-drafts/PENDING.md` to redo
+   with Gemini later. **Fallback renderer:** `portrait_cast.py`, `def <name>(p)` + `CAST["Name"] = _spec(...)`. Paint skin with
    `p.paint.blob/line(x, z...)` **before** `finish()`; +x is the viewer's right (the character's left).
    Clothes are `p.sweep/plate/ball(..., root=p.body_root)` with y ≈ −0.6 to −1.0, z −1.2 to −2.9.
 
@@ -65,7 +71,11 @@ Scrap Syndicate Warden Sorcerer Nomad Bosun Shadow); set the default in `catalog
 1. Build, then review: `python3 tools/review_sheet.py SK_Name SM_Prop_X`. Prints tris vs budget and ONE sheet
    per asset (HQ row over LQ row: front, ¾, back, + mid-walk pose for rigs). Open only that sheet, once per iteration.
 2. Gate and export: delegate to `mobile-asset-optimizer` (it runs `python3 tools/gate.py <assets…>`).
-3. 2D art: `python3 tools/make_art.py icons Weapon_X` · `portraits Name` · `glyphs` · `appicon <dir>`.
+3. 2D art: portraits come from `tools/gen_portrait.py` (Gemini; see Character step 4). Otherwise
+   `python3 tools/make_art.py icons Weapon_X` · `glyphs` · `appicon <dir>` · `portraits Name` (fallback only).
+   Shipped portraits are illustrations, not renders: names in `portrait_cast.SUPPLIED` are skipped
+   (`--force` overwrites them). Supplied art goes in as `T_Portrait_<Name>_HQ.png` 512² + `_LQ.png` 256² RGB, in
+   both `assets/textures/production/` and Unity's `Resources/Art/Portraits/`; add the name to `SUPPLIED`.
 4. Manifest: `tools/refresh_manifest.sh` (regenerates, diffs against HEAD, validates production).
 5. Unity: `python3 tools/sync_to_unity.py SK_Name SM_Prop_X --textures T_Portrait_Name T_Icon_Weapon_X`
    (copies, bakes prefabs in a clone so the open editor is safe, copies back only the new files). Then point

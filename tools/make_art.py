@@ -5,6 +5,7 @@ is a mesh). Prints the files written.
     python3 tools/make_art.py icons Weapon_LightningStaff Ship_Mirage   # model icons named in fx_catalog.MODEL_ICONS
     python3 tools/make_art.py glyphs                                    # every glyph icon (HUD, skills, abilities)
     python3 tools/make_art.py portraits Ivo Hask                        # portrait_cast.CAST names
+                                                                        # (skips portrait_cast.SUPPLIED art; --force to replace it)
     python3 tools/make_art.py appicon <out_dir>                         # the app icon layers (fx_appicon)
 """
 import sys
@@ -39,7 +40,7 @@ def main():
         written = fx_icons.generate_glyphs(names or None)
     elif kind == "portraits":
         import portraits
-        written = portraits.render_all(names or None)
+        written = portraits.render_all(names or None, force="--force" in args)
     elif kind == "appicon":
         import fx_appicon
         written = fx_appicon.generate(names[0] if names else ".")

@@ -920,6 +920,37 @@ def motif(kind, x, y, rng):
         for k in np.arange(-0.2, 1.3, 0.11):
             wave = k + 0.09 * np.sin(x * 7.0 + k * 3) + (x - 0.5) * 0.3
             m |= np.abs(y - wave) < 0.012
+    elif kind == "starcity":
+        # Seraphyne's people: a colossal orbital ring arcing over a starry sky, and sleek monolith towers traced
+        # with light seams rising at both edges.
+        ring = np.hypot((x - 0.5) / 0.95, (y - 1.18) / 1.02)
+        m |= (np.abs(ring - 1.0) < 0.022) & (y < 0.62)
+        m |= (np.abs(ring - 0.955) < 0.005) & (y < 0.62)
+        for _ in range(70):
+            cx, cy = rng.uniform(0, 1), rng.uniform(0, 0.55)
+            m |= np.hypot(x - cx, y - cy) < rng.uniform(0.002, 0.006)
+        for x0, w, top, lean in ((0.0, 0.07, 0.42, 0.04), (0.08, 0.05, 0.6, -0.03), (0.13, 0.035, 0.72, 0.02),
+                                 (0.95, 0.07, 0.36, -0.04), (0.88, 0.05, 0.55, 0.03), (0.83, 0.035, 0.7, -0.02)):
+            tower = (x > x0 - w) & (x < x0 + w) & (y > top + lean * (x - x0) / w)
+            m |= tower & ((np.abs(x - x0) > w * 0.82) | (np.abs(((y - top) * 9) % 1 - 0.5) < 0.04))
+        m |= (np.abs(y - 0.95) < 0.004)
+    elif kind == "forest":
+        # Ancient trunks at both edges with a few branches, a heavy canopy overhead, and fern fronds below.
+        for x0, w in ((0.05, 0.07), (0.2, 0.028), (0.95, 0.075), (0.81, 0.03), (0.32, 0.012), (0.7, 0.014)):
+            edge = x0 + 0.006 * np.sin(y * 7 + x0 * 20)
+            m |= (np.abs(x - edge) < w * (1 + 0.5 * np.clip(y - 0.8, 0, 1))) & (y > 0.08)
+        for x0, y0, dx in ((0.1, 0.34, 0.12), (0.2, 0.52, 0.1), (0.9, 0.28, -0.12), (0.81, 0.46, -0.1)):
+            t = np.clip((x - x0) / dx, 0, 1)
+            m |= (np.abs(y - (y0 - 0.12 * t)) < 0.012 * (1.2 - t)) & ((x - x0) * np.sign(dx) > 0) & ((x - x0) * np.sign(dx) < abs(dx))
+        for _ in range(22):
+            cx, cy, r = rng.uniform(-0.05, 1.05), rng.uniform(-0.06, 0.12), rng.uniform(0.05, 0.1)
+            m |= np.hypot(x - cx, (y - cy) * 1.3) < r
+        for cx in (0.12, 0.88):
+            for k in range(7):
+                a = -2.7 + k * 0.32 if cx < 0.5 else -0.44 - k * 0.32
+                ex, ey = cx + 0.24 * np.cos(a), 1.0 + 0.24 * np.sin(a)
+                t = np.clip(((x - cx) * (ex - cx) + (y - 1.0) * (ey - 1.0)) / 0.0576, 0, 1)
+                m |= np.hypot(x - cx - t * (ex - cx), y - 1.0 - t * (ey - 1.0)) < 0.01 * (1.2 - t)
     elif kind == "storm":
         for k, (x0, y0) in enumerate(((0.1, 0.0), (0.88, 0.0), (0.04, 0.5), (0.97, 0.44))):
             pts = [(x0, y0)]

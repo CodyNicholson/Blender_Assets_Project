@@ -25,6 +25,7 @@ import story_env
 import story_props
 import story_ships
 import story_vfx
+import war_cinder
 
 _SHIP = "hero"
 _CHAR = "hero"
@@ -303,6 +304,7 @@ DEFAULT_FACTIONS = {
     "SK_CassianAdmiral": "Gilded",
     "SK_CassianUnleashed": "Gilded",
     "SK_ExchequerVaelen": "Gilded",
+    "SK_Brask": "Gilded",
     "SK_MarshalVance": "Gilded",
     "SK_Emperor": "Gilded",
     "SK_EmperorAscendant": "Gilded",
@@ -314,6 +316,8 @@ DEFAULT_FACTIONS = {
     "SK_May": "Gilded",
     "SK_Gimble": "Scrap",
     "SK_Rue": "Gnome",
+    "SK_Rachit": "Crimson", "SK_RachitNoble": "Azure", "SK_RachitSwordsman": "Bosun",
+    "SK_Seraphyne": "Syndicate", "SK_SeraphyneTechnologist": "Azure", "SK_SeraphyneBioengineer": "Emerald",
     "SM_Prop_ForagerStaff": "Gnome",
     "SM_Prop_Blowgun": "Gnome",
     "SM_Prop_PoisonDart": "Gnome",
@@ -326,6 +330,7 @@ DEFAULT_FACTIONS = {
     "SM_Prop_Revolver": "Crimson",
     "SM_Prop_WarlordBlade": "Obsidian",
     "SK_Malakor": "Warden",
+    "SK_WarCinder": "Crimson",
     **fleet_ships.FLEET_FACTIONS,
     **ship_styles.STYLE_FACTIONS,
     **ship_decks.SHIP_DECK_FACTIONS,
@@ -346,6 +351,7 @@ def all_variants():
     for base in SKELETAL:
         variants += [(f"{base}_HQ", _CHAR), (f"{base}_LQ", f"{_CHAR}_low")]
     variants += [(f"{cinder.ASSET}_HQ", _CHAR), (f"{cinder.ASSET}_LQ", f"{_CHAR}_low")]
+    variants += [(f"{war_cinder.ASSET}_HQ", _CHAR), (f"{war_cinder.ASSET}_LQ", f"{_CHAR}_low")]
     return variants
 
 
@@ -368,6 +374,8 @@ def build(asset_name):
     joints = None
     if base == cinder.ASSET:
         joints = cinder.build(mb, hq)
+    elif base == war_cinder.ASSET:
+        joints = war_cinder.build(mb, hq)
     elif base in STORY_CAST:
         joints = story_characters.build(mb, STORY_CAST[base], hq)
     elif base in SKELETAL:
@@ -389,6 +397,9 @@ def prepare(asset_name):
         if base == cinder.ASSET:
             arm = characters.create_armature(asset_name, joints, offset, cinder.BONE_PARENTS)
             characters.add_clips(arm, cinder.CLIPS, cinder.BONE_PARENTS)
+        elif base == war_cinder.ASSET:
+            arm = characters.create_armature(asset_name, joints, offset, war_cinder.BONE_PARENTS)
+            characters.add_clips(arm, war_cinder.CLIPS, war_cinder.BONE_PARENTS)
         else:
             arm = characters.create_armature(asset_name, joints, offset)
             extra = story_characters.EXTRA_CLIPS.get(STORY_CAST.get(base), {})
@@ -448,6 +459,9 @@ def write_manifest():
             # Not the crew's skeleton: its own bones and clips.
             asset["variants"][quality]["clips"] = characters.clip_table(cinder.CLIPS)
             asset["skeleton"] = list(cinder.BONE_PARENTS)
+        elif base == war_cinder.ASSET:
+            asset["variants"][quality]["clips"] = characters.clip_table(war_cinder.CLIPS)
+            asset["skeleton"] = list(war_cinder.BONE_PARENTS)
         if STORY_CAST.get(base) in story_characters.EXTRA_CLIPS:
             # The crew's clips, plus a few of their own.
             asset["extra_clips"] = characters.clip_table(story_characters.EXTRA_CLIPS[STORY_CAST[base]])

@@ -1049,6 +1049,45 @@ def armada_officer(p):
         p.plate([(x, -0.82, -1.96), (x + 0.15, -0.82, -1.96), (x + 0.15, -0.82, -2.08), (x, -0.82, -2.08)], 0.03, (rgb(196, 36, 60), rgb(238, 238, 234), rgb(60, 90, 170))[k], root=p.body_root, outline=0.005)
 
 
+def brask(p):
+    """Regulator Brask, the Crown's pressure engineer and Odessa's old jailer. A florid, well-fed face, pleased with
+    itself: ginger mutton-chop sideburns and a waxed moustache, a smug half-smile, a brass jeweller's loupe clamped
+    over his right eye. A navy peaked cap with a brass gear badge, a navy-and-gold frock coat, gold epaulettes, a
+    gaudy row of medals and a brass pressure gauge pinned on like an order of merit."""
+    skin, shade, blush = rgb(244, 196, 164), rgb(170, 118, 118), rgb(226, 120, 100)
+    ginger = rgb(206, 104, 46)
+    brass, navy = rgb(218, 170, 74), rgb(30, 42, 92)
+    face(p, skin, shade, blush, rgb(110, 140, 170), ginger, inner=0.16, outer=0.2, thick=0.04, lid=0.4, up=0.07, low=0.034, gaze=-0.03, lip_alpha=0.3, bags=0.6, skin_shade=shade)
+    # Ruddy cheeks and a double chin.
+    for sign in (-1, 1):
+        p.paint.blob(sign * 0.42, -0.34, 0.13, 0.1, blush, 0.35)
+    p.paint.line([(-0.26, -0.98), (0, -1.03), (0.26, -0.98)], 0.005, shade, 0.6)
+    finish(p, skin, shade, neck=0.4)
+    # Mutton chops: thick ginger wedges from the temples down past the jaw.
+    for sign in (-1, 1):
+        p.sweep([(sign * 0.8, -0.42, 0.18), (sign * 0.84, -0.52, -0.2), (sign * 0.74, -0.7, -0.62), (sign * 0.5, -0.88, -0.84)], [0.1, 0.17, 0.16, 0.05], ginger, depth=0.7)
+    # The waxed moustache, tips curled up.
+    for sign in (-1, 1):
+        p.sweep([(sign * 0.03, -1.04, -0.44), (sign * 0.28, -1.03, -0.52), (sign * 0.56, -0.86, -0.42), (sign * 0.66, -0.78, -0.22)], [0.05, 0.08, 0.04, 0.004], ginger, depth=0.6)
+    # Brass jeweller's loupe over his right eye (the viewer's left), on a strap round the head.
+    eye_x = p.s.get("eye_x", 0.32)
+    p.ring((-eye_x, -1.06, 0.02), 0.15, 0.04, brass, gloss=0.8)
+    p.sweep([(-eye_x, -1.06, 0.02), (-eye_x, -1.22, 0.02)], [0.15, 0.12], brass, depth=1.0, gloss=0.8)
+    p.disc((-eye_x, -1.235, 0.02), 0.11, rgb(150, 220, 200), gloss=0.9, outline=0.01)
+    p.sweep([(-eye_x - 0.15, -0.98, 0.08), (-0.82, -0.5, 0.16), (-0.98, 0.0, 0.2)], 0.03, rgb(60, 40, 34), depth=0.5)
+    peaked_cap(p, navy, brass, badge=brass)
+    coat(p, 1.62, navy, rgb(44, 58, 116), rgb(236, 236, 240), gap=0.16, neck=0.48)
+    epaulettes(p, 1.62, rgb(240, 196, 84))
+    # Medals on his left breast (the viewer's right).
+    for k in range(4):
+        x = 0.62 + 0.18 * k
+        p.plate([(x, -0.86, -1.96), (x + 0.14, -0.86, -1.96), (x + 0.14, -0.86, -2.08), (x, -0.86, -2.08)], 0.03, (rgb(196, 36, 60), rgb(238, 238, 234), rgb(60, 90, 170), rgb(240, 196, 84))[k], root=p.body_root, outline=0.005)
+    # The pressure gauge pinned on like an order of merit, on his right breast.
+    p.ring((-0.82, -0.9, -2.0), 0.22, 0.05, brass, root=p.body_root, gloss=0.8)
+    p.disc((-0.82, -0.93, -2.0), 0.2, rgb(240, 236, 222), root=p.body_root, outline=0.01)
+    p.plate([(-0.82, -0.95, -2.0), (-0.7, -0.95, -1.86), (-0.72, -0.95, -2.0)], 0.01, rgb(200, 40, 40), root=p.body_root, outline=0.0)
+
+
 def royal_guard(p):
     """The finale's elite. Silver morion with a crimson comb, dark skin, a calm, dangerous, level stare."""
     skin, shade, blush = rgb(146, 96, 68), rgb(78, 44, 54), rgb(156, 80, 60)
@@ -1912,6 +1951,136 @@ def hale(p):
     p.sweep([(-0.52, -1.04, -1.58), (-0.49, -1.04, -2.0), (-0.54, -1.04, -2.2)], 0.025, gold, root=p.body_root, outline=0.0)
 
 
+def war_cinder(p):
+    """War Cinder: Rook's massive combat-modified robot fire hound — angular steel skull, crimson armor crest,
+    glowing ember eyes under a heavy brow, jagged silver fangs around a reinforced brass flamethrower snout,
+    and twin dorsal missile-bay pods rising behind armored shoulders."""
+    steel = rgb(78, 92, 112)
+    iron = rgb(52, 56, 66)
+    iron_light = rgb(116, 122, 134)
+    crimson = rgb(168, 38, 40)
+    brass = rgb(214, 164, 62)
+    gold = rgb(244, 194, 72)
+    silver = rgb(206, 214, 224)
+    ember = rgb(255, 118, 32)
+    flame = rgb(255, 224, 110)
+    abyss = rgb(24, 18, 22)
+
+    # Broad armored hound shoulders + dorsal missile bays + exhaust stacks (body_root).
+    p.ball((0.0, 0.35, -1.75), (1.75, 1.05, 0.95), iron, gloss=0.45, root=p.body_root)
+    p.ball((0.0, -0.05, -1.70), (1.15, 0.85, 0.72), steel, gloss=0.55, root=p.body_root)
+    p.plate([(-0.62, -0.82, -1.45), (0.62, -0.82, -1.45), (0.45, -0.82, -2.35), (-0.45, -0.82, -2.35)], 0.14, brass, gloss=0.85, root=p.body_root)
+    p.ball((0.0, -0.90, -1.85), (0.34, 0.14, 0.24), ember, root=p.body_root, outline=0.01)
+    for sign in (-1, 1):
+        # Shoulder pauldrons with crimson war-stripes & gold trim.
+        p.ball((sign * 1.48, 0.05, -1.48), (0.62, 0.62, 0.56), steel, gloss=0.55, root=p.body_root)
+        p.plate([(sign * 1.10, -0.45, -1.25), (sign * 1.78, -0.35, -1.25), (sign * 1.84, -0.38, -1.65), (sign * 1.15, -0.48, -1.65)], 0.10, crimson, root=p.body_root)
+        # Twin dorsal missile-bay collars + slightly popped hatches on shoulders.
+        p.ring((sign * 0.96, 0.10, -0.78), 0.34, 0.09, brass, gloss=0.85, normal=(0, -0.45, 0.9), root=p.body_root)
+        p.disc((sign * 0.96, 0.10, -0.78), 0.25, abyss, normal=(0, -0.45, 0.9), root=p.body_root)
+        p.plate([(sign * 0.65, 0.32, -0.42), (sign * 1.26, 0.32, -0.42), (sign * 1.22, 0.42, -0.72), (sign * 0.68, 0.42, -0.72)], 0.08, crimson, root=p.body_root)
+        # Exhaust stacks behind the missile pods.
+        p.sweep([(sign * 1.22, 0.55, -1.05), (sign * 1.52, 0.62, -0.10)], [0.16, 0.14], iron_light, gloss=0.6, root=p.body_root)
+        p.ring((sign * 1.52, 0.62, -0.06), 0.15, 0.045, brass, gloss=0.9, normal=(0.15, 0, 1), root=p.body_root)
+
+    # Thick armored neck.
+    p.sweep([(0.0, 0.35, -1.30), (0.0, 0.05, -0.55)], [0.76, 0.62], steel, depth=0.9, gloss=0.5, root=p.head_root)
+
+    # Massive armored war-hound skull (head_root).
+    p.ball((0.0, 0.05, 0.18), (0.86, 0.80, 0.68), steel, gloss=0.55, root=p.head_root)
+    p.plate([(-0.32, -0.45, 0.88), (0.32, -0.45, 0.88), (0.26, 0.45, 0.84), (-0.26, 0.45, 0.84)], 0.12, crimson, root=p.head_root)
+    for sign in (-1, 1):
+        # Swept armored blade ears with brass collars.
+        p.plate([(sign * 0.42, -0.05, 0.62), (sign * 0.68, -0.05, 0.62), (sign * 0.92, 0.15, 1.58), (sign * 0.58, 0.10, 1.42)], 0.11, iron, gloss=0.5, root=p.head_root)
+        p.ball((sign * 0.56, -0.05, 0.66), (0.16, 0.14, 0.12), brass, gloss=0.85, root=p.head_root)
+        # Cheek armor guards.
+        p.plate([(sign * 0.58, -0.58, 0.10), (sign * 0.82, -0.35, 0.10), (sign * 0.78, -0.35, -0.78), (sign * 0.54, -0.58, -0.78)], 0.14, iron, gloss=0.5, root=p.head_root)
+        # Glowing ember eyes under heavy slanted brow plates.
+        p.ball((sign * 0.38, -0.68, 0.28), (0.16, 0.08, 0.11), ember, root=p.head_root, outline=0.008)
+        p.ball((sign * 0.37, -0.74, 0.28), (0.07, 0.04, 0.06), flame, root=p.head_root, outline=0.0)
+        p.plate([(sign * 0.12, -0.74, 0.42), (sign * 0.62, -0.64, 0.48), (sign * 0.62, -0.64, 0.36), (sign * 0.12, -0.74, 0.32)], 0.09, iron, gloss=0.55, root=p.head_root)
+
+    # Upper and lower steel jaws with jagged silver fangs.
+    p.plate([(-0.56, -0.58, 0.02), (0.56, -0.58, 0.02), (0.24, -1.42, -0.04), (-0.24, -1.42, -0.04)], 0.16, silver, gloss=0.8, root=p.head_root)
+    p.plate([(-0.46, -0.55, -0.62), (0.46, -0.55, -0.62), (0.20, -1.32, -0.68), (-0.20, -1.32, -0.68)], 0.14, silver, gloss=0.8, root=p.head_root)
+    p.plate([(-0.24, -0.92, -0.70), (0.24, -0.92, -0.70), (0.16, -1.26, -0.74), (-0.16, -1.26, -0.74)], 0.08, crimson, root=p.head_root)
+    for sign in (-1, 1):
+        for fx, fy in ((0.44, -0.78), (0.32, -1.02), (0.20, -1.24)):
+            p.plate([(sign * (fx - 0.045), fy, -0.04), (sign * (fx + 0.045), fy, -0.04), (sign * fx, fy - 0.03, -0.28)], 0.035, rgb(244, 246, 250), root=p.head_root)
+            p.plate([(sign * (fx - 0.04), fy, -0.62), (sign * (fx + 0.04), fy, -0.62), (sign * fx, fy - 0.03, -0.40)], 0.035, rgb(244, 246, 250), root=p.head_root)
+
+    # Reinforced brass flamethrower cannon snout with glowing ember pilot core.
+    p.sweep([(0.0, -0.55, -0.32), (0.0, -1.38, -0.34)], [0.34, 0.30], brass, gloss=0.88, root=p.head_root)
+    p.ring((0.0, -1.40, -0.34), 0.28, 0.075, gold, gloss=0.92, normal=(0, -1, 0), root=p.head_root)
+    p.disc((0.0, -1.43, -0.34), 0.22, abyss, normal=(0, -1, 0), root=p.head_root)
+    p.disc((0.0, -1.44, -0.34), 0.12, ember, normal=(0, -1, 0), root=p.head_root, flat=True)
+    p.disc((0.0, -1.445, -0.34), 0.055, flame, normal=(0, -1, 0), root=p.head_root, flat=True)
+
+
+def _seraphyne(p):
+    """Seraphyne's face and hair, shared by her styles (from her supplied star-knight portrait): deep brown skin,
+    fine arched brows, warm dark eyes with a winged flick of liner, full lips in a calm, knowing half-smile, and
+    tight cornrows swept straight back over the crown into a coiled knot at the nape."""
+    skin, shade, blush = rgb(128, 80, 56), rgb(88, 52, 46), rgb(150, 82, 64)
+    hair, hair2 = rgb(26, 20, 22), rgb(52, 40, 42)
+    p.s["smile"] = 0.09
+    face(p, skin, shade, blush, rgb(80, 50, 32), rgb(24, 16, 16), inner=0.09, outer=0.08, thick=0.02,
+         lip=rgb(150, 66, 66), lip_alpha=0.92, up=0.096, low=0.044, gaze=0.02, lid=0.22, lash=0.03, tilt=0.02)
+    ex, ez = p.s["eye_x"], p.s["eye_z"]
+    for sign in (-1, 1):
+        p.paint.line([(sign * (ex + 0.12), ez + 0.01), (sign * (ex + 0.2), ez + 0.06)], [0.009, 0.002], rgb(20, 12, 14))
+        p.paint.blob(sign * 0.44, ez - 0.3, 0.12, 0.08, rgb(160, 104, 76), 0.25)
+    finish(p, skin, shade, neck=0.26)
+    # Cornrows: a close cap, rows of braids swept back over it, and the coiled knot at the nape.
+    hair_cap(p, hair, line=0.56, curve=0.1, nape=-0.5, inflate=0.035)
+    for k in range(9):
+        th = -0.72 + 1.44 * k / 8
+        pts = []
+        for ph in (36, 60, 86, 112, 140, 165):
+            a = math.radians(ph)
+            pts.append((0.84 * math.sin(th) * (0.9 + 0.1 * math.sin(a)), 0.05 - 0.92 * math.cos(a) * math.cos(th), 0.08 + 1.02 * math.sin(a) * math.cos(th)))
+        p.sweep(pts, 0.05, hair2 if k % 2 else hair, depth=0.7, outline=0.006)
+    p.ball((0.0, 0.82, -0.18), (0.36, 0.28, 0.32), hair)
+    p.ring((0.0, 0.98, -0.18), 0.2, 0.06, hair2, normal=(0, 1, 0))
+    return skin, shade
+
+
+def seraphyne_technologist(p):
+    """Seraphyne's "Star Technologist" style: the scholar of a cosmic people who live in peace and abundance in a
+    jetstream among the stars. A fitted, high-collared white coat cut like a laboratory coat and tailored like
+    formal wear, light-grey shoulder panels, charcoal piping and silver seams over a pale-grey high-necked
+    bodysuit, a silver constellation on the collar, a silver ear cuff with a pale-cyan visor band swung up over
+    the brow, and a small holographic star chart glowing above her raised palm."""
+    skin, shade = _seraphyne(p)
+    white, grey, pale, charcoal = rgb(238, 240, 244), rgb(184, 190, 200), rgb(212, 216, 224), rgb(70, 76, 90)
+    silver, cyan, cyan2 = rgb(214, 222, 232), rgb(150, 240, 255), rgb(90, 210, 240)
+    # Pale-grey high-necked bodysuit, and the white coat with its standing collar.
+    p.loft([_ellipse(0.4, 0.4, -1.45), _ellipse(0.34, 0.36, -1.05), _ellipse(0.33, 0.35, -0.86)], pale, root=p.body_root, cap=False)
+    coat(p, 1.38, white, white, shirt=pale, gap=0.2, neck=0.36, slope=0.06)
+    for sign in (-1, 1):
+        p.plate([(sign * 0.34, -0.42, -0.86), (sign * 0.58, -0.3, -0.76), (sign * 0.6, -0.5, -1.36), (sign * 0.3, -0.66, -1.4)], 0.05, white, root=p.body_root)
+        p.sweep([(sign * 0.34, -0.47, -0.86), (sign * 0.3, -0.7, -1.4), (sign * 0.05, -0.88, -2.6)], 0.02, charcoal, root=p.body_root, outline=0.003)
+        p.plate([(sign * 0.75, -0.4, -1.28), (sign * 1.32, -0.2, -1.5), (sign * 1.34, -0.36, -2.0), (sign * 0.8, -0.58, -1.8)], 0.05, grey, root=p.body_root)
+        p.sweep([(sign * 0.75, -0.62, -1.82), (sign * 0.95, -0.7, -2.9)], 0.012, silver, gloss=0.8, root=p.body_root, outline=0.0)
+    # A small silver constellation stitched on her left collar.
+    stars = ((0.42, -0.6, -1.05), (0.5, -0.58, -1.16), (0.45, -0.62, -1.27), (0.53, -0.6, -1.32))
+    for a, b in zip(stars, stars[1:]):
+        p.sweep([a, b], 0.006, silver, root=p.body_root, outline=0.0, seg=2)
+    for st in stars:
+        p.ball(st, (0.025, 0.02, 0.025), silver, gloss=0.9, root=p.body_root, outline=0.0)
+    # Ear cuff on her left ear and the visor band swung up over her brow.
+    p.ring((0.84, -0.05, -0.04), 0.1, 0.025, silver, gloss=0.9, normal=(1, 0, 0))
+    p.sweep([(0.84, -0.1, 0.2), (0.5, -0.78, 0.74), (0.0, -0.92, 0.8), (-0.5, -0.78, 0.74), (-0.84, -0.1, 0.2)], 0.035, cyan2, gloss=0.6, depth=0.5, outline=0.006)
+    # Her raised palm and the glowing star chart above it.
+    hx, hy, hz = 0.95, -1.55, -2.6
+    p.ring((hx, hy - 0.05, hz + 0.45), 0.3, 0.012, cyan, gloss=0.9, normal=(0, -0.4, 1), root=p.body_root, outline=0.0)
+    pts = ((hx - 0.18, hy - 0.1, hz + 0.5), (hx - 0.05, hy - 0.12, hz + 0.64), (hx + 0.12, hy - 0.1, hz + 0.56), (hx + 0.2, hy - 0.08, hz + 0.72))
+    for a, b in zip(pts, pts[1:]):
+        p.sweep([a, b], 0.007, cyan, root=p.body_root, outline=0.0, seg=2)
+    for pt in pts:
+        p.ball(pt, (0.035, 0.03, 0.035), cyan, gloss=1.0, root=p.body_root, outline=0.0)
+
+
 def _spec(build, dark, light, rim, rival=False, motif="rays", turn=0.28, tilt=0.03, pitch=0.0, body_turn=0.1, span=4.2, target=-0.42, shadow=rgb(108, 94, 148), **shape):
     side = -1 if rival else 1
     return dict(build=build, dark=dark, light=light, rim=rim, shadow=shadow, key_side=side, turn=turn * side, tilt=tilt, pitch=pitch,
@@ -1948,6 +2117,8 @@ CAST.update({
                            crown=0.74, temple=0.76, cheek=0.76, jaw=0.68, chin=0.36, depth=0.92, nose_len=0.45, nose_bridge=0.24, nose_tip=0.15, nose_width=0.11, nose_hook=0.03, mouth_w=0.2, mouth_z=-0.63, smile=-0.03, eye_x=0.32),
     "Hale": _spec(hale, rgb(30, 46, 96), rgb(196, 70, 70), rgb(255, 200, 170), rival=True, motif="bars", turn=0.18, tilt=0.02, pitch=-0.14, span=4.8, target=-0.3,
                   crown=0.72, temple=0.72, cheek=0.7, jaw=0.62, chin=0.38, chin_z=-1.14, depth=0.9, hollow=0.06, cheekbone=0.1, nose_len=0.48, nose_bridge=0.24, nose_tip=0.12, nose_width=0.1, nose_hook=0.04, mouth_w=0.2, mouth_z=-0.66, smile=-0.06, eye_x=0.31),
+    "Brask": _spec(brask, rgb(30, 42, 92), rgb(226, 176, 80), rgb(255, 216, 140), rival=True, motif="rays", turn=0.14, tilt=0.03, pitch=0.1, span=5.3, target=-0.5,
+                   crown=0.74, temple=0.78, cheek=0.86, jaw=0.84, chin=0.5, chin_z=-1.08, depth=0.95, cheekbone=0.02, nose_len=0.4, nose_bridge=0.16, nose_tip=0.2, nose_width=0.15, mouth_w=0.22, mouth_z=-0.62, smirk=0.14, eye_x=0.32),
     "RoyalGuard": _spec(royal_guard, rgb(120, 26, 40), rgb(226, 186, 90), rgb(255, 214, 130), rival=True, motif="rays", turn=0.16, tilt=0.0, pitch=0.0, span=5.8, target=0.0,
                         crown=0.74, temple=0.74, cheek=0.74, jaw=0.68, chin=0.4, depth=0.92, brow_ridge=0.08, socket=0.07, nose_len=0.4, nose_bridge=0.14, nose_tip=0.15, nose_width=0.13, mouth_w=0.24, mouth_z=-0.6, eye_x=0.32),
     "Tobin": _spec(tobin, rgb(32, 78, 120), rgb(208, 196, 150), rgb(240, 226, 160), motif="clouds", turn=0.24, tilt=-0.05, span=4.7, target=-0.26,
@@ -1976,8 +2147,30 @@ CAST.update({
                   crown=0.66, temple=0.64, cheek=0.64, jaw=0.48, chin=0.26, chin_z=-1.14, depth=0.84, hollow=0.12, cheekbone=0.14, nose_len=0.42, nose_bridge=0.18, nose_tip=0.1, nose_width=0.08, mouth_w=0.2, mouth_z=-0.66, eye_x=0.3),
     "Ivo": _spec(ivo, rgb(24, 66, 136), rgb(170, 216, 255), rgb(214, 240, 255), motif="storm", turn=0.2, tilt=-0.06, pitch=-0.05, span=5.2, target=-0.2,
                  crown=0.7, temple=0.72, cheek=0.68, jaw=0.54, chin=0.3, chin_z=-1.02, depth=0.84, nose_len=0.3, nose_bridge=0.08, nose_tip=0.1, nose_width=0.09, nose_snub=0.02, mouth_w=0.15, mouth_z=-0.57, eye_x=0.32),
+    "WarCinder": _spec(war_cinder, rgb(76, 18, 22), rgb(255, 136, 48), rgb(255, 204, 110), motif="flak", turn=0.34, tilt=-0.03, pitch=0.02, body_turn=0.16, span=5.1, target=-0.35),
 })
 
 CAST["Sable"]["skin"] = (0.66, 0.62, 0.6)
 CAST["Ashgrave"]["skin"] = (0.9, 0.88, 0.9)  # Powdered chalk-white.
 CAST["Lyra"]["skin"] = (0.7, 0.47, 0.32)
+
+# Portraits whose shipped art was supplied as finished illustrations (painted elsewhere, dropped into
+# assets/textures/production or pulled back with tools/sync_from_unity.py), not rendered from the builds
+# above. portraits.render_all skips these, so `make_art.py portraits` can't replace them with a render;
+# pass --force to re-render one on purpose. Add a name here whenever supplied art replaces a render.
+# Seraphyne's Star Technologist style: the user's illustration ships (SUPPLIED); this render is only a fallback.
+CAST["SeraphyneTechnologist"] = _spec(seraphyne_technologist, rgb(22, 30, 64), rgb(196, 214, 236), rgb(170, 240, 255), motif="starcity",
+                                      turn=0.14, tilt=0.03, pitch=-0.04, span=5.1, target=-0.55, shadow=rgb(118, 100, 120),
+                                      crown=0.7, temple=0.7, cheek=0.68, jaw=0.46, chin=0.28, chin_z=-1.04, depth=0.86, cheekbone=0.1,
+                                      hollow=0.02, nose_len=0.36, nose_bridge=0.07, nose_tip=0.12, nose_width=0.14, mouth_w=0.26, mouth_z=-0.6,
+                                      lip_top=0.045, lip_low=0.06, eye_x=0.31)
+CAST["SeraphyneTechnologist"]["skin"] = (0.52, 0.33, 0.23)
+
+SUPPLIED = {
+    "ArmadaOfficer", "ArmadaSoldier", "Ashgrave", "Brask", "Brill", "CaptainRia", "CassianAdmiral", "CassianPirate",
+    "CassianUnleashed", "Gorse", "Hale", "Hask", "Ivo", "Krag", "Lyra", "Malakor", "Mirren", "Morrow", "Odessa",
+    "Rachit", "RachitNoble", "RachitSwordsman", "Rook", "RoyalGuard", "Runner", "Sable", "Seraphyne", "Scrapper", "Thorne", "Thrace", "Tobin", "Vane", "VaneCaptain",
+    "VaneKing", "Vesper", "Vex", "WarCinder", "Wren",
+    "SeraphyneTechnologist",
+    "SeraphyneBioengineer",
+}

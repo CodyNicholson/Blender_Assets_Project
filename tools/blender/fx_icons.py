@@ -78,6 +78,7 @@ SKILL_BORDERS = {
     "Skill_PatchUp": BORDER_GREEN, "Skill_Omniheal": BORDER_GREEN, "Skill_SmellingSalts": BORDER_GREEN,
     "Skill_DarkMending": BORDER_GREEN, "Skill_Concoction": BORDER_GREEN, "Skill_VeilOfLife": BORDER_GREEN,
     "Skill_EnergySong": BORDER_GREEN, "Skill_HookSwing": BORDER_GREEN, "Skill_Counter": BORDER_GREEN,
+    "Skill_WarCinderRecharge": BORDER_GREEN, "Skill_CoreInfusion": BORDER_GREEN, "Skill_UnleashedProtocol": BORDER_GREEN,
     # Gold: group of enemies or multiple random enemies.
     "Skill_Cleave": BORDER_GOLD, "Skill_Scattershot": BORDER_GOLD, "Skill_Squall": BORDER_GOLD, "Skill_Hurricane": BORDER_GOLD, "Skill_LanternVigil": BORDER_GOLD,
     "Skill_SmokeBomb": BORDER_GOLD, "Skill_AirSupport": BORDER_GOLD, "Skill_CinderFlame": BORDER_GOLD,
@@ -85,7 +86,8 @@ SKILL_BORDERS = {
     "Skill_PoisonArrows": BORDER_GOLD, "Skill_Necromancy": BORDER_GOLD, "Skill_Mutiny": BORDER_GOLD,
     "Skill_ElectricCyclone": BORDER_GOLD, "Skill_Flurry": BORDER_GOLD, "Skill_PoisonSmog": BORDER_GOLD,
     "Skill_Helicopter": BORDER_GOLD, "Skill_StaticSnare": BORDER_GOLD, "Skill_RaiseTheFallen": BORDER_GOLD,
-    "Skill_GildedCascade": BORDER_GOLD,
+    "Skill_GildedCascade": BORDER_GOLD, "Skill_MissileFlurry": BORDER_GOLD,
+    "Skill_LatticeOverload": BORDER_GOLD, "Skill_PrimeCascade": BORDER_GOLD, "Skill_RiftRain": BORDER_GOLD, "Skill_SquallLine": BORDER_GOLD,
     # Red: single-enemy target.
     "Skill_GatlingGun": BORDER_RED, "Skill_CrushingBlow": BORDER_RED, "Skill_AimedShot": BORDER_RED, "Skill_LightningBolt": BORDER_RED,
     "Skill_Backstab": BORDER_RED, "Skill_CutlassFury": BORDER_RED, "Skill_PiratesWrath": BORDER_RED,
@@ -95,7 +97,8 @@ SKILL_BORDERS = {
     "Skill_Massacure": BORDER_RED, "Skill_ChopJab": BORDER_RED, "Skill_Javelin": BORDER_RED,
     "Skill_HeavyFlak": BORDER_RED, "Skill_SetCharge": BORDER_RED, "Skill_Tailwind": BORDER_RED,
     "Skill_SevenSpears": BORDER_RED, "Skill_PoisonDart": BORDER_RED, "Skill_GnomeHammer": BORDER_RED,
-    "Skill_MarkWeakPoint": BORDER_RED, "Skill_MatronRebuke": BORDER_RED,
+    "Skill_MarkWeakPoint": BORDER_RED, "Skill_MatronRebuke": BORDER_RED, "Skill_ArcCoil": BORDER_RED,
+    "Skill_LightningRod": BORDER_RED, "Skill_LanternLance": BORDER_RED, "Skill_ThunderclapDraw": BORDER_RED,
 }
 SKILL_MEDALS = {
     "Skill_Cleave": SKILL_PHYSICAL, "Skill_CrushingBlow": SKILL_PHYSICAL, "Skill_HookSwing": SKILL_PHYSICAL,
@@ -113,10 +116,15 @@ SKILL_MEDALS = {
     "Skill_PoisonArrows": SKILL_PHYSICAL, "Skill_DaggerDance": SKILL_PHYSICAL,
     "Skill_Fireball": SKILL_MAGIC, "Skill_ElectricCyclone": SKILL_MAGIC,
     "Skill_Gunslinger": SKILL_PHYSICAL, "Skill_HiddenCannon": SKILL_PHYSICAL, "Skill_Mutiny": SKILL_PHYSICAL,
-    "Skill_Concoction": SKILL_HEAL, "Skill_PoisonSmog": SKILL_MAGIC, "Skill_Massacure": SKILL_PHYSICAL,
+    "Skill_Concoction": SKILL_HEAL, "Skill_PoisonSmog": SKILL_MAGIC, "Skill_Massacure": SKILL_MAGIC,
     "Skill_ChopJab": SKILL_PHYSICAL, "Skill_Javelin": SKILL_PHYSICAL, "Skill_Helicopter": SKILL_PHYSICAL,
     "Skill_Impale": SKILL_PHYSICAL, "Skill_Counter": SKILL_PHYSICAL, "Skill_Flurry": SKILL_PHYSICAL,
     "Skill_PoisonDart": SKILL_PHYSICAL, "Skill_MatronRebuke": SKILL_PHYSICAL, "Skill_GnomeHammer": SKILL_PHYSICAL, "Skill_GildedCascade": SKILL_MAGIC,
+    "Skill_WarCinderRecharge": SKILL_HEAL, "Skill_MissileFlurry": SKILL_COMPANION,
+    "Skill_ArcCoil": SKILL_MAGIC, "Skill_CoreInfusion": SKILL_HEAL, "Skill_LatticeOverload": SKILL_MAGIC,
+    "Skill_UnleashedProtocol": SKILL_HEAL, "Skill_PrimeCascade": SKILL_MAGIC,
+    "Skill_RiftRain": SKILL_MAGIC, "Skill_LightningRod": SKILL_MAGIC, "Skill_LanternLance": SKILL_MAGIC,
+    "Skill_SquallLine": SKILL_PHYSICAL, "Skill_ThunderclapDraw": SKILL_PHYSICAL,
 }
 MEDALS.update(SKILL_MEDALS)
 
@@ -647,12 +655,55 @@ def _skill_layers(name, g):
         drops = union(g.circle(-0.2, -0.45, 0.06), g.circle(0.2, -0.42, 0.05))
         return [(gas, GREEN), (skull, MINT), (shards, STEEL), (drops, MINT)]
     if name == "Skill_Massacure":
+        # Wren's conjured chainsaw of living shadow: an obsidian saw in a violet aura, its chain glowing, trailing wisps.
         bar = g.box(0.12, 0.12, 0.68, 0.22, rot=0.785, rnd=0.08)
         engine = g.box(-0.35, -0.35, 0.42, 0.34, rot=0.785, rnd=0.06)
-        teeth = union(g.line(-0.15, -0.15, 0.45, 0.45, 0.28), g.line(-0.15, -0.15, 0.45, 0.45, 0.24))
+        chain = cut(g.box(0.14, 0.14, 0.72, 0.26, rot=0.785, rnd=0.12), g.box(0.14, 0.14, 0.62, 0.16, rot=0.785, rnd=0.06))
+        aura = union(g.box(0.12, 0.12, 0.84, 0.38, rot=0.785, rnd=0.2), g.box(-0.35, -0.35, 0.56, 0.48, rot=0.785, rnd=0.16))
+        wisps = union(g.line(-0.86, -0.22, -0.58, 0.04, 0.035), g.line(-0.22, -0.86, 0.04, -0.58, 0.035), g.line(-0.66, -0.66, -0.9, -0.46, 0.03))
         sparks = union(g.star(0.48, 0.56, 0.22, 0.08, 6), g.star(0.62, 0.38, 0.18, 0.06, 5), g.star(0.26, 0.65, 0.15, 0.05, 4))
-        blood = union(g.poly((0.35, 0.35), (0.58, 0.48), (0.48, 0.58)), g.circle(0.42, 0.32, 0.08))
-        return [(sparks, ORANGE), (engine, IRON), (bar, STEEL), (teeth, WHITE), (blood, RED)]
+        return [(aura, VIOLET), (wisps, VIOLET), (sparks, WHITE), (engine, IRON_DARK), (bar, BORE), (chain, VIOLET),
+                (g.circle(-0.35, -0.35, 0.12), VIOLET)]
+    if name == "Skill_SquallLine":
+        # Rachit's Squall Line: his brass-hilted cutlass racing a zig-zag streak through the enemy line, rain driving behind.
+        streak = union(g.line(-0.86, 0.5, -0.36, -0.2, 0.06), g.line(-0.36, -0.2, 0.12, 0.42, 0.06), g.line(0.12, 0.42, 0.62, -0.32, 0.06))
+        rain = union(g.line(-0.7, 0.86, -0.82, 0.62, 0.035), g.line(-0.28, 0.9, -0.4, 0.66, 0.035), g.line(0.62, 0.78, 0.5, 0.54, 0.035))
+        hits = union(g.star(-0.36, -0.2, 0.17, 0.06, 5), g.star(0.12, 0.42, 0.17, 0.06, 5), g.star(0.62, -0.32, 0.17, 0.06, 5))
+        return [(rain, CYAN), (streak, PALE), (hits, GOLD), (_sword(g, -0.5, -0.78, 0.74, 0.18), WHITE)]
+    if name == "Skill_ThunderclapDraw":
+        # Rachit's Thunderclap Draw: the cutlass flashing out of its scabbard in one long cut, a thunderclap burst behind.
+        burst = g.star(0.34, 0.4, 0.58, 0.22, 12, 0.15)
+        flash = union(g.line(-0.92, 0.06, 0.92, 0.5, 0.05), g.line(-0.7, -0.08, 0.6, 0.24, 0.025))
+        scabbard = g.box(-0.46, -0.56, 0.4, 0.09, rot=0.3, rnd=0.08)
+        return [(burst, SPARK), (flash, WHITE), (scabbard, BROWN_DARK), (_sword(g, -0.2, -0.42, 0.86, -0.06), WHITE)]
+    if name == "Skill_RiftRain":
+        # Thorne's Rift Rain: a violet tear in the sky dropping black void spears, point first.
+        rift_glow = g.poly((-0.82, 0.62), (-0.4, 0.86), (-0.1, 0.74), (0.22, 0.92), (0.82, 0.66), (0.36, 0.42), (0.04, 0.54), (-0.36, 0.38))
+        rift = g.poly((-0.66, 0.62), (-0.36, 0.74), (-0.08, 0.66), (0.22, 0.8), (0.64, 0.66), (0.32, 0.54), (0.02, 0.62), (-0.34, 0.52))
+        drops = ((-0.44, 0.28, -0.42), (0.04, 0.36, -0.7), (0.48, 0.3, -0.36))
+        glow = union(*(g.line(x, top, x, tip + 0.2, 0.1) for x, top, tip in drops))
+        shafts = union(*(g.line(x, top, x, tip + 0.2, 0.045) for x, top, tip in drops))
+        heads = union(*(g.poly((x - 0.12, tip + 0.26), (x, tip), (x + 0.12, tip + 0.26)) for x, top, tip in drops))
+        sparks = union(g.star(0.04, -0.82, 0.16, 0.05, 6), g.star(-0.44, -0.54, 0.12, 0.04, 5), g.star(0.48, -0.48, 0.12, 0.04, 5))
+        return [(rift_glow, VIOLET), (rift, BORE), (glow, VIOLET), (sparks, WHITE), (shafts, BORE), (heads, BORE)]
+    if name == "Skill_LightningRod":
+        # Odessa's great wrench hoisted as a lightning rod, a bolt striking its open jaw, coils crackling.
+        handle = g.line(-0.3, -0.88, -0.02, 0.12, 0.1)
+        head = cut(g.circle(0.02, 0.28, 0.27), union(g.box(0.06, 0.5, 0.11, 0.2, rot=-0.28), g.circle(0.05, 0.36, 0.11)))
+        bolt = g.poly((0.5, 1.0), (0.2, 0.62), (0.36, 0.62), (0.08, 0.38), (0.6, 0.72), (0.44, 0.72), (0.78, 1.0))
+        arcs = union(g.line(-0.42, 0.18, -0.6, 0.36, 0.03), g.line(-0.6, 0.36, -0.5, 0.48, 0.03), g.line(0.34, 0.06, 0.56, 0.0, 0.03), g.line(0.56, 0.0, 0.62, 0.16, 0.03))
+        sparks = union(g.star(0.08, 0.5, 0.2, 0.06, 6), g.star(-0.7, 0.58, 0.12, 0.04, 4), g.star(0.72, -0.12, 0.12, 0.04, 4))
+        return [(arcs, CYAN), (bolt, SPARK), (handle, BRASS), (head, BRASS), (sparks, WHITE)]
+    if name == "Skill_LanternLance":
+        # Odessa's silver lantern firing one searing lance of azure light at a single foe.
+        beam = g.line(-0.36, -0.2, 0.84, 0.5, 0.12)
+        core = g.line(-0.36, -0.2, 0.84, 0.5, 0.045)
+        burst = g.star(0.72, 0.43, 0.32, 0.11, 8, 0.2)
+        lantern = union(g.box(-0.52, -0.34, 0.2, 0.26, rnd=0.07), g.box(-0.52, -0.02, 0.12, 0.06), g.box(-0.52, -0.64, 0.15, 0.05))
+        handle = clip(g.ring(-0.52, 0.14, 0.13, 0.045), g.box(-0.52, 0.28, 0.2, 0.14))
+        glass = g.box(-0.52, -0.34, 0.12, 0.18, rnd=0.05)
+        flame = union(g.circle(-0.52, -0.42, 0.08), g.poly((-0.6, -0.4), (-0.55, -0.22), (-0.52, -0.3), (-0.48, -0.16), (-0.44, -0.4)))
+        return [(beam, CYAN), (burst, CYAN), (core, WHITE), (handle, STEEL), (lantern, STEEL), (glass, CYAN), (flame, WHITE)]
     if name == "Skill_Impale":
         # A leaping downward thrust: the lance drives into the target in a burst of impact.
         burst = g.star(0.56, -0.56, 0.4, 0.15, 8, 0.2)
@@ -751,6 +802,83 @@ def _skill_layers(name, g):
             (cap, RED),
             (spots, WHITE),
         ]
+    if name == "Skill_ArcCoil":
+        # Rachit's hand coil: a copper Tesla coil on a brass base, one arc leaping from its crown to the right.
+        base = g.box(-0.36, -0.74, 0.34, 0.1, rnd=0.04)
+        column = g.box(-0.36, -0.22, 0.13, 0.46, rnd=0.05)
+        windings = union(*(g.box(-0.36, y, 0.2, 0.035, rnd=0.03) for y in (-0.52, -0.38, -0.24, -0.1, 0.04, 0.18)))
+        crown = g.circle(-0.36, 0.42, 0.22)
+        arc = g.poly((-0.18, 0.5), (0.18, 0.66), (0.1, 0.42), (0.5, 0.52), (0.38, 0.22), (0.86, 0.12), (0.3, 0.1), (0.4, 0.3), (0.02, 0.24), (0.08, 0.44))
+        sparks = union(g.star(0.84, 0.12, 0.2, 0.06, 4), g.star(-0.36, 0.42, 0.14, 0.05, 4, 0.4))
+        return [(arc, SPARK), (base, BRASS), (column, IRON_DARK), (windings, EMBER), (crown, STEEL), (sparks, WHITE)]
+    if name == "Skill_CoreInfusion":
+        # A brass syringe of glowing lift-core fluid, a doubled arrow rising beside it: the next ally acts twice.
+        barrel = g.box(-0.18, -0.06, 0.2, 0.5, rot=0.62, rnd=0.06)
+        fluid = g.box(-0.11, -0.16, 0.13, 0.32, rot=0.62, rnd=0.04)
+        plunger = union(g.line(-0.5, 0.42, -0.72, 0.72, 0.05), g.box(-0.76, 0.76, 0.18, 0.05, rot=0.62))
+        needle = g.line(0.12, -0.5, 0.42, -0.9, 0.025)
+        collar = g.box(0.1, -0.46, 0.13, 0.05, rot=0.62)
+        arrows = union(_chevron(g, 0.56, 0.42, 0.24, t=0.08), _chevron(g, 0.56, 0.1, 0.24, t=0.08))
+        glints = g.star(0.42, -0.86, 0.16, 0.05, 4)
+        return [(barrel, GLASS), (fluid, CYAN), (plunger, BRASS), (collar, BRASS), (needle, STEEL), (arrows, WHITE), (glints, MINT)]
+    if name == "Skill_LatticeOverload":
+        # A lift-core shard caged in a brass hexagon lattice that is breaking apart in bolts on every side.
+        hexes = []
+        for k in range(6):
+            a0, a1 = np.pi / 3 * k + np.pi / 6, np.pi / 3 * (k + 1) + np.pi / 6
+            hexes.append(g.line(0.56 * np.cos(a0), 0.56 * np.sin(a0), 0.56 * np.cos(a1), 0.56 * np.sin(a1), 0.05))
+            hexes.append(g.line(0.56 * np.cos(a0), 0.56 * np.sin(a0), 0.3 * np.cos(a0), 0.3 * np.sin(a0), 0.035))
+        bolts = union(*(g.poly((0.6 * np.cos(a), 0.6 * np.sin(a)), (0.82 * np.cos(a + 0.12), 0.82 * np.sin(a + 0.12)),
+                                (0.76 * np.cos(a - 0.04), 0.76 * np.sin(a - 0.04)), (0.96 * np.cos(a), 0.96 * np.sin(a)),
+                                (0.7 * np.cos(a - 0.14), 0.7 * np.sin(a - 0.14)), (0.74 * np.cos(a + 0.02), 0.74 * np.sin(a + 0.02)))
+                        for a in (np.pi / 6 + np.pi / 3 * k for k in range(6))))
+        return [(bolts, SPARK), (union(*hexes), BRASS), (_crystal(g, 0.42), CYAN), (_crystal(g, 0.2, 0.04), WHITE)]
+    if name == "Skill_UnleashedProtocol":
+        # Three allies standing in a lift-core aura, a snapped shackle under them: everyone hastened.
+        aura = g.star(0, 0.06, 0.92, 0.6, 12, 0.1)
+        busts = union(_bust(g, -0.48, 0.5), _bust(g, 0.48, 0.5), _bust(g, 0.0, 0.66))
+        cuff_l = cut(g.ring(-0.42, -0.66, 0.16, 0.05), g.box(-0.26, -0.66, 0.06, 0.06))
+        cuff_r = cut(g.ring(0.42, -0.66, 0.16, 0.05), g.box(0.26, -0.66, 0.06, 0.06))
+        links = union(g.box(-0.14, -0.66, 0.08, 0.04, rnd=0.03), g.box(0.14, -0.66, 0.08, 0.04, rnd=0.03))
+        arrows = _chevron(g, 0, 0.76, 0.2, t=0.07)
+        return [(aura, CYAN), (busts, IRON_DARK), (union(cuff_l, cuff_r, links), STEEL), (arrows, WHITE)]
+    if name == "Skill_PrimeCascade":
+        # The Prime Lift-Core cracking open overhead and pouring three falls of burning light onto the deck.
+        burst = g.star(0, 0.5, 0.5, 0.26, 10, 0.2)
+        falls = union(*(g.poly((x * 0.3, 0.36), (x * 0.82 - 0.1, -0.62), (x * 0.82, -0.5), (x * 0.82 + 0.1, -0.62), (x * 0.3 + 0.1, 0.36)) for x in (-1, 0, 1)))
+        splashes = union(*(g.star(x * 0.82, -0.7, 0.22, 0.08, 6, 0.3) for x in (-1, 0, 1)))
+        core = _crystal(g, 0.42, 0.52)
+        crack = union(g.line(-0.1, 0.8, 0.06, 0.56, 0.025), g.line(0.06, 0.56, -0.08, 0.36, 0.025))
+        return [(burst, ORANGE), (falls, FLAME), (splashes, SPARK), (core, CYAN), (crack, WHITE)]
+    if name == "Skill_WarCinderRecharge":
+        # A glowing armored furnace core surging with emerald repair energy and golden lightning arcs.
+        core_frame = g.box(0.0, -0.04, 0.56, 0.62, rnd=0.14)
+        caps = union(g.box(0.0, 0.60, 0.34, 0.08, rnd=0.03), g.box(0.0, -0.68, 0.38, 0.08, rnd=0.03))
+        core_glow = g.box(0.0, -0.04, 0.40, 0.44, rnd=0.08)
+        cross = union(g.box(0.0, -0.04, 0.14, 0.50, rnd=0.05), g.box(0.0, -0.04, 0.50, 0.14, rnd=0.05))
+        arcs = union(
+            _chevron(g, -0.58, 0.24, 0.22, t=0.07),
+            _chevron(g, 0.58, 0.24, 0.22, t=0.07),
+            g.star(0.0, 0.72, 0.20, 0.07, 4),
+        )
+        return [(arcs, SPARK), (caps, BRASS), (core_frame, IRON_DARK), (core_glow, EMBER), (cross, MINT)]
+    if name == "Skill_MissileFlurry":
+        # Six brass-and-crimson missiles bursting upward out of two shoulder bays with fiery trails.
+        bays = union(g.box(-0.42, -0.72, 0.26, 0.10, rnd=0.03), g.box(0.42, -0.72, 0.26, 0.10, rnd=0.03))
+        specs = (
+            (-0.62, 0.40, -0.30), (-0.42, 0.64, -0.10), (-0.18, 0.48, 0.06),
+            (0.18, 0.48, -0.06), (0.42, 0.64, 0.10), (0.62, 0.40, 0.30),
+        )
+        trails, bodies, noses = [], [], []
+        for mx, my, rot in specs:
+            bx, by = -0.38 if mx < 0 else 0.38, -0.64
+            trails.append(g.line(bx, by, mx, my, 0.042))
+            bodies.append(g.box(mx, my, 0.075, 0.17, rot=rot, rnd=0.03))
+            dx, dy = float(np.sin(rot)), float(np.cos(rot))
+            noses.append(g.poly((mx + dx * 0.24, my + dy * 0.24),
+                                (mx + dx * 0.11 - dy * 0.08, my + dy * 0.11 + dx * 0.08),
+                                (mx + dx * 0.11 + dy * 0.08, my + dy * 0.11 - dx * 0.08)))
+        return [(union(*trails), ORANGE), (bays, BRASS), (union(*bodies), STEEL), (union(*noses), RED), (g.star(0.0, 0.78, 0.18, 0.06, 4), FLAME)]
     return None
 
 

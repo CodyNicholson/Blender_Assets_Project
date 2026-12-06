@@ -5,6 +5,7 @@ nothing here goes through the mesh budget gate, and the busts are thrown away af
 
     portraits.render_all()              # inside Blender
     portraits.render_all(["Lyra"])      # just one
+    portraits.render_all(["Lyra"], force=True)   # even if portrait_cast.SUPPLIED lists it (overwrites the art)
 
 Everything is built in a temporary scene, so whatever is open in Blender is left alone.
 _setup_render and restore_scene also serve the icon renderer in fx_icons.py.
@@ -89,11 +90,19 @@ def _downsample(image, factor):
     return image.reshape(h // factor, factor, w // factor, factor, image.shape[2]).mean(axis=(1, 3))
 
 
-def render_all(names=None, scratch=None):
-    """Writes HQ and LQ for each name, defaulting to the whole cast. Returns the paths written."""
+def render_all(names=None, scratch=None, force=False):
+    """Writes HQ and LQ for each name, defaulting to the whole cast. Returns the paths written.
+
+    Names in portrait_cast.SUPPLIED ship hand-supplied art and are skipped, even when named, unless force."""
+    names = list(names or portrait_cast.CAST)
+    if not force:
+        kept = [n for n in names if n in portrait_cast.SUPPLIED]
+        if kept:
+            print(f"[portraits] kept supplied art, not re-rendered (pass --force to replace): {', '.join(kept)}")
+        names = [n for n in names if n not in portrait_cast.SUPPLIED]
     written = []
     with tempfile.TemporaryDirectory() as temp:
-        for name in names or portrait_cast.CAST:
+        for name in names:
             image = paint(name, scratch or temp)
             for quality, target in (("HQ", HQ_SIZE), ("LQ", LQ_SIZE)):
                 final = _downsample(image, RENDER_SIZE // target)

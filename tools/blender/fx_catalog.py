@@ -296,4 +296,7 @@ GLYPH_ICONS = (
     "Skill_ChopJab", "Skill_Javelin", "Skill_Helicopter",
     "Skill_Impale", "Skill_Counter", "Skill_Flurry",
     "Skill_PoisonDart", "Skill_GnomeHammer", "Skill_MatronRebuke", "Skill_LanternVigil", "Skill_GildedCascade",
+    "Skill_WarCinderRecharge", "Skill_MissileFlurry",
+    "Skill_ArcCoil", "Skill_CoreInfusion", "Skill_LatticeOverload", "Skill_UnleashedProtocol", "Skill_PrimeCascade",
+    "Skill_RiftRain", "Skill_LightningRod", "Skill_LanternLance", "Skill_SquallLine", "Skill_ThunderclapDraw",
 )

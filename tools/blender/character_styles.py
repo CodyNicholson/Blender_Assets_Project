@@ -242,18 +242,75 @@ def lyra_tempest(ctx):
     """Lyra: Tempest sky-aviator — high wind-swept ponytail under leather aviator cap & glowing wind goggles, cropped flight jacket, storm collar, split waist sash & laced boots."""
     sc = _sc()
     s, w, g, hq = ctx.s, ctx.w, ctx.g, ctx.hq
-    sc.hair_ponytail(ctx)
+    _tempest_hair(ctx)
     with ctx.mb.bound_to("head"):
-        # Aviator leather helmet ear-flaps and brow strap
-        ctx.mb.sphere(_at(ctx, 0, 0.03, 0.08), (0.218 * s, 0.216 * s, 0.16 * s), ctx.q["head_s"], 4 if hq else 3, "leather_dark", smooth=ctx.hq)
+        # Aviator leather cap, snug over the crown only, so the hair shows round the face and nape.
+        ctx.mb.sphere(_at(ctx, 0, 0.02, 0.1), (0.216 * s, 0.214 * s, 0.14 * s), ctx.q["head_s"], 4 if hq else 3, "leather_dark", smooth=ctx.hq)
+        # Short ear-flaps, cut above the jaw.
         for sign in (1, -1):
-            ctx.mb.plate([_at(ctx, sign * 0.19, -0.04, 0.04), _at(ctx, sign * 0.22, 0.08, 0.04), _at(ctx, sign * 0.2, 0.02, -0.15)], 0.022 * s, "leather_dark")
+            ctx.mb.plate([_at(ctx, sign * 0.195, -0.03, 0.06), _at(ctx, sign * 0.215, 0.07, 0.06), _at(ctx, sign * 0.205, 0.02, -0.07)], 0.02 * s, "leather_dark")
+    _tempest_face(ctx)
     sc.goggles_up(ctx, "wind")
     sc.short_jacket(ctx, "navy", "cloth_white")
-    sc.high_collar(ctx, "faction_b")
-    sc.scarf(ctx, "wind")
+    with ctx.mb.bound_to("chest"):
+        # Storm collar, stopping under the jaw so her chin and neck stay in view.
+        ctx.mb.lathe([(0.15 * s, 1.31 * s), (0.155 * s, 1.36 * s)], ctx.q["limb"], "faction_b", smooth=False, caps=(False, False))
+        # Wind scarf wrapped low round the throat, its tail streaming behind (sc.scarf, lowered).
+        ctx.mb.lathe([(0.17 * s, 1.26 * s), (0.175 * s, 1.32 * s), (0.12 * s, 1.365 * s)], ctx.q["limb"], "wind", smooth=False)
+        ctx.mb.plate([(0.08 * s, 0.16 * s, 1.33 * s), (-0.04 * s, 0.17 * s, 1.33 * s), (0.34 * s, 0.56 * s, 0.84 * s), (0.42 * s, 0.5 * s, 0.82 * s)], 0.02, "wind")
     sc.sash(ctx, "faction_a", tail=True)
     _boot_cuffs_wrap(ctx, "leather_dark", "wind")
+
+
+def _tempest_hair(ctx):
+    """Lyra's aviator hair: a side-swept fringe and face-framing locks under the cap, and a thick, high
+    ponytail tied with a glowing wind cord that streams out behind and to her left, so it reads from the front."""
+    sc = _sc()
+    mb, s, hq = ctx.mb, ctx.s, ctx.hq
+    hair = ctx.hero.hair
+    sc.hair_cap(ctx)
+    sides = 6 if hq else 4
+    with mb.bound_to("head"):
+        # Side-swept fringe, from her right temple across the brow to her left.
+        mb.plate([_at(ctx, -0.13, -0.15, 0.15), _at(ctx, 0.07, -0.2, 0.16), _at(ctx, 0.15, -0.14, 0.06), _at(ctx, 0.05, -0.2, 0.11)], 0.024 * s, hair)
+        # Face-framing locks in front of the ear-flaps, down past the jaw.
+        for sign in (1, -1):
+            lock = [_at(ctx, sign * 0.15, -0.11, 0.1), _at(ctx, sign * 0.175, -0.125, 0.0), _at(ctx, sign * 0.17, -0.12, -0.11), _at(ctx, sign * 0.15, -0.1, -0.2)]
+            mb.path(lock, [0.028 * s, 0.03 * s, 0.022 * s, 0.006 * s], 5 if hq else 3, hair)
+        # The hair tie: a glowing wind cord, high on the back of the head.
+        tie = Matrix.Translation(_at(ctx, 0.0, 0.235, 0.13)) @ Matrix.Rotation(math.radians(-60), 4, "X")
+        with mb.xf(tie):
+            mb.lathe([(0.05 * s, -0.018 * s), (0.05 * s, 0.018 * s)], sides, "wind", smooth=False)
+        # The ponytail: full at the tie, streaming back and out to her left, tapering to the ends.
+        tail = [(0.0, 0.24, 0.14), (0.02, 0.33, 0.14), (0.07, 0.41, 0.04), (0.13, 0.44, -0.1), (0.19, 0.42, -0.24), (0.24, 0.37, -0.36), (0.27, 0.32, -0.44)]
+        radii = [0.048, 0.072, 0.078, 0.07, 0.055, 0.035, 0.01]
+        if not hq:
+            tail, radii = tail[::2], radii[::2]
+        mb.path([_at(ctx, *p) for p in tail], [r * s for r in radii], sides, hair, smooth=hq)
+        if hq:
+            # Loose strands splitting off the tail, so it reads as hair and not one horn.
+            for strand in (
+                [(0.1, 0.43, -0.06), (0.08, 0.4, -0.22), (0.07, 0.35, -0.34), (0.08, 0.3, -0.42)],
+                [(0.15, 0.46, -0.12), (0.25, 0.46, -0.2), (0.32, 0.42, -0.3)],
+            ):
+                mb.path([_at(ctx, *p) for p in strand], [0.03 * s] + [0.022 * s] * (len(strand) - 2) + [0.004 * s], 4, hair, smooth=True)
+
+
+def _tempest_face(ctx):
+    """Softer features for Lyra under the cap: winged lashes and full lips."""
+    mb, s, hq = ctx.mb, ctx.s, ctx.hq
+    _on_skull = _sc()._on_skull
+    with mb.bound_to("head"):
+        if hq:
+            for sign in (1, -1):
+                # A dark winged flick at the outer corner of each upper lid.
+                x = sign * 0.078
+                mb.plate([_at(ctx, x + sign * 0.032, -0.181, 0.058), _at(ctx, x + sign * 0.05, -0.178, 0.05), _at(ctx, x + sign * 0.062, -0.168, 0.068)], 0.006 * s, "eye_dark")
+            # Full lips: a slimmer upper lip over a fuller lower one, lifted at the corners in a small smile.
+            mb.path([_on_skull(ctx, x, z) for x, z in ((-0.038, -0.1), (-0.015, -0.104), (0.015, -0.104), (0.038, -0.1))], [0.005 * s, 0.008 * s, 0.008 * s, 0.005 * s], 4, "velvet")
+            mb.path([_on_skull(ctx, x, z) for x, z in ((-0.03, -0.112), (0.0, -0.118), (0.03, -0.112))], [0.007 * s, 0.011 * s, 0.007 * s], 4, "velvet")
+        else:
+            mb.box(tuple(_at(ctx, 0, -0.165, -0.11)), (0.05 * s, 0.02 * s, 0.014 * s), "velvet")
 
 
 def _boot_cuffs_wrap(ctx, color, cords):
@@ -1266,7 +1323,7 @@ def register(features, cast, extra_clips, *, VANE_CLIPS, ROOK_CLIPS, LYRA_CLIPS,
         "RookArmada": Hero(skin="skin_dark", hair="hair_black", top="navy", legs="enamel", boots="leather_dark", belt="leather_dark", sleeve="navy", forearm="navy", glove="enamel", scale=1.12, width=1.32, girth=1.28, arm_bulk=1.3, leg_bulk=1.2, iris="eye_dark", features=[("rook_armada",)]),
         "RookFoundry": Hero(skin="skin_dark", hair="hair_black", top="skin_dark", legs="cloth_brown", boots="iron", belt="iron", sleeve="skin_dark", forearm="skin_dark", scale=1.12, width=1.32, girth=1.28, arm_bulk=1.3, leg_bulk=1.2, iris="eye_dark", features=[("rook_foundry",)]),
         # 2. Lyra
-        "LyraTempest": Hero(skin="skin_mid", hair="hair_brown", top="cloth_white", legs="navy", boots="leather_dark", belt="leather_dark", sleeve="navy", forearm="navy", glove="leather_dark", width=0.86, girth=0.82, iris="amber", brow=1, features=[("lyra_tempest",)]),
+        "LyraTempest": Hero(skin="skin_mid", hair="hair_brown", top="cloth_white", legs="navy", boots="leather_dark", belt="leather_dark", sleeve="navy", forearm="navy", glove="leather_dark", width=0.86, girth=0.82, iris="amber", brow=0, brow_weight=0.6, brow_arch=0.012, nose=0.65, mouth=False, eye_scale=1.08, features=[("lyra_tempest",)]),
         "LyraStarweaver": Hero(skin="skin_mid", hair="hair_brown", top="cloth_black", legs="cloth_black", boots="cloth_black", belt="gold", sleeve="faction_a", forearm="faction_a", glove="cloth_black", width=0.86, girth=0.82, iris="amber", brow=1, features=[("lyra_starweaver",)]),
         # 3. Sable
         "SableMasquerade": Hero(skin="skin_light", hair="hair_black", top="velvet", legs="cloth_black", boots="leather_dark", belt="gold", sleeve="velvet", forearm="velvet", glove="cloth_black", scale=0.97, width=0.76, girth=0.8, arm_bulk=0.82, leg_bulk=0.88, brow=0, iris="silver", features=[("sable_masquerade",)]),
