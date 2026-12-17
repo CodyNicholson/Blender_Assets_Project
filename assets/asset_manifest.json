@@ -133,7 +133,9 @@
       "SM_Prop_GnomeHammer",
       "SM_Prop_KnightBroadsword",
       "SM_Prop_SilverDagger",
-      "SM_Prop_WarlordBlade"
+      "SM_Prop_WarlordBlade",
+      "SM_Prop_Tankard",
+      "SM_Prop_HandLantern"
     ],
     "weapon.L": [
       "SM_Prop_Cutlass",
@@ -169,7 +171,9 @@
       "SM_Prop_GnomeHammer",
       "SM_Prop_KnightBroadsword",
       "SM_Prop_SilverDagger",
-      "SM_Prop_WarlordBlade"
+      "SM_Prop_WarlordBlade",
+      "SM_Prop_Tankard",
+      "SM_Prop_HandLantern"
     ],
     "gun.R": [
       "SM_Prop_Flintlock",
@@ -37410,6 +37414,84 @@
             0.0,
             0.0,
             -0.55
+          ]
+        }
+      },
+      "default_faction": "Emerald"
+    },
+    "SM_Prop_Tankard": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 198
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 114
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            -0.0698,
+            0.07,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0202,
+            0.17,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            -0.0702,
+            0.07,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0198,
+            0.17,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Crimson"
+    },
+    "SM_Prop_HandLantern": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 204
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 72
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            0.08,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            0.44,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.08,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            0.44,
+            -0.0
           ]
         }
       },

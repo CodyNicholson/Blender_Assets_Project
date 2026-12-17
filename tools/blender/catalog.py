@@ -148,6 +148,8 @@ STATIC = {
     "SM_Prop_Fireball": (_PROP, story_props.fireball),
     "SM_Prop_TrapDoor": (_PROP, story_props.trap_door),
     "SM_Prop_TrapDoorLid": (_PROP, story_props.trap_door_lid),
+    "SM_Prop_Tankard": (_PROP, story_props.tankard),
+    "SM_Prop_HandLantern": (_PROP, story_props.hand_lantern),
     "SM_Prop_LightningStaff": (_PROP, story_props.lightning_staff),
     "SM_Prop_Linstock": (_PROP, story_props.linstock),
     "SM_Prop_BoneSaw": (_PROP, story_props.bone_saw),
@@ -251,6 +253,8 @@ DEFAULT_FACTIONS = {
     "SM_Prop_Fireball": "Azure",
     "SM_Prop_TrapDoor": "Emerald",
     "SM_Prop_TrapDoorLid": "Emerald",
+    "SM_Prop_Tankard": "Crimson",
+    "SM_Prop_HandLantern": "Emerald",
     "SM_Prop_LightningStaff": "Azure",
     "SM_Prop_Linstock": "Crimson",
     "SM_Prop_BoneSaw": "Emerald",
@@ -339,7 +343,7 @@ DEFAULT_FACTIONS = {
 }
 
 
-HELD_MELEE = ["SM_Prop_Cutlass", "SM_Prop_BoardingAxe", "SM_Prop_HookSabre", "SM_Prop_RoyalSabre", "SM_Prop_ArabianSaif", "SM_Prop_AnchorHammer", "SM_Prop_TwinScimitar", "SM_Prop_CorsairLance", "SM_Prop_Chainsaw", "SM_Prop_WardenFlail", "SM_Prop_SableDagger", "SM_Prop_Spyglass", "SM_Prop_BigWrench", "SM_Prop_ArmadaHalberd", "SM_Prop_ShadowStaff", "SM_Prop_DriftwoodLyre", "SM_Prop_LightningStaff", "SM_Prop_Linstock", "SM_Prop_BoneSaw", "SM_Prop_ScrapCutlass", "SM_Prop_CaptainCutlass", "SM_Prop_KingCutlass", "SM_Prop_SwordCane", "SM_Prop_GildedRapier", "SM_Prop_FleetCutlass", "SM_Prop_RegulatorKey", "SM_Prop_WeatherStaff", "SM_Prop_Bomb", "SM_Prop_ForagerStaff", "SM_Prop_Blowgun", "SM_Prop_GnomeHammer", "SM_Prop_KnightBroadsword", "SM_Prop_SilverDagger", "SM_Prop_WarlordBlade"]
+HELD_MELEE = ["SM_Prop_Cutlass", "SM_Prop_BoardingAxe", "SM_Prop_HookSabre", "SM_Prop_RoyalSabre", "SM_Prop_ArabianSaif", "SM_Prop_AnchorHammer", "SM_Prop_TwinScimitar", "SM_Prop_CorsairLance", "SM_Prop_Chainsaw", "SM_Prop_WardenFlail", "SM_Prop_SableDagger", "SM_Prop_Spyglass", "SM_Prop_BigWrench", "SM_Prop_ArmadaHalberd", "SM_Prop_ShadowStaff", "SM_Prop_DriftwoodLyre", "SM_Prop_LightningStaff", "SM_Prop_Linstock", "SM_Prop_BoneSaw", "SM_Prop_ScrapCutlass", "SM_Prop_CaptainCutlass", "SM_Prop_KingCutlass", "SM_Prop_SwordCane", "SM_Prop_GildedRapier", "SM_Prop_FleetCutlass", "SM_Prop_RegulatorKey", "SM_Prop_WeatherStaff", "SM_Prop_Bomb", "SM_Prop_ForagerStaff", "SM_Prop_Blowgun", "SM_Prop_GnomeHammer", "SM_Prop_KnightBroadsword", "SM_Prop_SilverDagger", "SM_Prop_WarlordBlade", "SM_Prop_Tankard", "SM_Prop_HandLantern"]
 HELD_GUNS = ["SM_Prop_Flintlock", "SM_Prop_DuelPistol", "SM_Prop_HandMortar", "SM_Prop_ArmadaMusket", "SM_Prop_Blunderbuss", "SM_Prop_GatlingGun", "SM_Prop_Revolver"]
 
 

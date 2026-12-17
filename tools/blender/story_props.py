@@ -1397,6 +1397,43 @@ def trap_door(mb, hq):
     mb.socket("centre", (0, 0, 0.0))
 
 
+def tankard(mb, hq):
+    """A wooden ale tankard bound in iron, held by its handle: the prologue toast on the Gale's deck. A held item on
+    weapon.R; the handle runs along Z through 'grip', so the mug stands upright in a raised fist."""
+    sides = _q(hq, 10, 6)
+    # The mug sits beside the handle, on +X of the grip, its base level with the handle's foot.
+    cx = 0.085
+    with mb.xf(Matrix.Translation((cx, 0, -0.07))):
+        mb.lathe([(0.055, 0.0), (0.06, 0.01), (0.062, 0.15), (0.058, 0.16)], sides, "wood_mid", smooth=hq)
+        mb.lathe([(0.064, 0.012), (0.064, 0.03)], sides, "iron", smooth=False, caps=(False, False))
+        mb.lathe([(0.065, 0.12), (0.065, 0.138)], sides, "iron", smooth=False, caps=(False, False))
+        # Ale up to the brim, with a head of foam.
+        mb.lathe([(0.052, 0.155), (0.0, 0.17)], sides, "canvas", smooth=hq)
+    # Handle: an iron loop on the mug's -X side, joined top and bottom.
+    mb.path([(cx - 0.06, 0, 0.055), (0.0, 0, 0.05), (-0.01, 0, 0.0), (0.0, 0, -0.04), (cx - 0.06, 0, -0.045)],
+            [0.011] * 5, _q(hq, 5, 3), "iron")
+    mb.socket("grip", (-0.005, 0, 0.0))
+    mb.socket("trail_tip", (cx, 0, 0.1))
+
+
+def hand_lantern(mb, hq):
+    """Odessa's lantern for the Lift-Core hold: a brass hurricane lamp on a short leather-wrapped handle, held in
+    the fist like a torch. A held item on weapon.R; the light is in the emissive 'lamp' swatch."""
+    sides = _q(hq, 8, 4)
+    mb.tube((0, 0, -0.08), (0, 0, 0.1), 0.017, 0.02, sides=_q(hq, 6, 4), color="leather_dark")
+    mb.lathe([(0.03, 0.1), (0.075, 0.12), (0.075, 0.14)], sides, "brass", smooth=False)
+    mb.lathe([(0.06, 0.14), (0.072, 0.22), (0.05, 0.3)], sides, "lamp", smooth=False)
+    mb.lathe([(0.075, 0.3), (0.03, 0.36), (0.012, 0.4)], sides, "brass", smooth=False)
+    if hq:
+        for i in range(4):
+            a = 2 * math.pi * (i + 0.5) / 4
+            mb.tube((0.074 * math.cos(a), 0.074 * math.sin(a), 0.14), (0.052 * math.cos(a), 0.052 * math.sin(a), 0.3), 0.007, sides=3, color="iron")
+        with mb.xf(Matrix.Translation((0, 0, 0.42)) @ _y_axis()):
+            mb.lathe([(0.028, -0.006), (0.028, 0.006)], 6, "brass", smooth=False)
+    mb.socket("grip", (0, 0, 0.0))
+    mb.socket("trail_tip", (0, 0, 0.36))
+
+
 def trap_door_lid(mb, hq):
     """The trap door's lid: deck planks on two iron straps, with a ring pull at the front. Its 'hinge' is along
     its back edge, where it meets the frame's."""
