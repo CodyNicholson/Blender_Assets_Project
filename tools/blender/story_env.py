@@ -34,18 +34,19 @@ def _planks(mb, half_x, half_y, top, rows, hq, swatches=("wood_deck", "wood_ligh
 
 def _rock_island(mb, rng, rows, sides, top_color="grass", under=("rock_dark", "rock"), lump=0.18):
     rings = []
-    for radius, z, jitter in rows:
+    for idx, (radius, z, jitter) in enumerate(rows):
         ring = []
         for j in range(sides):
             a = 2 * math.pi * j / sides
             r = radius * (1 + rng.uniform(-lump, lump)) + rng.uniform(-jitter, jitter)
-            ring.append((r * math.cos(a), r * math.sin(a), z + rng.uniform(-jitter, jitter)))
+            dz = rng.uniform(-jitter, jitter) if idx < len(rows) - 1 else -0.10
+            ring.append((r * math.cos(a), r * math.sin(a), z + dz))
         rings.append(ring)
     half = len(rows) // 2
-    mb.loft(rings, lambda i, _j: under[0] if i < half else under[1], caps=(True, False), smooth=False)
+    mb.loft(rings, lambda i, _j: under[0] if i < half else under[1], caps=(True, True), smooth=False)
     top = rows[-1][1]
-    grass = [[(x * s, y * s, top + dz) for x, y, _ in rings[-1]] for s, dz in ((1.02, -0.2), (0.4, 0.3))]
-    mb.loft(grass, top_color, caps=(False, True), smooth=False)
+    grass = [[(x * s, y * s, top + dz) for x, y, _ in rings[-1]] for s, dz in ((0.82, -0.50), (1.05, -0.02), (0.4, 0.32))]
+    mb.loft(grass, top_color, caps=(True, True), smooth=False)
     return top
 
 
@@ -1100,3 +1101,142 @@ def marble_isle(mb, hq):
     for i in range(cols):
         a = 2 * math.pi * i / cols
         mb.tube((5.4 * math.cos(a), 5.4 * math.sin(a), top + 0.75), (5.4 * math.cos(a), 5.4 * math.sin(a), top + 3.9), 0.28, sides=4, color="enamel")
+
+
+def root_canopy_deck(mb, hq):
+    """Tier-3 arena: Rue's glowing wild moss-and-heartwood root shelf high in the Stratum."""
+    half_l, half_w, floor = 8.4, 4.4, 0.55
+    _planks(mb, half_l, half_w, floor, _q(hq, 7, 3), hq, swatches=("wood_mid", "wood_dark", "grass", "wood_mid"))
+    mb.box((0, 0, floor / 2 - 0.1), (2 * half_l - 0.6, 2 * half_w - 0.4, floor - 0.1), "wood_dark")
+    # Gnarled heartwood roots curling under and framing the +Y and +/-X edges (-Y stays open for camera).
+    for sign in (1, -1):
+        mb.path([
+            (sign * 7.8, -2.5, floor),
+            (sign * 8.4, 0.5, floor + 0.8),
+            (sign * 7.4, 3.8, floor + 1.6),
+            (sign * 4.2, 4.4, floor + 2.2),
+        ], [0.42, 0.36, 0.30, 0.16], _q(hq, 6, 4), "wood_mid")
+    # Giant glowing canopy mushrooms along the back ledge (+Y).
+    mush = ((-5.5, 4.1, 1.5, 1.1), (-1.2, 4.3, 2.2, 1.4), (3.4, 4.1, 1.8, 1.2), (6.4, 3.6, 1.3, 0.9))
+    for x, y, h, r in (mush if hq else mush[:3]):
+        mb.tube((x, y, floor), (x, y, floor + h), r * 0.22, r * 0.16, sides=_q(hq, 6, 4), color="parchment")
+        with mb.xf(Matrix.Translation((x, y, floor + h))):
+            mb.lathe([(r * 0.2, -0.05), (r, 0.05), (r * 0.72, r * 0.35), (0.05, r * 0.45)], _q(hq, 8, 5), "liftstone" if x < 0 else "amber", smooth=False)
+    if hq:
+        for x, y in ((-7.2, 3.6), (0.8, 4.0), (5.0, 3.9)):
+            mb.sphere((x, y, floor + 0.15), (0.7, 0.5, 0.25), 5, 3, "toxic", smooth=False)
+    _combat_slots(mb, floor, spread=4.2, depth_step=0.95)
+
+
+def cloud_break_pier(mb, hq):
+    """Tier-3 arena: weathered lower-layer wooden harbor pier at Cloud-Break with bollards, chains, and clinic awning."""
+    half_l, half_w, floor = 8.6, 4.3, 0.55
+    _planks(mb, half_l, half_w, floor, _q(hq, 8, 4), hq, swatches=("wood_deck", "wood_mid", "wood_light", "wood_dark"))
+    mb.box((0, 0, floor / 2 - 0.08), (2 * half_l, 2 * half_w, floor - 0.1), "wood_dark")
+    # Heavy harbor pilings & iron mooring bollards along +Y and +/-X (-Y open).
+    pilings = (-7.6, -3.8, 0.0, 3.8, 7.6) if hq else (-7.4, 0.0, 7.4)
+    for x in pilings:
+        mb.tube((x, half_w - 0.25, floor - 0.8), (x, half_w - 0.25, floor + 1.3), 0.22, sides=_q(hq, 6, 4), color="iron")
+        mb.sphere((x, half_w - 0.25, floor + 1.35), 0.25, _q(hq, 6, 4), 3, "brass", smooth=False)
+    # Harbor clinic awning shelter at back-left (+Y, -X).
+    _house(mb, -5.6, 3.4, floor, 3.2, 1.8, 2.3, "canvas_dark", "rust_dark", lit="lamp" if hq else None, yaw=0.05)
+    # Hanging clinic / harbor signal lanterns on posts.
+    for x in (-1.8, 2.2, 6.0) if hq else (2.2,):
+        mb.tube((x, half_w - 0.3, floor), (x, half_w - 0.3, floor + 2.8), 0.07, sides=4, color="iron")
+        mb.sphere((x, half_w - 0.5, floor + 2.55), 0.18, _q(hq, 6, 4), 3, "lamp", smooth=False)
+    _combat_slots(mb, floor, spread=4.2, depth_step=0.95)
+
+
+def broadcast_deck(mb, hq):
+    """Tier-3 arena: Stratum Aether Broadcast Spire deck with gilded tiles, brass horn pylons, and crystal relays."""
+    half_l, half_w, floor = 8.4, 4.3, 0.55
+    _planks(mb, half_l, half_w, floor, _q(hq, 8, 4), hq, swatches=("enamel", "gold_dark", "wood_red", "enamel"))
+    mb.box((0, 0, floor / 2 - 0.08), (2 * half_l, 2 * half_w, floor - 0.1), "iron")
+    _bulwark(mb, half_l, half_w, floor, wall="gold_dark", cap="gold", wall_h=0.9, wall_t=0.22)
+    # Twin brass acoustic broadcast pylons along the back rail (+Y).
+    for sign in (1, -1):
+        px, py = sign * 4.4, half_w - 0.65
+        mb.tube((px, py, floor), (px, py, floor + 2.8), 0.24, 0.16, sides=_q(hq, 8, 4), color="brass")
+        mb.tube((px, py, floor + 2.5), (px * 0.85, py - 0.9, floor + 2.7), 0.12, 0.42, sides=_q(hq, 8, 4), color="gold")
+        mb.sphere((px, py, floor + 3.05), 0.22, _q(hq, 6, 4), 3, "liftstone", smooth=False)
+    # Central glowing signal crystal coil behind centre_stage.
+    with mb.xf(Matrix.Translation((0, half_w - 0.75, floor))):
+        mb.lathe([(0.42, 0.0), (0.32, 0.4), (0.32, 2.2), (0.12, 2.8)], _q(hq, 8, 5), lambda i, _j: "liftstone" if i in (1, 2) else "gold", smooth=False)
+    _combat_slots(mb, floor, spread=4.2, depth_step=0.95)
+
+
+def sky_vault_interior(mb, hq):
+    """Prologue I: Enclosed Cloud-Break Sky Vault chamber—marble floor, stone vault walls,
+    blown-open circular steel bank door, stacked gold bullion, and overhead skylight breach."""
+    half_l, half_w, floor, ceil = 8.0, 4.2, 0.5, 4.2
+    # Checkered marble & dark slate bank floor over solid masonry subfloor.
+    rows = _q(hq, 6, 3)
+    pw = 2 * half_w / rows
+    for r in range(rows):
+        mb.box((0, -half_w + (r + 0.5) * pw, floor - 0.05), (2 * half_l - 0.02, pw - 0.03, 0.1), ("enamel", "rock_dark")[r % 2])
+    mb.box((0, 0, 0.0), (2 * half_l, 2 * half_w, 0.8), "rock_dark")
+    # Velvet and brass vault runner leading toward the circular vault door.
+    mb.box((0, 0.4, floor + 0.012), (3.2, 2 * half_w - 1.4, 0.022), "velvet")
+    for sign in (1, -1):
+        mb.box((sign * 1.62, 0.4, floor + 0.014), (0.09, 2 * half_w - 1.4, 0.026), "gold_dark")
+
+    # Solid enclosed stone walls (+Y back, +/- X sides) and coffered ceiling (-Y stays open for camera).
+    # Ceiling leaves a 3.2m x 2.4m skylight opening centered at (0, 1.6) (x in [-1.6, 1.6], y in [0.4, 2.8]).
+    mb.box((0, half_w + 0.2, (floor + ceil) / 2), (2 * half_l + 0.4, 0.4, ceil - floor + 0.4), "rock_dark")
+    mb.box((0, half_w - 0.02, floor + 0.35), (2 * half_l, 0.08, 0.7), "gold_dark")
+    for sign in (1, -1):
+        mb.box((sign * (half_l + 0.2), 0, (floor + ceil) / 2), (0.4, 2 * half_w + 0.4, ceil - floor + 0.4), "rock_dark")
+    mb.box((-4.9, 0.2, ceil + 0.2), (6.6, 8.8, 0.4), "rock_dark")
+    mb.box((4.9, 0.2, ceil + 0.2), (6.6, 8.8, 0.4), "rock_dark")
+    mb.box((0.0, -1.9, ceil + 0.2), (3.2, 4.6, 0.4), "rock_dark")
+    mb.box((0.0, 3.7, ceil + 0.2), (3.2, 1.8, 0.4), "rock_dark")
+    # 4-sided brass skylight curb framing the opening.
+    for sign in (1, -1):
+        mb.box((sign * 1.64, 1.6, ceil + 0.04), (0.12, 2.52, 0.16), "gold_dark")
+    mb.box((0.0, 0.36, ceil + 0.04), (3.4, 0.12, 0.16), "gold_dark")
+    mb.box((0.0, 2.84, ceil + 0.04), (3.4, 0.12, 0.16), "gold_dark")
+    if hq:
+        for i in range(5):
+            x = -half_l + (i + 0.5) * 2 * half_l / 5
+            if i == 2:
+                mb.box((x, -1.9, ceil - 0.08), (0.28, 4.6, 0.22), "iron")
+                mb.box((x, 3.5, ceil - 0.08), (0.28, 1.4, 0.22), "iron")
+            else:
+                mb.box((x, 0, ceil - 0.08), (0.28, 2 * half_w, 0.22), "iron")
+
+    # Stone pilasters and warm vault wall sconces along +Y and +/-X.
+    for x in (-6.6, -3.2, 3.2, 6.6) if hq else (-6.6, 6.6):
+        mb.box((x, half_w - 0.14, (floor + ceil) / 2), (0.55, 0.28, ceil - floor), "enamel")
+        mb.box((x, half_w - 0.26, floor + 2.35), (0.18, 0.18, 0.32), "lamp")
+        mb.box((x, half_w - 0.26, floor + 2.15), (0.24, 0.22, 0.08), "gold_dark")
+
+    # Centerpiece (+Y back wall): heavy iron frame + blown-open circular steel bank-vault door.
+    door_z = floor + 1.55
+    mb.box((0, half_w - 0.08, floor + 1.65), (3.6, 0.32, 3.3), "iron")
+    mb.box((0, half_w + 0.06, floor + 1.55), (2.4, 0.1, 2.8), "rock_dark")
+    with mb.xf(Matrix.Translation((1.45, half_w - 0.72, door_z)) @ Matrix.Rotation(-0.95, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X')):
+        mb.tube((0, 0, -0.18), (0, 0, 0.18), 1.32, sides=_q(hq, 12, 8), color="iron")
+        mb.tube((0, 0, 0.18), (0, 0, 0.28), 0.78, sides=_q(hq, 10, 6), color="gold_dark")
+        mb.tube((0, 0, 0.28), (0, 0, 0.42), 0.36, 0.18, sides=_q(hq, 8, 6), color="gold")
+
+    # Stacked gold bullion ingots flanking the walls (clear of slots).
+    for sign, bx in ((-1, -5.0), (1, 5.0)):
+        by = half_w - 1.15
+        mb.box((bx, by, floor + 0.32), (1.7, 1.0, 0.64), "iron")
+        mb.box((bx, by, floor + 0.67), (1.74, 1.04, 0.08), "gold_dark")
+        # Gold ingots & bullion stacked atop the vault pallet.
+        mb.box((bx - 0.32 * sign, by, floor + 0.85), (0.68, 0.52, 0.28), "gold")
+        mb.box((bx + 0.42 * sign, by, floor + 0.88), (0.58, 0.5, 0.34), "gold")
+    if hq:
+        mb.box((-6.8, 1.0, floor + 0.45), (1.1, 1.6, 0.9), "iron")
+        mb.box((-6.8, 1.0, floor + 0.98), (0.7, 1.1, 0.18), "gold")
+        mb.box((6.8, 1.0, floor + 0.45), (1.1, 1.6, 0.9), "iron")
+        mb.box((6.8, 1.0, floor + 0.98), (0.7, 1.1, 0.18), "gold")
+
+    _combat_slots(mb, floor, spread=3.8, depth_step=0.8)
+    mb.socket("vault_door", (0, 3.6, floor))
+    mb.socket("cassian_drop", (0, 1.8, floor))
+    mb.socket("skylight", (0, 1.6, ceil))
+    mb.socket("exit_door", (-7.2, 0.0, floor))
+
+

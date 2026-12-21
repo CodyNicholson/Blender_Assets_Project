@@ -11,6 +11,7 @@ import bpy
 import characters
 import cinder
 import fleet_ships
+import pirate_ships
 import free_skies_env
 import fx_catalog
 import kit
@@ -21,6 +22,7 @@ import ship_styles
 import ships
 import story_characters
 import character_styles
+import pirate_captains
 import story_env
 import story_props
 import story_ships
@@ -76,6 +78,8 @@ STATIC = {
     "SM_Ship_Lifeboat": (_SHIP, story_ships.lifeboat),
     # Expanded 30-ship airship fleet (elemental, sci-fi, modern battleship, fantastical, outlaw).
     **{name: (_SHIP, fn) for name, fn in fleet_ships.FLEET_SHIPS.items()},
+    # 30 unique Free Skies pirate flagship airships (6 per layer).
+    **{name: (_SHIP, fn) for name, fn in pirate_ships.PIRATE_SHIPS.items()},
     # Alternate ship styles (minimum 3 styles per Hangar ship).
     **{name: (_SHIP, fn) for name, fn in ship_styles.STYLE_SHIPS.items()},
     # Alpha-free effects for devices that can't afford transparent overdraw.
@@ -173,6 +177,11 @@ STATIC = {
     "SM_Prop_SilverDagger": (_PROP, story_props.silver_dagger),
     "SM_Prop_Revolver": (_PROP, story_props.revolver),
     "SM_Prop_WarlordBlade": (_PROP, story_props.warlord_blade),
+    "SM_Prop_InfusionHarness": (_PROP, story_props.infusion_harness),
+    "SM_Prop_AetherSpire": (_PROP, story_props.aether_spire),
+    "SM_Prop_SpecimenCage": (_PROP, story_props.specimen_cage),
+    "SM_Prop_BarometerAnchor": (_PROP, story_props.barometer_anchor),
+    "SM_Prop_SkylightGrate": (_PROP, story_props.skylight_grate),
     "SM_Env_SkyVault": (_ENV, story_env.sky_vault),
     "SM_Env_ScrapIsle": (_ENV, story_env.scrap_isle),
     "SM_Env_LiftMine": (_ENV, story_env.lift_mine),
@@ -200,6 +209,10 @@ STATIC = {
     "SM_Env_FreeSkiesLiftMine": (_ENV, story_env.free_skies_lift_mine),
     "SM_Env_ThroneRoom": (_ENV, story_env.throne_room),
     "SM_Env_MarbleIsle": (_ENV, story_env.marble_isle),
+    "SM_Env_RootCanopyDeck": (_ENV, story_env.root_canopy_deck),
+    "SM_Env_CloudBreakPier": (_ENV, story_env.cloud_break_pier),
+    "SM_Env_BroadcastDeck": (_ENV, story_env.broadcast_deck),
+    "SM_Env_SkyVaultInterior": (_ENV, story_env.sky_vault_interior),
     # Per-ship boarding combat deck arenas.
     **{name: (_ENV, fn) for name, fn in ship_decks.SHIP_DECKS.items()},
     # Free Skies clouds and islands.
@@ -335,7 +348,25 @@ DEFAULT_FACTIONS = {
     "SM_Prop_WarlordBlade": "Obsidian",
     "SK_Malakor": "Warden",
     "SK_WarCinder": "Crimson",
+    "SK_Draven": "Obsidian",
+    "SK_Tessa": "Crimson",
+    "SK_OldMaren": "Scrap",
+    "SK_Veyra": "Shadow",
+    "SK_LtSera": "Gilded",
+    "SK_SubjectZero": "Sorcerer",
+    "SK_MarquisOrlov": "Gilded",
+    "SM_Prop_InfusionHarness": "Gilded",
+    "SM_Prop_AetherSpire": "Gilded",
+    "SM_Prop_SpecimenCage": "Gilded",
+    "SM_Prop_BarometerAnchor": "Azure",
+    "SM_Prop_SkylightGrate": "Gilded",
+    "SM_Env_RootCanopyDeck": "Gnome",
+    "SM_Env_CloudBreakPier": "Scrap",
+    "SM_Env_BroadcastDeck": "Gilded",
+    "SM_Env_SkyVaultInterior": "Gilded",
     **fleet_ships.FLEET_FACTIONS,
+    **pirate_captains.PIRATE_FACTIONS,
+    **pirate_ships.PIRATE_SHIP_FACTIONS,
     **ship_styles.STYLE_FACTIONS,
     **ship_decks.SHIP_DECK_FACTIONS,
     **character_styles.STYLE_FACTIONS,

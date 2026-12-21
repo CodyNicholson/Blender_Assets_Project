@@ -1734,6 +1734,91 @@ def warlord_blade(mb, hq):
     mb.socket("trail_tip", (0, 0, 1.08))
 
 
+def infusion_harness(mb, hq):
+    """Brass-and-crystal Lift-Core infusion manifold/harness connecting Act III–V plotlines."""
+    sides = _q(hq, 8, 5)
+    # Heavy iron base collar and twin brass shoulder clamps.
+    mb.lathe([(0.34, 0.0), (0.36, 0.08), (0.28, 0.14)], sides, "iron", smooth=False)
+    mb.box((0, 0, 0.34), (0.44, 0.24, 0.36), "brass")
+    # Glowing Lift-Core capacitor cylinder in the centre.
+    mb.lathe([(0.13, 0.16), (0.15, 0.36), (0.13, 0.56)], sides, "liftstone", smooth=False)
+    mb.lathe([(0.17, 0.32), (0.17, 0.40)], sides, "gold", smooth=False)
+    # Twin side arc-tubes & ember pressure gauge.
+    for sign in (1, -1):
+        mb.path([
+            (sign * 0.22, 0, 0.16),
+            (sign * 0.30, 0, 0.38),
+            (sign * 0.18, 0, 0.58),
+        ], [0.025, 0.03, 0.022], 4, "lightning" if hq else "brass")
+    mb.sphere((0, -0.13, 0.34), (0.06, 0.03, 0.06), _q(hq, 6, 4), 3, "ember", smooth=False)
+    mb.socket("grip", (0, 0, 0.32))
+
+
+def aether_spire(mb, hq):
+    """Brass acoustic broadcast spire with flared horns and a glowing Lift-Stone beacon."""
+    sides = _q(hq, 8, 5)
+    mb.lathe([(0.48, 0.0), (0.42, 0.18), (0.20, 0.24), (0.12, 1.45)], sides, "iron", smooth=False)
+    mb.lathe([(0.15, 1.45), (0.15, 1.65)], sides, "brass", smooth=False)
+    # Four flared brass broadcast horns facing outward.
+    for i in range(4):
+        a = i * math.pi / 2
+        with mb.xf(Matrix.Translation((0, 0, 1.55)) @ Matrix.Rotation(a, 4, "Z")):
+            mb.tube((0.12, 0, 0), (0.46, 0, 0.08), 0.05, 0.18, sides=_q(hq, 6, 4), color="gold")
+    mb.tube((0, 0, 1.65), (0, 0, 2.15), 0.04, 0.02, sides=4, color="brass")
+    mb.sphere((0, 0, 2.25), 0.13, _q(hq, 8, 5), _q(hq, 4, 3), "liftstone", smooth=False)
+
+
+def specimen_cage(mb, hq):
+    """Gilded Stratum curio cage with open bars and velvet cushion inside."""
+    sides = _q(hq, 8, 5)
+    mb.lathe([(0.42, 0.0), (0.44, 0.10), (0.38, 0.16)], sides, "wood_red", smooth=False)
+    mb.lathe([(0.34, 0.16), (0.34, 0.22)], sides, "velvet", smooth=False)
+    # Thin bottom & top brass rings only, leaving the vertical cage bars open.
+    for z0, z1 in ((0.16, 0.22), (0.88, 0.94)):
+        mb.lathe([(0.38, z0), (0.38, z1), (0.40, z1), (0.40, z0)], sides, "gold", smooth=False, caps=(False, False))
+    bars = _q(hq, 6, 3)
+    for i in range(bars):
+        a = 2 * math.pi * i / bars
+        x, y = 0.37 * math.cos(a), 0.37 * math.sin(a)
+        mb.path([(x, y, 0.20), (x, y, 0.92), (x * 0.45, y * 0.45, 1.18), (0, 0, 1.26)], [0.018, 0.018, 0.015, 0.012], _q(hq, 4, 3), "brass")
+    mb.sphere((0, 0, 1.32), 0.07, _q(hq, 6, 4), 3, "gold", smooth=False)
+
+
+def barometer_anchor(mb, hq):
+    """Heavy brass-and-quartz weather damper used in Tobin's Dead Calm."""
+    sides = _q(hq, 8, 5)
+    # Heavy iron anchor base + twin flukes.
+    mb.lathe([(0.44, 0.0), (0.40, 0.14), (0.24, 0.24)], sides, "iron", smooth=False)
+    for sign in (1, -1):
+        mb.plate([(sign * 0.22, 0, 0.14), (sign * 0.62, 0, 0.34), (sign * 0.46, 0, 0.08)], 0.06, "iron_light")
+    # Brass gimbal frame holding a glowing storm-quartz barometer sphere.
+    for sign in (1, -1):
+        mb.path([(sign * 0.24, 0, 0.22), (sign * 0.38, 0, 0.65), (sign * 0.22, 0, 1.08), (0, 0, 1.16)], [0.04, 0.045, 0.04, 0.035], 4, "brass")
+    mb.sphere((0, 0, 0.66), 0.24, _q(hq, 8, 5), _q(hq, 5, 3), "storm", smooth=False)
+    mb.lathe([(0.28, 0.63), (0.28, 0.69)], sides, "gold", smooth=False)
+    mb.sphere((0, 0, 1.22), 0.08, _q(hq, 6, 4), 3, "liftstone", smooth=False)
+
+
+def skylight_grate(mb, hq):
+    """Wrought-iron and gilded-brass vault skylight grate (3.2m x 2.4m), centered at (0,0,0)."""
+    w, d, t = 3.2, 2.4, 0.12
+    rim = 0.14
+    for sign in (1, -1):
+        mb.box((sign * (w / 2 - rim / 2), 0, 0), (rim, d, t), "gold_dark")
+        mb.box((0, sign * (d / 2 - rim / 2), 0), (w - 2 * rim, rim, t), "gold_dark")
+    nx = _q(hq, 5, 3)
+    for i in range(nx):
+        x = -(w / 2 - 0.5) + i * (w - 1.0) / max(1, nx - 1)
+        mb.box((x, 0, 0), (0.08, d - rim, t * 0.75), "iron")
+    ny = _q(hq, 3, 2)
+    for j in range(ny):
+        y = -(d / 2 - 0.55) + j * (d - 1.1) / max(1, ny - 1)
+        mb.box((0, y, 0.015), (w - rim, 0.07, t * 0.65), "iron")
+    mb.socket("centre", (0, 0, 0))
+
+
+
+
 
 
 

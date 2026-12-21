@@ -2911,127 +2911,151 @@ def free_fleet_flyer(ctx):
 
 
 def gale_gunner(ctx):
-    """Mirren, the laughing master gunner of the old crew: stocky, broad-hipped, round-faced and mid-laugh. A wild
-    riot of copper curls exploding out from under a knotted green-and-gold headscarf; a rosy, freckled face dusted
-    with black powder across the nose and cheeks; bright green eyes crinkled almost shut over a huge open laugh.
-    The Sovereign Gale's crimson gun-crew colours worn soft and scorched: a short open crimson waistcoat with brass
-    buttons, half of them missing, over a billowing cream shirt, its sleeves rolled and tied off with powder-stained
-    ribbon. Padded brass ear-cups hung round the neck, never worn; a wide sash with a powder horn painted with a
-    laughing moon; a canvas shot bag at the hip; striped sailcloth trousers and cuffed sea-boots."""
+    """Mirren, the laughing master gunner of the old crew: curly copper-red hair swept with volume and a loose
+    forehead curl, brass sage-lensed goggles pushed onto her brow, warm brown eyes and an open smile over an
+    open-collar cream work shirt, buckled brown leather vest, dark work trousers, and cuffed leather sea-boots."""
     mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
     hero = ctx.hero
-    vest = "faction_a"
-
-    # ---- the short open waistcoat, centred, buttons half missing.
-    short_jacket(ctx, vest, hero.top)
-    for bone, rows in (("chest", [(0.245, 0.17, 1.06), (0.31, 0.18, 1.28), (0.15, 0.11, 1.38)]), ("spine", [(0.225, 0.165, 0.97), (0.247, 0.173, 1.09)])):
-        with mb.bound_to(bone):
-            mb.loft(_front_shell(ctx, [(rx + 0.006, ry + 0.006, z, 50) for rx, ry, z in rows], wall=0.01), vest, smooth=False)
-            mb.loft(_front_shell(ctx, [(rx + 0.012, ry + 0.012, z, 22) for rx, ry, z in rows], wall=0.01), hero.top, smooth=False)
-    with mb.bound_to("chest"):
-        rows = [(0.257, 0.182, 1.06), (0.322, 0.192, 1.28), (0.162, 0.122, 1.38)]
-        for z, there in (((1.24, True), (1.17, False), (1.1, True), (1.03, False)) if hq else ((1.2, True),)):
-            x = 0.105 * w * s
-            y = _surface_y(ctx, [(rx, ry, z_) for rx, ry, z_ in rows], x, z * s) - 0.006 * s
-            if there:
-                mb.sphere((x, y, z * s), 0.015 * s, 5 if hq else 4, 3, "brass", smooth=False)
-            else:
-                mb.tube((x, y, z * s), (x - 0.004 * s, y - 0.004 * s, (z - 0.02) * s), 0.002 * s, sides=3, color="rope")
-
-    # ---- billowing sleeves, rolled and tied off with powder-stained ribbon over thick forearms.
-    for side, sign in (("L", 1), ("R", -1)):
-        shoulder, elbow = (Vector(p) for p in ctx.joints[f"upper_arm.{side}"][:2])
-        wrist = Vector(ctx.joints[f"lower_arm.{side}"][1])
-        r = 0.075 * s * g * hero.arm_bulk
-        with mb.bound_to(f"upper_arm.{side}"):
-            mb.sphere(shoulder.lerp(elbow, 0.55), (r * 1.35, r * 1.35, r * 1.8), 8 if hq else 5, 4 if hq else 3, hero.top, smooth=hq)
-        with mb.bound_to(f"lower_arm.{side}"):
-            mb.tube(elbow.lerp(wrist, 0.04), elbow.lerp(wrist, 0.2), r * 1.2, r * 1.1, sides=8 if hq else 4, color=hero.top)
-            mb.tube(elbow.lerp(wrist, 0.2), elbow.lerp(wrist, 0.24), r * 1.12, sides=8 if hq else 4, color="rock_dark")
-            if hq:
-                knot = elbow.lerp(wrist, 0.22) + Vector((sign * 0.4, -1, 0)).normalized() * r * 1.12
-                for dz in (0.03, -0.03):
-                    mb.tube(knot, knot + Vector((sign * 0.02, -0.02, dz - 0.03)) * s, 0.008 * s, 0.003 * s, sides=3, color="rock_dark")
-                for k, t_ in enumerate((0.4, 0.55, 0.7)):
-                    mb.sphere(elbow.lerp(wrist, t_) + Vector((sign * 0.3, -1, 0.1 * k)).normalized() * r * 0.92, 0.006 * s, 4, 3, "rust", smooth=False)
-
-    # ---- the ear-cups round the neck, never worn.
-    ear_guards(ctx)
-    if hq:
-        with mb.bound_to("neck"):
-            band = [_at(ctx, 0.15 * math.cos(a), 0.02 + 0.09 * math.sin(a), -0.21 + 0.05 * math.sin(a)) for a in [math.pi * k / 6 for k in range(7)]]
-            mb.path(band, [0.009 * s] * 7, 3, "leather_dark")
-
-    # ---- the wide sash, its powder horn painted with a laughing moon, and a canvas shot bag.
-    with mb.bound_to("hips"):
-        mb.loft([_body_ring(ctx, 0.235, 0.2, z, q["torso"]) for z in (0.84, 0.95)], "faction_c", smooth=False)
-        horn = [Vector((-0.17 * w * s, -0.19 * g * s, 0.92 * s)), Vector((-0.08 * w * s, -0.22 * g * s, 0.86 * s)), Vector((0.03 * w * s, -0.22 * g * s, 0.84 * s))]
-        mb.path(horn, [0.03 * s, 0.022 * s, 0.006 * s], 6 if hq else 3, "parchment")
-        mb.sphere(horn[0], 0.032 * s, 6 if hq else 4, 3, "brass", smooth=False)
-        if hq:
-            moon = horn[0].lerp(horn[1], 0.5) + Vector((0, -0.025, 0)) * s
-            mb.sphere(moon, (0.02 * s, 0.004 * s, 0.02 * s), 6, 3, "cloud", smooth=False)
-            mb.box(tuple(moon + Vector((0, -0.004, -0.006)) * s), (0.016 * s, 0.002 * s, 0.004 * s), "eye_dark")
-        bag = Vector((0.25 * w * s, -0.05 * s, 0.8 * s))
-        mb.box(tuple(bag), (0.07 * s, 0.12 * s, 0.12 * s), "canvas_dark")
-        mb.box(tuple(bag + Vector((0, 0, 0.05)) * s), (0.075 * s, 0.125 * s, 0.035 * s), "leather")
-
-    # ---- striped sailcloth trousers into cuffed sea-boots.
-    if hq:
-        for side in ("L", "R"):
-            hip, knee = (Vector(p) for p in ctx.joints[f"thigh.{side}"][:2])
-            with mb.bound_to(f"thigh.{side}"):
-                for t_ in (0.22, 0.48, 0.74):
-                    r = (0.1 - 0.025 * t_) * s * g * hero.leg_bulk * 1.03
-                    mb.tube(hip.lerp(knee, t_ - 0.04), hip.lerp(knee, t_ + 0.04), r, sides=8, color="faction_a")
-    _boot_cuffs(ctx, "leather", flare=1.26)
-
-    # ---- the head: a riot of copper curls under the knotted headscarf, and the laugh.
+    vest = "leather"
     hair = hero.hair
-    hair_cap(ctx)
+
+    # ---- fitted brown leather vest over open-collar cream shirt.
+    short_jacket(ctx, vest, hero.top)
+    vest_rows = [(0.245, 0.17, 1.06), (0.31, 0.18, 1.28), (0.15, 0.11, 1.38)]
+    with mb.bound_to("chest"):
+        # Open-collar cream shirt V-flaps framing the neck cleanly below the chin.
+        for sign in (1, -1):
+            collar = [
+                (sign * 0.04 * w * s, -0.095 * g * s, 1.40 * s),
+                (sign * 0.105 * w * s, -0.09 * g * s, 1.39 * s),
+                (sign * 0.125 * w * s, -0.155 * g * s, 1.325 * s),
+                (sign * 0.03 * w * s, -0.165 * g * s, 1.30 * s),
+            ]
+            mb.plate(collar, 0.012 * s, "canvas_dark" if hq else hero.top)
+
+        # Twin brown leather shoulder harness straps and rectangular brass buckles matching her portrait.
+        for sign in (1, -1):
+            strap_pts = []
+            for z_raw in (1.35, 1.29, 1.22, 1.14, 1.07):
+                x_raw = sign * (0.125 + 0.012 * (1.35 - z_raw)) * w
+                y_surf = _surface_y(ctx, vest_rows, x_raw * s, z_raw * s) - 0.008 * s
+                strap_pts.append((x_raw * s, y_surf, z_raw * s))
+            mb.path(strap_pts, [0.028 * s, 0.030 * s, 0.030 * s, 0.028 * s, 0.026 * s], 4, "leather_dark")
+            bx = sign * 0.128 * w * s
+            bz = 1.255 * s
+            by = _surface_y(ctx, vest_rows, bx, bz) - 0.016 * s
+            mb.box((bx, by, bz), (0.068 * s, 0.018 * s, 0.072 * s), "brass")
+            mb.box((bx, by - 0.004 * s, bz), (0.044 * s, 0.014 * s, 0.044 * s), "leather_dark")
+            mb.box((bx, by - 0.007 * s, bz), (0.050 * s, 0.008 * s, 0.012 * s), "gold")
+
+    # ---- rolled cream shirt cuffs cleanly tucked above bare forearms.
+    for side in ("L", "R"):
+        shoulder, elbow = (Vector(p) for p in ctx.joints[f"upper_arm.{side}"][:2])
+        r = 0.064 * s * g * hero.arm_bulk
+        with mb.bound_to(f"upper_arm.{side}"):
+            mb.tube(shoulder.lerp(elbow, 0.80), shoulder.lerp(elbow, 0.98), r * 1.16, r * 1.18, sides=8 if hq else 5, color="canvas_dark")
+
+    # ---- dark leather belt with brass buckle, powder horn, and shot pouch.
+    with mb.bound_to("hips"):
+        mb.box((0.0, -0.19 * g * s, 0.89 * s), (0.072 * s, 0.03 * s, 0.06 * s), "brass")
+        horn = [
+            Vector((-0.16 * w * s, -0.18 * g * s, 0.91 * s)),
+            Vector((-0.08 * w * s, -0.205 * g * s, 0.86 * s)),
+            Vector((0.01 * w * s, -0.205 * g * s, 0.84 * s)),
+        ]
+        mb.path(horn, [0.024 * s, 0.018 * s, 0.006 * s], 6 if hq else 4, "parchment")
+        mb.sphere(horn[0], 0.026 * s, 6 if hq else 4, 3, "brass", smooth=False)
+        bag = Vector((0.23 * w * s, -0.04 * s, 0.81 * s))
+        mb.box(tuple(bag), (0.065 * s, 0.105 * s, 0.105 * s), "canvas_dark")
+        mb.box(tuple(bag + Vector((0, 0, 0.045)) * s), (0.07 * s, 0.11 * s, 0.03 * s), "leather_dark")
+
+    _boot_cuffs(ctx, "leather", flare=1.12)
+
+    # ---- curly copper-red hair: skull cap, soft wavy crown volume, forehead S-curl, and wavy side & back curls.
     with mb.bound_to("head"):
-        curls = [(0.2, 0.05, 0.08), (-0.2, 0.05, 0.08), (0.21, 0.0, -0.05), (-0.21, 0.0, -0.05), (0.15, 0.15, 0.02), (-0.15, 0.15, 0.02),
-                 (0.0, 0.21, 0.05), (0.08, 0.2, -0.08), (-0.08, 0.2, -0.08), (0.17, 0.1, 0.2), (-0.17, 0.1, 0.2), (0.0, 0.08, 0.28), (0.1, 0.0, 0.26), (-0.1, 0.0, 0.26)]
-        for k, (x, y, z) in enumerate(curls if hq else curls[:2] + curls[6:7] + curls[9:12]):
-            mb.sphere(_at(ctx, x, y, z), (0.07 + 0.012 * (k % 3)) * s, 6 if hq else 5, 3, hair, smooth=hq)
-        # The knotted green-and-gold headscarf across the crown.
-        n = 14 if hq else 6
-        rings = []
-        for z, pad in ((0.12, 0.03), (0.2, 0.025)):
-            ring = []
-            for j in range(n):
-                a = 2 * math.pi * (j + 0.5) / n
-                ca, sa = math.cos(a), math.sin(a)
-                cap = 0.04 * sa + math.sqrt(max(0.0, 0.208 ** 2 - (z - 0.06) ** 2 - (0.04 * ca) ** 2))
-                skull = 0.2 * math.sqrt(max(0.0, 1 - (z / 0.22) ** 2))
-                r = max(cap, skull) + pad
-                ring.append(_at(ctx, r * ca, r * sa, z))
-            rings.append(ring)
-        mb.loft(rings, "cloth_green", smooth=False, caps=(False, False))
+        mb.sphere(_at(ctx, 0.0, 0.032, 0.055), (0.214 * s, 0.212 * s, 0.216 * s), q["head_s"], q["head_r"], hair, smooth=hq)
+        # Full wavy crown volume hugging the top/back of the head above the pushed-up goggles (rounded, no spiky blocks).
+        crown_puffs = (
+            (0.0, 0.045, 0.185, 0.17, 0.16, 0.115),
+            (-0.10, 0.06, 0.18, 0.11, 0.11, 0.095),
+            (0.10, 0.06, 0.18, 0.11, 0.11, 0.095),
+            (0.0, 0.125, 0.135, 0.15, 0.13, 0.115),
+            (-0.14, 0.08, 0.09, 0.10, 0.11, 0.10),
+            (0.14, 0.08, 0.09, 0.10, 0.11, 0.10),
+        )
+        for x, y, z, rx, ry, rz in (crown_puffs if hq else crown_puffs[:4]):
+            mb.sphere(_at(ctx, x, y, z), (rx * s, ry * s, rz * s), 8 if hq else 5, 4 if hq else 3, hair, smooth=hq)
+
+        # Playful signature S-curl dipping onto her forehead cleanly between the goggles.
+        mb.path([
+            _at(ctx, 0.014, -0.155, 0.162),
+            _at(ctx, 0.034, -0.194, 0.132),
+            _at(ctx, 0.010, -0.205, 0.108),
+            _at(ctx, -0.012, -0.202, 0.092),
+        ], [0.022 * s, 0.020 * s, 0.015 * s, 0.007 * s], 5 if hq else 4, hair, smooth=hq)
+
+        # Lush layered wavy curls framing both cheeks and temples down toward the shoulders.
+        for sign in (1, -1):
+            mb.path([
+                _at(ctx, sign * 0.145, -0.085, 0.155),
+                _at(ctx, sign * 0.205, -0.06, 0.06),
+                _at(ctx, sign * 0.228, -0.03, -0.05),
+                _at(ctx, sign * 0.215, -0.04, -0.15),
+                _at(ctx, sign * 0.245, -0.05, -0.22),
+            ], [0.046 * s, 0.052 * s, 0.050 * s, 0.042 * s, 0.018 * s], 6 if hq else 4, hair, smooth=hq)
+            if hq:
+                mb.path([
+                    _at(ctx, sign * 0.165, -0.01, 0.12),
+                    _at(ctx, sign * 0.225, 0.05, 0.01),
+                    _at(ctx, sign * 0.245, 0.07, -0.10),
+                    _at(ctx, sign * 0.25, 0.04, -0.20),
+                ], [0.044 * s, 0.050 * s, 0.046 * s, 0.018 * s], 5, hair, smooth=hq)
+
+        # ---- brass steampunk goggles pushed up onto her forehead with sage-green lenses.
+        strap_l = [_at(ctx, -0.13, -0.125, 0.142), _at(ctx, -0.212, -0.01, 0.126), _at(ctx, -0.185, 0.135, 0.11)]
+        strap_r = [_at(ctx, 0.13, -0.125, 0.142), _at(ctx, 0.212, -0.01, 0.126), _at(ctx, 0.185, 0.135, 0.11)]
+        for strap in (strap_l, strap_r):
+            mb.path(strap, [0.016 * s, 0.015 * s, 0.014 * s], 4, "leather_dark")
+        for sign in (1, -1):
+            place = Matrix.Translation(_at(ctx, sign * 0.072, -0.155, 0.165)) @ Matrix.Rotation(math.radians(60), 4, "X") @ Matrix.Rotation(sign * math.radians(-10), 4, "Y")
+            with mb.xf(place):
+                mb.lathe([(0.056 * s, -0.020 * s), (0.058 * s, 0.0), (0.053 * s, 0.020 * s)], 10 if hq else 6, "brass", smooth=False)
+                mb.lathe([(0.048 * s, -0.016 * s), (0.048 * s, 0.022 * s)], 8 if hq else 5, "leather_dark", smooth=False)
+                mb.lathe([(0.042 * s, -0.024 * s), (0.042 * s, -0.017 * s)], 8 if hq else 5, "glass", smooth=False)
+        mb.tube(_at(ctx, -0.026, -0.175, 0.162), _at(ctx, 0.026, -0.175, 0.162), 0.011 * s, sides=4, color="brass")
+
+        # ---- clean warm smile (no boxy cavity, no squint spheres, no cheek lumps).
         if hq:
-            mb.path(rings[0] + rings[0][:1], [0.005 * s] * (n + 1), 3, "gold")
-        knot = _at(ctx, 0.0, 0.24, 0.16)
-        mb.sphere(knot, 0.035 * s, 6 if hq else 4, 3, "cloth_green", smooth=False)
-        for dx in ((-0.05, 0.06) if hq else (0.03,)):
-            mb.plate([knot, knot + Vector((dx, 0.06, -0.08)) * s, knot + Vector((dx * 0.5, 0.04, -0.12)) * s], 0.01 * s, "cloth_green")
-        if hq:
-            # Eyes crinkled almost shut with laughing.
-            for sign in (1, -1):
-                mb.sphere(_at(ctx, sign * 0.078, -0.178, 0.05), (0.052 * s, 0.018 * s, 0.022 * s), 8, 3, hero.skin, smooth=False)
-                mb.sphere(_at(ctx, sign * 0.078, -0.178, 0.003), (0.048 * s, 0.016 * s, 0.014 * s), 8, 3, hero.skin, smooth=False)
-            # The huge open laugh, showing every tooth.
-            mb.box(tuple(_at(ctx, 0, -0.174, -0.115)), (0.11 * s, 0.02 * s, 0.06 * s), "eye_dark")
-            for dz in (0.022, -0.022):
-                mb.box(tuple(_at(ctx, 0, -0.186, -0.115 + dz)), (0.09 * s, 0.008 * s, 0.014 * s), "enamel")
-            for sign in (1, -1):
-                mb.tube(_at(ctx, sign * 0.054, -0.178, -0.1), _at(ctx, sign * 0.078, -0.168, -0.072), 0.006 * s, sides=3, color="eye_dark")
-            # Black powder dusted across the nose and cheeks like soot-coloured blush, and freckles under it.
-            for x, z, rx, rz in ((0.0, -0.03, 0.05, 0.02), (0.11, -0.04, 0.04, 0.022), (-0.11, -0.04, 0.04, 0.022)):
-                mb.sphere(_on_skull(ctx, x, z, -0.001), (rx * s, 0.005 * s, rz * s), 6, 3, "rock_dark", smooth=False)
-            for x, z in ((0.07, -0.07), (0.14, -0.07), (-0.07, -0.07), (-0.14, -0.07), (0.04, -0.06), (-0.04, -0.06)):
-                mb.sphere(_on_skull(ctx, x, z, 0.003), 0.005 * s, 4, 3, "rust", smooth=False)
+            smile = [
+                _on_skull(ctx, -0.048, -0.092, 0.002),
+                _on_skull(ctx, -0.018, -0.108, 0.003),
+                _on_skull(ctx, 0.018, -0.108, 0.003),
+                _on_skull(ctx, 0.048, -0.092, 0.002),
+            ]
+            mb.path(smile, [0.004 * s, 0.007 * s, 0.007 * s, 0.004 * s], 4, "skin_dark")
         else:
-            mb.box(tuple(_at(ctx, 0, -0.165, -0.11)), (0.1 * s, 0.04 * s, 0.05 * s), "eye_dark")
+            mb.box(tuple(_at(ctx, 0.0, -0.176, -0.102)), (0.062 * s, 0.014 * s, 0.010 * s), "skin_dark")
+
+    # ---- cascading curly shoulder-length back hair bound to chest so torso/head turns don't clip.
+    with mb.bound_to("chest"):
+        rows = [(0.17, 0.0), (0.20, -0.14), (0.22, -0.25)]
+        sides = 7 if hq else 4
+        rings = []
+        for rx, dz in rows:
+            ring = []
+            for j in range(sides):
+                a = math.pi * j / (sides - 1)
+                ring.append(_at(ctx, rx * math.cos(a), 0.11 + 0.095 * math.sin(a), dz))
+            rings.append(ring)
+        mb.loft(rings, hair, smooth=hq, caps=(True, True))
+        back_cols = (-0.13, -0.05, 0.05, 0.13) if hq else (-0.09, 0.0, 0.09)
+        for x_off in back_cols:
+            mb.path([
+                _at(ctx, x_off, 0.13, 0.10),
+                _at(ctx, x_off * 1.15, 0.20, -0.03),
+                _at(ctx, x_off * 1.32, 0.21, -0.15),
+                _at(ctx, x_off * 1.42, 0.17, -0.25),
+            ], [0.048 * s, 0.054 * s, 0.046 * s, 0.020 * s], 6 if hq else 4, hair, smooth=hq)
 
 
 
@@ -5001,6 +5025,151 @@ def rachit_swordsman(ctx):
     _boot_cuffs(ctx, "leather_dark", flare=1.1)
 
 
+def draven_hunter(ctx):
+    """Draven Cross: slick black hair with a silver-white forelock streak, trimmed goatee, high-collared
+    weathered charcoal trench coat with bone clasps, neck scarf, and crossed chest bandoliers with twin daggers."""
+    mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
+    hair_slick(ctx)
+    goatee(ctx)
+    moustache(ctx)
+    with mb.bound_to("head"):
+        # Silver-white forelock streak sweeping neatly across the upper hairline.
+        mb.path([
+            _at(ctx, -0.02, -0.13, 0.22),
+            _at(ctx, -0.06, -0.175, 0.17),
+            _at(ctx, -0.09, -0.185, 0.12),
+        ], [0.020 * s, 0.016 * s, 0.008 * s], 4 if hq else 3, "hair_white")
+    long_coat(ctx, "iron", inner="cloth_black", tail_len=0.45)
+    high_collar(ctx, "iron")
+    scarf(ctx, "cloth_black")
+    with mb.bound_to("chest"):
+        # Bone clasps on collar and lapels.
+        for dx, dz in ((-0.10, 1.38), (-0.10, 1.34), (0.14, 1.24), (-0.14, 1.24)) if hq else ((-0.10, 1.36),):
+            mb.box((dx * w * s, -0.18 * g * s, dz * s), (0.045 * s, 0.02 * s, 0.018 * s), "parchment")
+        # Crossed leather bandoliers + twin curved daggers tucked in across the chest.
+        for sign in (1, -1):
+            strap = [
+                Vector((sign * 0.22 * w * s, -0.17 * g * s, 1.32 * s)),
+                Vector((0, -0.22 * g * s, 1.18 * s)),
+                Vector((-sign * 0.22 * w * s, -0.17 * g * s, 1.04 * s)),
+            ]
+            mb.path(strap, [0.022 * s] * 3, 4 if hq else 3, "leather_dark")
+        for off in ((0.0, 0.0), (0.04, -0.04)) if hq else ((0.0, 0.0),):
+            t = Vector((-0.09 * w * s, -0.22 * g * s, (1.20 + off[1]) * s))
+            b = Vector(((0.10 + off[0]) * w * s, -0.20 * g * s, (1.06 + off[1]) * s))
+            mb.tube(t, b, 0.016 * s, 0.008 * s, sides=4 if hq else 3, color="silver")
+            mb.tube(t, t + Vector((-0.04 * s, -0.01 * s, 0.05 * s)), 0.014 * s, sides=4 if hq else 3, color="leather_dark")
+    _boot_cuffs(ctx, "leather_dark", flare=1.05)
+
+
+def tessa_sharpshooter(ctx):
+    """Tessa Rhyne: auburn side-swept hair with a long shoulder braid, buckled dark leather vest with
+    rolled sleeves, wide brass-cartridge bandolier, and hip pistol holster."""
+    mb, q, s, g, w, hq = ctx.mb, ctx.q, ctx.s, ctx.g, ctx.w, ctx.hq
+    hair = ctx.hero.hair
+    with mb.bound_to("head"):
+        mb.sphere(_at(ctx, 0.0, 0.03, 0.04), (0.20 * s, 0.21 * s, 0.21 * s), 8 if hq else 5, 4, hair, smooth=hq)
+        # Side-swept fringe on viewer-left (+X) and braided crown on right (-X).
+        mb.path([_at(ctx, 0.02, -0.15, 0.19), _at(ctx, 0.13, -0.16, 0.11), _at(ctx, 0.17, -0.11, -0.04)], [0.045 * s, 0.048 * s, 0.03 * s], 5 if hq else 3, hair)
+        if hq:
+            mb.path([_at(ctx, -0.05, -0.10, 0.20), _at(ctx, -0.17, -0.05, 0.13), _at(ctx, -0.18, 0.05, 0.04)], [0.03 * s] * 3, 5, hair)
+    with mb.bound_to("chest"):
+        # Long auburn braid falling forward over her right shoulder (-X).
+        mb.path([
+            Vector((-0.14 * w * s, -0.08 * g * s, 1.46 * s)),
+            Vector((-0.19 * w * s, -0.16 * g * s, 1.28 * s)),
+            Vector((-0.17 * w * s, -0.18 * g * s, 1.10 * s)),
+        ], [0.042 * s, 0.036 * s, 0.016 * s], 5 if hq else 3, hair)
+        # Buckled leather vest and twin brass front clasps.
+        for dz in ((1.25, 1.17) if hq else (1.21,)):
+            mb.box((0, -0.20 * g * s, dz * s), (0.14 * w * s, 0.025 * s, 0.025 * s), "leather_dark")
+            mb.box((0, -0.215 * g * s, dz * s), (0.045 * s, 0.016 * s, 0.034 * s), "brass")
+    short_jacket(ctx, "iron", inner="cloth_black")
+    high_collar(ctx, "iron")
+    bandolier(ctx, shells="brass")
+    # Rolled short-sleeve cuffs on upper arms.
+    for side in ("L", "R"):
+        sh, el = (Vector(p) for p in ctx.joints[f"upper_arm.{side}"])
+        with mb.bound_to(f"upper_arm.{side}"):
+            mb.tube(sh, sh.lerp(el, 0.55), 0.085 * s, 0.075 * s, sides=6 if hq else 4, color="iron")
+    with mb.bound_to("hips"):
+        _pistol(mb, s, Vector((-0.24 * w * s, -0.06 * g * s, 0.86 * s)), Vector((0, -0.05, -1)), Vector((-1, 0, 0)), hq=hq)
+    _boot_cuffs(ctx, "leather_dark", flare=1.05)
+
+
+def old_maren(ctx):
+    """Old Maren: soot-streaked Scrap-Winds boiler engineer in heavy leather apron, welding goggles, and tool belt."""
+    hair_wild(ctx)
+    goggles_up(ctx, lens="amber")
+    apron(ctx, "leather")
+    tool_belt(ctx)
+    _boot_cuffs(ctx, "iron", flare=1.05)
+
+
+def veyra_mentor(ctx):
+    """Mistress Veyra: Sable's Syndicate guild mentor in crimson-lined hood, dark velvet coat, gold trim, and knife bracers."""
+    mb, s, g, w, hq = ctx.mb, ctx.s, ctx.g, ctx.w, ctx.hq
+    sorcerer_hood(ctx, lining="velvet", shell="cloth_black")
+    long_coat(ctx, "cloth_black", inner="velvet", tail_len=0.46)
+    high_collar(ctx, "velvet")
+    sash(ctx, "gold_dark", tail=True)
+    for side, sign in (("L", 1), ("R", -1)):
+        near, far = (Vector(p) for p in ctx.joints[f"lower_arm.{side}"][:2])
+        with mb.bound_to(f"lower_arm.{side}"):
+            mb.tube(near.lerp(far, 0.35), far, 0.058 * s, 0.052 * s, sides=6 if hq else 4, color="leather_dark")
+            out = Vector((sign * 0.052 * s, 0, 0))
+            mb.tube(near.lerp(far, 0.4) + out, far + out, 0.009 * s, sides=3, color="silver")
+    _boot_cuffs(ctx, "cloth_black", flare=1.0)
+
+
+def lt_sera(ctx):
+    """Lieutenant Sera: May's former Armada squadmate in silver-trimmed cuirass, single left pauldron, and cracked right guard."""
+    mb, s, w, hq = ctx.mb, ctx.s, ctx.w, ctx.hq
+    hair_ponytail(ctx)
+    cuirass(ctx, "silver", "gold")
+    sash(ctx, "gem_red", tail=True)
+    with mb.bound_to("chest"):
+        # Intact gilded left pauldron, and a dark cracked iron shoulder guard on the right.
+        mb.sphere((0.30 * w * s, 0, 1.32 * s), (0.14 * s, 0.16 * s, 0.10 * s), 6 if hq else 4, 3, "silver", smooth=False)
+        mb.sphere((-0.30 * w * s, 0, 1.31 * s), (0.12 * s, 0.14 * s, 0.08 * s), 6 if hq else 4, 3, "iron", smooth=False)
+        if hq:
+            mb.box((-0.30 * w * s, -0.09 * s, 1.34 * s), (0.10 * s, 0.02 * s, 0.02 * s), "abyss")
+    _boot_cuffs(ctx, "leather_dark", flare=1.05)
+
+
+def subject_zero(ctx):
+    """Subject Zero (Captain Veyne): Rachit's first infused Armada captain, scorched greatcoat over glowing
+    cyan-gold Lift-Core veins and a heavy brass collar clamp."""
+    mb, s, g, w, hq = ctx.mb, ctx.s, ctx.g, ctx.w, ctx.hq
+    hair_wild(ctx)
+    long_coat(ctx, "iron", inner="abyss", tail_len=0.44)
+    torn_shoulder(ctx)
+    with mb.bound_to("chest"):
+        # Brass collar clamp & glowing Lift-Core veins radiating across chest.
+        mb.tube((-0.18 * w * s, -0.14 * g * s, 1.35 * s), (0.18 * w * s, -0.14 * g * s, 1.35 * s), 0.032 * s, sides=6 if hq else 4, color="brass")
+        mb.sphere((0, -0.21 * g * s, 1.24 * s), (0.065 * s, 0.03 * s, 0.065 * s), 6 if hq else 4, 3, "liftstone", smooth=False)
+        for dx, dz in ((-0.12, 1.15), (0.13, 1.14), (-0.08, 1.06)):
+            mb.path([Vector((0, -0.20 * g * s, 1.24 * s)), Vector((dx * w * s, -0.19 * g * s, dz * s))], [0.012 * s, 0.006 * s], 3, "lightning")
+    _boot_cuffs(ctx, "iron", flare=1.05)
+
+
+def marquis_orlov(ctx):
+    """Marquis Orlov: Stratum trophy collector in crimson velvet coat, gold cape, moustache, and brass monocle."""
+    mb, s, hq = ctx.mb, ctx.s, ctx.hq
+    hair_slick(ctx)
+    moustache(ctx)
+    with mb.bound_to("head"):
+        eye = _at(ctx, -0.075, -0.185, 0.03)
+        mb.sphere(eye, (0.042 * s, 0.012 * s, 0.042 * s), 8 if hq else 5, 3, "gold", smooth=False)
+        mb.sphere(eye + Vector((0, -0.004 * s, 0)), (0.028 * s, 0.008 * s, 0.028 * s), 6 if hq else 4, 3, "glass", smooth=False)
+    long_coat(ctx, "velvet", inner="gold", tail_len=0.44)
+    high_collar(ctx, "velvet")
+    gold_buttons(ctx)
+    sash(ctx, "gold", tail=True)
+    cape(ctx, "velvet", length=0.40, lining="gold")
+    _boot_cuffs(ctx, "cloth_black", flare=1.0)
+
+
 FEATURES = {f.__name__: f for f in (
     drill_commodore, old_helmsman, core_keeper, gale_gunner, free_fleet_flyer, sky_duelist, syndicate_lord, scrap_captain, vane_deckhand, vane_captain, vane_king, ship_surgeon, master_gunner, stormcaller_trainee, big_guns, bosun_build, morrow_finery, nomad_layers, nomad_hair, nomad_scarf, assassin_gear, sorcerer_amulet, sorcerer_hood, sorcerer_robe, sorcerer_sleeves, hair_cap, hair_wild, hair_long, hair_braid, hair_ponytail, hair_slick, hair_side_shave, hair_multicolor_corsair, hair_gray_sides,
     beard_full, goatee, moustache, eyepatch, scar, spectacles, goggles_up, face_mask, hood, bandana, tricorn,
@@ -5011,6 +5180,7 @@ FEATURES = {f.__name__: f for f in (
     cassian_unleashed, exchequer_vaelen, regulator_brask, marshal_vance, emperor_sovereign, emperor_ascendant, rue_forager,
     rachit_artificer, rachit_noble, rachit_swordsman, seraphyne_star_knight,
     seraphyne_technologist, seraphyne_bioengineer,
+    draven_hunter, tessa_sharpshooter, old_maren, veyra_mentor, lt_sera, subject_zero, marquis_orlov,
 )}
 
 
@@ -5093,10 +5263,15 @@ CAST = {
     "Ria": Hero(mouth=False, skin="skin_mid", hair="hair_black", iris="amber", top="hair_red", legs="canvas_dark", boots="leather_dark", belt="leather", sleeve="hair_red", forearm="skin_mid", glove="leather_dark", scale=0.94, width=0.92, girth=0.86, arm_bulk=0.9, leg_bulk=0.95, features=[
         ("free_fleet_flyer",),
     ]),
-    # The laughing master gunner of the old crew: stocky and broad-hipped, a riot of copper curls, mid-laugh.
-    "Mirren": Hero(mouth=False, skin="skin_light", hair="hair_red", iris="grass", top="cloth_white", legs="canvas", boots="leather_dark", belt="faction_c", sleeve="cloth_white", forearm="skin_light", scale=0.98, width=1.1, girth=1.12, arm_bulk=1.2, leg_bulk=1.2, features=[
-        ("gale_gunner",),
-    ]),
+    # The laughing master gunner of the old crew: curly copper-red hair, brass goggles pushed up, buckled leather vest over a cream work shirt.
+    "Mirren": Hero(
+        mouth=False, skin="skin_light", hair="hair_red", brow_color="hair_brown",
+        iris="hair_brown", eye_scale=1.08, brow=0, brow_weight=0.78, brow_arch=0.014, nose=0.82,
+        top="canvas", legs="rock_dark", boots="leather_dark", belt="leather_dark",
+        sleeve="canvas", forearm="skin_light",
+        scale=0.97, width=0.92, girth=0.88, arm_bulk=0.90, leg_bulk=0.94,
+        features=[("gale_gunner",)],
+    ),
     # The weary keeper of the Lift-Core: solid and soft-framed, heavy-lidded, buttoned to the throat.
     "Odessa": Hero(mouth=False, skin="skin_dark", hair="hair_gray", brow_color="hair_gray", iris="leather", top="storm", legs="cloth_brown", boots="leather_dark", belt="leather_dark", sleeve="storm", forearm="storm", scale=1.0, width=1.12, girth=1.14, arm_bulk=1.05, leg_bulk=1.15, brow=-1, features=[
         ("core_keeper",),
@@ -5230,6 +5405,55 @@ CAST = {
         scale=1.03, width=0.86, girth=0.82, arm_bulk=0.84, leg_bulk=0.92,
         brow=0, brow_weight=0.8, brow_arch=0.012,
         features=[("seraphyne_bioengineer",)],
+    ),
+    "Draven": Hero(
+        mouth=False, skin="skin_mid", hair="hair_black", brow_color="hair_black", iris="steel",
+        top="iron", legs="cloth_black", boots="leather_dark", belt="leather_dark",
+        sleeve="iron", forearm="iron", glove="leather_dark",
+        scale=1.04, width=0.98, girth=0.92, arm_bulk=0.98, brow=2,
+        features=[("draven_hunter",)],
+    ),
+    "Tessa": Hero(
+        mouth=False, skin="skin_light", hair="hair_red", brow_color="hair_brown", iris="amber",
+        top="iron", legs="cloth_black", boots="leather_dark", belt="leather_dark",
+        sleeve="iron", forearm="skin_light", glove="leather_dark",
+        scale=0.97, width=0.84, girth=0.82, arm_bulk=0.84, leg_bulk=0.90, brow=1,
+        features=[("tessa_sharpshooter",)],
+    ),
+    "OldMaren": Hero(
+        mouth=False, skin="skin_mid", hair="hair_gray", brow_color="hair_gray", iris="amber",
+        top="canvas_dark", legs="cloth_brown", boots="leather_dark", belt="leather",
+        sleeve="canvas_dark", forearm="canvas_dark", glove="leather_dark",
+        scale=0.95, width=1.06, girth=1.08, arm_bulk=1.04, brow=1,
+        features=[("old_maren",)],
+    ),
+    "Veyra": Hero(
+        mouth=False, skin="skin_light", hair="hair_black", brow_color="hair_black", iris="gem_red",
+        top="cloth_black", legs="cloth_black", boots="cloth_black", belt="gold_dark",
+        sleeve="cloth_black", forearm="cloth_black", glove="cloth_black",
+        scale=1.02, width=0.82, girth=0.80, arm_bulk=0.82, brow=2,
+        features=[("veyra_mentor",)],
+    ),
+    "LtSera": Hero(
+        mouth=False, skin="skin_mid", hair="hair_brown", brow_color="hair_brown", iris="steel",
+        top="navy", legs="cloth_black", boots="leather_dark", belt="leather_dark",
+        sleeve="navy", forearm="iron_light", glove="leather_dark",
+        scale=0.98, width=0.92, girth=0.88, arm_bulk=0.94, brow=-1,
+        features=[("lt_sera",)],
+    ),
+    "SubjectZero": Hero(
+        mouth=False, skin="enamel", hair="hair_white", brow_color="hair_gray", iris="lightning",
+        top="iron", legs="cloth_black", boots="iron", belt="brass",
+        sleeve="iron", forearm="abyss", glove="iron",
+        scale=1.08, width=1.04, girth=0.96, arm_bulk=1.02, brow=3,
+        features=[("subject_zero",)],
+    ),
+    "MarquisOrlov": Hero(
+        mouth=False, skin="enamel", hair="hair_gray", brow_color="hair_gray", iris="amber",
+        top="velvet", legs="cloth_white", boots="cloth_black", belt="gold",
+        sleeve="velvet", forearm="velvet", glove="cloth_white",
+        scale=1.04, width=1.06, girth=1.14, arm_bulk=0.92, brow=-1,
+        features=[("marquis_orlov",)],
     ),
 }
 
@@ -5690,4 +5914,7 @@ character_styles.register(
     MORROW_CLIPS=MORROW_CLIPS,
     ROXANNE_CLIPS=ROXANNE_CLIPS,
 )
+
+import pirate_captains  # noqa: E402
+pirate_captains.register(FEATURES, CAST)
 

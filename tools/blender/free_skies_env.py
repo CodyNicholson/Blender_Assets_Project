@@ -844,8 +844,8 @@ def _rock_slab(mb, cx, cy, z_bot, z_top, sx, sy, top_color="grass", under=("rock
 
     mb.loft(rings, lambda i, _j: under[0] if i < 1 else under[1], caps=(True, True), smooth=False)
     cap_rings = [
-        [(cx + (x - cx) * 0.96, cy + (y - cy) * 0.96, z_top - 0.12) for x, y, _ in rings[-1]],
-        [(cx + (x - cx) * 1.03, cy + (y - cy) * 1.03, z_top + 0.08) for x, y, _ in rings[-1]],
+        [(cx + (x - cx) * 0.94, cy + (y - cy) * 0.94, z_top - 0.42) for x, y, _ in rings[-1]],
+        [(cx + (x - cx) * 1.04, cy + (y - cy) * 1.04, z_top - 0.04) for x, y, _ in rings[-1]],
         [(cx + (x - cx) * 0.92, cy + (y - cy) * 0.92, z_top + 0.32) for x, y, _ in rings[-1]],
     ]
     mb.loft(cap_rings, top_color, caps=(True, True), smooth=False)

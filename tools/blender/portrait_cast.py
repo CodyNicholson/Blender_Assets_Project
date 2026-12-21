@@ -1920,6 +1920,69 @@ def ivo(p):
     p.ball((0.36, -1.0, -2.0), (0.08, 0.06, 0.04), rgb(186, 142, 62), gloss=0.7, root=p.body_root)
 
 
+def old_maren(p):
+    """Old Maren: soot-smudged Scrap-Winds boiler engineer in leather apron & amber welding goggles."""
+    skin, shade, blush = rgb(198, 142, 102), rgb(134, 86, 66), rgb(194, 106, 82)
+    grey = rgb(188, 192, 200)
+    face(p, skin, shade, blush, rgb(212, 152, 46), grey, inner=0.08, outer=0.2, thick=0.04)
+    finish(p, skin, shade, neck=0.34)
+    hair_cap(p, grey, line=0.58, nape=-0.6)
+    goggles(p, z=0.64, y=-0.84, spread=0.31, r=0.21, lens=rgb(240, 176, 52), frame=rgb(186, 142, 62))
+    coat(p, 1.38, rgb(84, 78, 70), rgb(118, 82, 54), rgb(146, 134, 118), gap=0.3, neck=0.44)
+    p.plate([(-0.62, -0.92, -1.52), (0.62, -0.92, -1.52), (0.68, -0.94, -2.65), (-0.68, -0.94, -2.65)], 0.06, rgb(104, 64, 38), root=p.body_root)
+
+
+def veyra(p):
+    """Mistress Veyra: Sable's Syndicate spymaster in crimson-lined cowl & dark velvet coat."""
+    skin, shade, blush = rgb(232, 212, 210), rgb(156, 132, 144), rgb(196, 128, 142)
+    black, crimson = rgb(22, 20, 28), rgb(142, 22, 44)
+    face(p, skin, shade, blush, rgb(198, 34, 52), black, inner=0.22, outer=0.08, thick=0.04, lid=0.45, lip=rgb(148, 38, 62))
+    finish(p, skin, shade, neck=0.30)
+    hair_cap(p, black, line=0.52, nape=-0.7)
+    p.sweep([(-0.92, -0.58, -1.1), (-0.98, -0.45, 0.35), (0, -0.34, 1.15), (0.98, -0.45, 0.35), (0.92, -0.58, -1.1)], [0.22, 0.24, 0.26, 0.24, 0.22], black, depth=0.8)
+    p.sweep([(-0.84, -0.62, -1.05), (-0.88, -0.50, 0.32), (0, -0.40, 1.04), (0.88, -0.50, 0.32), (0.84, -0.62, -1.05)], [0.12, 0.14, 0.14, 0.14, 0.12], crimson, depth=0.6)
+    coat(p, 1.32, black, crimson, rgb(52, 24, 34), gap=0.24, neck=0.42)
+
+
+def lt_sera(p):
+    """Lieutenant Sera: disciplined Armada halberdier with mismatched silver & cracked-iron pauldrons."""
+    skin, shade, blush = rgb(206, 154, 122), rgb(138, 94, 78), rgb(196, 108, 90)
+    brown = rgb(92, 56, 38)
+    face(p, skin, shade, blush, rgb(124, 146, 168), brown, inner=0.16, outer=0.1, thick=0.04, lid=0.22)
+    finish(p, skin, shade, neck=0.32)
+    hair_cap(p, brown, line=0.52, nape=-0.65)
+    coat(p, 1.36, rgb(168, 176, 190), rgb(224, 182, 76), rgb(28, 42, 88), gap=0.22, neck=0.44)
+    p.ball((1.24, -0.2, -1.52), (0.36, 0.42, 0.24), rgb(186, 194, 210), gloss=0.5, root=p.body_root)
+    p.ball((-1.24, -0.2, -1.54), (0.32, 0.38, 0.20), rgb(64, 68, 78), gloss=0.2, root=p.body_root)
+    p.sweep([(-0.8, -0.9, -1.45), (0.0, -0.95, -2.0), (0.8, -0.88, -2.55)], 0.14, rgb(176, 32, 46), root=p.body_root)
+
+
+def subject_zero(p):
+    """Subject Zero: Rachit's first infused Armada captain, chalk-pale skin & glowing cyan eyes/harness."""
+    skin, shade, blush = rgb(216, 222, 232), rgb(134, 144, 168), rgb(120, 176, 210)
+    white, cyan = rgb(236, 240, 248), rgb(90, 238, 255)
+    face(p, skin, shade, blush, cyan, rgb(130, 138, 152), inner=0.28, outer=0.05, thick=0.05, lid=0.35)
+    finish(p, skin, shade, neck=0.32)
+    hair_cap(p, white, line=0.56, nape=-0.6, inflate=0.1)
+    coat(p, 1.44, rgb(52, 56, 66), rgb(184, 138, 56), rgb(18, 22, 32), gap=0.32, neck=0.44)
+    p.sweep([(-0.86, -0.82, -1.34), (0, -0.96, -1.44), (0.86, -0.82, -1.34)], 0.12, rgb(184, 138, 56), root=p.body_root)
+    p.ball((0, -0.98, -1.78), (0.18, 0.1, 0.18), cyan, gloss=1.0, root=p.body_root)
+
+
+def marquis_orlov(p):
+    """Marquis Orlov: pompous Stratum trophy collector in crimson velvet, gold cape, and brass monocle."""
+    skin, shade, blush = rgb(238, 214, 208), rgb(174, 132, 134), rgb(228, 138, 142)
+    grey, gold = rgb(196, 200, 208), rgb(240, 194, 78)
+    face(p, skin, shade, blush, rgb(214, 156, 52), grey, inner=0.08, outer=0.22, thick=0.03, lid=0.4)
+    finish(p, skin, shade, neck=0.36)
+    hair_cap(p, grey, line=0.56, nape=-0.65)
+    for sign in (-1, 1):
+        p.sweep([(sign * 0.04, -1.03, -0.44), (sign * 0.24, -1.02, -0.48), (sign * 0.40, -0.94, -0.42)], [0.045, 0.06, 0.02], grey, depth=0.6)
+    p.ring((-0.31, -1.0, 0.03), 0.2, 0.024, gold, gloss=0.9)
+    coat(p, 1.46, rgb(128, 24, 46), gold, rgb(242, 242, 246), gap=0.26, neck=0.46)
+    epaulettes(p, 1.46, gold)
+
+
 def hale(p):
     """Commodore Hale, who wrote the Armada's gun drills and signed Rook's court-martial. A long, pinched old face
     held perfectly still, chin up, looking down the nose at you as if you were a misfiled form. Thin lips pressed
@@ -2148,6 +2211,11 @@ CAST.update({
     "Ivo": _spec(ivo, rgb(24, 66, 136), rgb(170, 216, 255), rgb(214, 240, 255), motif="storm", turn=0.2, tilt=-0.06, pitch=-0.05, span=5.2, target=-0.2,
                  crown=0.7, temple=0.72, cheek=0.68, jaw=0.54, chin=0.3, chin_z=-1.02, depth=0.84, nose_len=0.3, nose_bridge=0.08, nose_tip=0.1, nose_width=0.09, nose_snub=0.02, mouth_w=0.15, mouth_z=-0.57, eye_x=0.32),
     "WarCinder": _spec(war_cinder, rgb(76, 18, 22), rgb(255, 136, 48), rgb(255, 204, 110), motif="flak", turn=0.34, tilt=-0.03, pitch=0.02, body_turn=0.16, span=5.1, target=-0.35),
+    "OldMaren": _spec(old_maren, rgb(56, 36, 22), rgb(228, 146, 62), rgb(255, 186, 94), motif="gears", turn=0.22, tilt=-0.04, span=4.8, target=-0.32, smirk=0.14, smile=0.08),
+    "Veyra": _spec(veyra, rgb(22, 12, 28), rgb(164, 38, 68), rgb(224, 86, 118), rival=True, motif="moonharbor", turn=0.26, tilt=0.04, span=4.9, target=-0.36, smirk=0.12),
+    "LtSera": _spec(lt_sera, rgb(32, 46, 86), rgb(196, 186, 150), rgb(236, 214, 160), rival=True, motif="rays", turn=0.20, tilt=-0.02, span=4.8, target=-0.32, smile=-0.04),
+    "SubjectZero": _spec(subject_zero, rgb(14, 24, 46), rgb(90, 216, 248), rgb(156, 242, 255), rival=True, motif="storm", turn=0.24, tilt=0.04, span=5.0, target=-0.34, smile=-0.08),
+    "MarquisOrlov": _spec(marquis_orlov, rgb(74, 16, 34), rgb(242, 196, 86), rgb(255, 224, 140), rival=True, motif="rays", turn=0.22, tilt=0.06, pitch=-0.08, span=5.1, target=-0.36, smirk=0.16),
 })
 
 CAST["Sable"]["skin"] = (0.66, 0.62, 0.6)
@@ -2173,4 +2241,37 @@ SUPPLIED = {
     "VaneKing", "Vesper", "Vex", "WarCinder", "Wren",
     "SeraphyneTechnologist",
     "SeraphyneBioengineer",
+    "KoraRivet",
+    "BurlGrime",
+    "ZaraChime",
+    "DiegoSolano",
+    "MeiLing",
+    "BjornRime",
+    "SorenBelfry",
+    "KurodaMoon",
+    "IgnisKaelen",
+    "OrlaBanshee",
+    "DanteCorvus",
+    "SankaraRaiden",
+    "ZoltBaros",
+    "NefertariSol",
+    "AureliusVance",
+    "BarnabyTusk",
+    "PipKnuckle",
+    "MordoVat",
+    "TariqSaffron",
+    "KoaMako",
+    "FreyaLindholm",
+    "VesperaMoth",
+    "KazimirVarga",
+    "NyxRift",
+    "VikramDev",
+    "CelestineOrbis",
+    "SeraphinaDawn",
+    "MaximilianGlass",
+    "VittoriaMasque",
+    "GretaVoss",
 }
+
+import pirate_portraits  # noqa: E402
+pirate_portraits.register(CAST, face, finish, hair_cap, goggles, coat, _spec)

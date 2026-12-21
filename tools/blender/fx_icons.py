@@ -79,6 +79,7 @@ SKILL_BORDERS = {
     "Skill_DarkMending": BORDER_GREEN, "Skill_Concoction": BORDER_GREEN, "Skill_VeilOfLife": BORDER_GREEN,
     "Skill_EnergySong": BORDER_GREEN, "Skill_HookSwing": BORDER_GREEN, "Skill_Counter": BORDER_GREEN,
     "Skill_WarCinderRecharge": BORDER_GREEN, "Skill_CoreInfusion": BORDER_GREEN, "Skill_UnleashedProtocol": BORDER_GREEN,
+    "Skill_PurifyingMist": BORDER_GREEN, "Skill_AetherConduit": BORDER_GREEN, "Skill_AegisWard": BORDER_GREEN, "Skill_RevitalizingWind": BORDER_GREEN,
     # Gold: group of enemies or multiple random enemies.
     "Skill_Cleave": BORDER_GOLD, "Skill_Scattershot": BORDER_GOLD, "Skill_Squall": BORDER_GOLD, "Skill_Hurricane": BORDER_GOLD, "Skill_LanternVigil": BORDER_GOLD,
     "Skill_SmokeBomb": BORDER_GOLD, "Skill_AirSupport": BORDER_GOLD, "Skill_CinderFlame": BORDER_GOLD,
@@ -88,6 +89,11 @@ SKILL_BORDERS = {
     "Skill_Helicopter": BORDER_GOLD, "Skill_StaticSnare": BORDER_GOLD, "Skill_RaiseTheFallen": BORDER_GOLD,
     "Skill_GildedCascade": BORDER_GOLD, "Skill_MissileFlurry": BORDER_GOLD,
     "Skill_LatticeOverload": BORDER_GOLD, "Skill_PrimeCascade": BORDER_GOLD, "Skill_RiftRain": BORDER_GOLD, "Skill_SquallLine": BORDER_GOLD,
+    "Skill_VenomDeluge": BORDER_GOLD, "Skill_SolarPrism": BORDER_GOLD, "Skill_SkyfallMeteor": BORDER_GOLD,
+    "Skill_PermafrostGale": BORDER_GOLD, "Skill_AetherNova": BORDER_GOLD, "Skill_GaleEdge": BORDER_GOLD,
+    "Skill_PhantomBlitz": BORDER_GOLD, "Skill_CycloneCleave": BORDER_GOLD, "Skill_CrimsonReap": BORDER_GOLD,
+    "Skill_HalberdVortex": BORDER_GOLD, "Skill_VaultSlam": BORDER_GOLD, "Skill_SpearfallVolley": BORDER_GOLD,
+    "Skill_RicochetSalvo": BORDER_GOLD, "Skill_ShockwaveTremor": BORDER_GOLD,
     # Red: single-enemy target.
     "Skill_GatlingGun": BORDER_RED, "Skill_CrushingBlow": BORDER_RED, "Skill_AimedShot": BORDER_RED, "Skill_LightningBolt": BORDER_RED,
     "Skill_Backstab": BORDER_RED, "Skill_CutlassFury": BORDER_RED, "Skill_PiratesWrath": BORDER_RED,
@@ -99,6 +105,10 @@ SKILL_BORDERS = {
     "Skill_SevenSpears": BORDER_RED, "Skill_PoisonDart": BORDER_RED, "Skill_GnomeHammer": BORDER_RED,
     "Skill_MarkWeakPoint": BORDER_RED, "Skill_MatronRebuke": BORDER_RED, "Skill_ArcCoil": BORDER_RED,
     "Skill_LightningRod": BORDER_RED, "Skill_LanternLance": BORDER_RED, "Skill_ThunderclapDraw": BORDER_RED,
+    "Skill_GlacialShard": BORDER_RED, "Skill_RunicVolley": BORDER_RED, "Skill_TidalGeyser": BORDER_RED,
+    "Skill_GravityCrush": BORDER_RED, "Skill_SoulSiphon": BORDER_RED, "Skill_RisingCrescent": BORDER_RED,
+    "Skill_GuardBreaker": BORDER_RED, "Skill_CrossRend": BORDER_RED, "Skill_SkySplitter": BORDER_RED,
+    "Skill_SpiralPierce": BORDER_RED, "Skill_TripleCadence": BORDER_RED, "Skill_DragoonMeteor": BORDER_RED,
 }
 SKILL_MEDALS = {
     "Skill_Cleave": SKILL_PHYSICAL, "Skill_CrushingBlow": SKILL_PHYSICAL, "Skill_HookSwing": SKILL_PHYSICAL,
@@ -125,6 +135,19 @@ SKILL_MEDALS = {
     "Skill_UnleashedProtocol": SKILL_HEAL, "Skill_PrimeCascade": SKILL_MAGIC,
     "Skill_RiftRain": SKILL_MAGIC, "Skill_LightningRod": SKILL_MAGIC, "Skill_LanternLance": SKILL_MAGIC,
     "Skill_SquallLine": SKILL_PHYSICAL, "Skill_ThunderclapDraw": SKILL_PHYSICAL,
+    # 30 reusable combat skills
+    "Skill_GlacialShard": SKILL_MAGIC, "Skill_RunicVolley": SKILL_MAGIC, "Skill_TidalGeyser": SKILL_MAGIC,
+    "Skill_GravityCrush": SKILL_MAGIC, "Skill_VenomDeluge": SKILL_MAGIC, "Skill_SolarPrism": SKILL_MAGIC,
+    "Skill_SkyfallMeteor": SKILL_MAGIC, "Skill_PermafrostGale": SKILL_MAGIC, "Skill_AetherNova": SKILL_MAGIC,
+    "Skill_SoulSiphon": SKILL_MAGIC,
+    "Skill_RisingCrescent": SKILL_PHYSICAL, "Skill_GuardBreaker": SKILL_PHYSICAL, "Skill_CrossRend": SKILL_PHYSICAL,
+    "Skill_GaleEdge": SKILL_PHYSICAL, "Skill_PhantomBlitz": SKILL_PHYSICAL, "Skill_CycloneCleave": SKILL_PHYSICAL,
+    "Skill_SkySplitter": SKILL_PHYSICAL, "Skill_CrimsonReap": SKILL_PHYSICAL,
+    "Skill_SpiralPierce": SKILL_PHYSICAL, "Skill_HalberdVortex": SKILL_PHYSICAL, "Skill_TripleCadence": SKILL_PHYSICAL,
+    "Skill_VaultSlam": SKILL_PHYSICAL, "Skill_DragoonMeteor": SKILL_PHYSICAL, "Skill_SpearfallVolley": SKILL_PHYSICAL,
+    "Skill_RicochetSalvo": SKILL_PHYSICAL, "Skill_ShockwaveTremor": SKILL_PHYSICAL,
+    "Skill_PurifyingMist": SKILL_HEAL, "Skill_AetherConduit": SKILL_HEAL, "Skill_AegisWard": SKILL_HEAL,
+    "Skill_RevitalizingWind": SKILL_HEAL,
 }
 MEDALS.update(SKILL_MEDALS)
 
@@ -879,6 +902,225 @@ def _skill_layers(name, g):
                                 (mx + dx * 0.11 - dy * 0.08, my + dy * 0.11 + dx * 0.08),
                                 (mx + dx * 0.11 + dy * 0.08, my + dy * 0.11 - dx * 0.08)))
         return [(union(*trails), ORANGE), (bays, BRASS), (union(*bodies), STEEL), (union(*noses), RED), (g.star(0.0, 0.78, 0.18, 0.06, 4), FLAME)]
+    # ---- 30 reusable combat skill icons ----
+    if name == "Skill_GlacialShard":
+        shard = g.poly((-0.70, -0.72), (-0.42, -0.14), (0.74, 0.78), (0.20, -0.34), (-0.18, -0.58))
+        facet = g.poly((-0.42, -0.14), (0.74, 0.78), (0.04, -0.16), (-0.36, -0.44))
+        sub1 = g.poly((-0.76, -0.02), (-0.54, 0.24), (-0.18, 0.62), (-0.42, 0.08))
+        sub2 = g.poly((0.12, -0.72), (0.36, -0.32), (0.72, -0.12), (0.42, -0.54))
+        glint = union(g.star(0.68, 0.72, 0.22, 0.07, 4), g.star(-0.24, 0.56, 0.14, 0.045, 4))
+        return [(union(sub1, sub2), BLUE), (shard, CYAN), (facet, WHITE), (glint, WHITE)]
+    if name == "Skill_RunicVolley":
+        arc = clip(g.ring(0.0, -0.10, 0.70, 0.045), g.box(0.0, 0.25, 1.0, 0.72))
+        d1 = g.poly((-0.56, 0.28), (-0.36, 0.56), (-0.16, 0.28), (-0.36, 0.00))
+        d2 = g.poly((-0.18, 0.56), (0.02, 0.86), (0.22, 0.56), (0.02, 0.26))
+        d3 = g.poly((0.20, 0.20), (0.40, 0.48), (0.60, 0.20), (0.40, -0.08))
+        streaks = union(g.line(-0.36, 0.0, 0.08, -0.74, 0.05), g.line(0.02, 0.26, 0.22, -0.74, 0.05), g.line(0.40, -0.08, 0.36, -0.74, 0.05))
+        cores = union(g.star(-0.36, 0.28, 0.14, 0.05, 4), g.star(0.02, 0.56, 0.16, 0.06, 4), g.star(0.40, 0.20, 0.14, 0.05, 4))
+        return [(arc, VIOLET), (streaks, CYAN), (union(d1, d2, d3), VIOLET), (cores, WHITE)]
+    if name == "Skill_TidalGeyser":
+        base = union(g.circle(-0.42, -0.66, 0.22), g.circle(0.0, -0.72, 0.26), g.circle(0.42, -0.66, 0.22))
+        column = g.poly((-0.34, -0.70), (-0.18, 0.58), (0.18, 0.58), (0.34, -0.70))
+        core = g.poly((-0.14, -0.68), (-0.08, 0.62), (0.08, 0.62), (0.14, -0.68))
+        crest = union(g.circle(-0.34, 0.54, 0.20), g.circle(0.0, 0.66, 0.24), g.circle(0.34, 0.54, 0.20))
+        droplets = union(g.circle(-0.62, 0.26, 0.09), g.circle(0.62, 0.24, 0.09), g.circle(-0.56, 0.64, 0.07), g.circle(0.56, 0.66, 0.07))
+        return [(base, BLUE), (column, BLUE), (core, CYAN), (crest, WHITE), (droplets, CYAN)]
+    if name == "Skill_GravityCrush":
+        r1 = g.ring(0.0, 0.0, 0.80, 0.065)
+        r2 = g.ring(0.0, 0.0, 0.52, 0.06)
+        r3 = g.ring(0.0, 0.0, 0.26, 0.05)
+        arrows = union(
+            _chevron(g, 0.0, 0.66, 0.18, up=False, t=0.06),
+            _chevron(g, 0.0, -0.66, 0.18, up=True, t=0.06),
+            _side_chevron(g, -0.66, 0.0, 0.18, right=True, t=0.06),
+            _side_chevron(g, 0.66, 0.0, 0.18, right=False, t=0.06),
+        )
+        return [(r1, VIOLET), (r2, BLUE), (r3, WHITE), (g.circle(0.0, 0.0, 0.15), INK), (arrows, WHITE)]
+    if name == "Skill_VenomDeluge":
+        cloud = _cloud(g, 0.42)
+        rain = union(
+            g.line(-0.56, 0.06, -0.70, -0.46, 0.055),
+            g.line(-0.26, 0.02, -0.40, -0.68, 0.055),
+            g.line(0.06, 0.04, -0.08, -0.58, 0.055),
+            g.line(0.36, 0.02, 0.22, -0.74, 0.055),
+            g.line(0.64, 0.06, 0.50, -0.44, 0.055),
+        )
+        pool = g.box(0.0, -0.76, 0.68, 0.11, rnd=0.10)
+        return [(rain, GREEN), (pool, GREEN), (cloud, MINT), (g.star(0.20, -0.74, 0.16, 0.06, 4), WHITE)]
+    if name == "Skill_SolarPrism":
+        prism = g.poly((0.0, 0.66), (0.62, -0.34), (-0.62, -0.34))
+        inner = g.poly((0.0, 0.40), (0.36, -0.22), (-0.36, -0.22))
+        beam_in = g.line(0.0, 0.94, 0.0, 0.48, 0.075)
+        rays = union(
+            g.line(-0.18, -0.28, -0.78, -0.88, 0.065),
+            g.line(0.0, -0.28, 0.0, -0.92, 0.065),
+            g.line(0.18, -0.28, 0.78, -0.88, 0.065),
+        )
+        return [(rays, GOLD), (beam_in, WHITE), (prism, GOLD), (inner, WHITE), (g.star(0.0, 0.06, 0.22, 0.07, 6), ORANGE)]
+    if name == "Skill_SkyfallMeteor":
+        specs = ((-0.46, -0.02, 0.22), (0.26, 0.14, 0.18), (-0.02, -0.46, 0.26))
+        trails, rocks, cores = [], [], []
+        for cx, cy, r in specs:
+            trails.append(g.poly((cx - r * 0.68, cy + r * 0.68), (cx + r * 0.68, cy - r * 0.42), (cx + 0.48, cy + 0.62)))
+            rocks.append(g.circle(cx, cy, r))
+            cores.append(g.circle(cx - r * 0.18, cy - r * 0.14, r * 0.50))
+        return [(union(*trails), ORANGE), (union(*rocks), IRON_DARK), (union(*cores), FLAME), (g.star(-0.02, -0.46, 0.18, 0.06, 5), WHITE)]
+    if name == "Skill_PermafrostGale":
+        swirl = union(g.ring(0.0, 0.0, 0.72, 0.065), g.ring(0.0, 0.0, 0.42, 0.055))
+        flakes = union(
+            g.star(0.0, 0.0, 0.52, 0.14, 6, 0.0),
+            g.star(-0.58, 0.46, 0.20, 0.06, 6, 0.2),
+            g.star(0.58, -0.44, 0.20, 0.06, 6, 0.4),
+        )
+        return [(swirl, BLUE), (flakes, CYAN), (g.star(0.0, 0.0, 0.24, 0.08, 6, 0.0), WHITE)]
+    if name == "Skill_AetherNova":
+        ring = g.ring(0.0, 0.0, 0.78, 0.06)
+        outer = g.star(0.0, 0.0, 0.88, 0.30, 8, 0.0)
+        mid = g.star(0.0, 0.0, 0.58, 0.24, 8, np.pi / 8)
+        core = g.circle(0.0, 0.0, 0.26)
+        return [(ring, CYAN), (outer, VIOLET), (mid, CYAN), (core, WHITE)]
+    if name == "Skill_SoulSiphon":
+        orb = g.circle(-0.46, -0.38, 0.32)
+        heart_drop = union(g.circle(0.46, 0.36, 0.24), g.poly((0.46, 0.80), (0.24, 0.44), (0.68, 0.44)))
+        stream = g.poly((-0.36, -0.14), (-0.14, -0.36), (0.36, 0.16), (0.14, 0.38))
+        chev = _chevron(g, 0.02, 0.02, 0.26, up=True, t=0.085)
+        return [(stream, VIOLET), (orb, RED), (heart_drop, MINT), (chev, WHITE), (g.circle(-0.46, -0.38, 0.12), INK)]
+    if name == "Skill_RisingCrescent":
+        arc = clip(cut(g.circle(0.08, 0.02, 0.84), g.circle(-0.12, 0.12, 0.72)), g.box(0.28, 0.12, 0.68, 0.82))
+        arc2 = clip(cut(g.circle(0.04, 0.04, 0.68), g.circle(-0.16, 0.14, 0.58)), g.box(0.26, 0.16, 0.60, 0.74))
+        return [(arc, CYAN), (arc2, WHITE), (_sword(g, -0.68, -0.74, 0.36, 0.68), WHITE)]
+    if name == "Skill_GuardBreaker":
+        shield = g.poly((0.08, 0.72), (0.64, 0.50), (0.58, -0.14), (0.08, -0.80), (-0.42, -0.14), (-0.48, 0.50))
+        crack = union(g.line(0.08, 0.70, -0.06, 0.18, 0.055), g.line(-0.06, 0.18, 0.22, -0.10, 0.055), g.line(0.22, -0.10, 0.02, -0.62, 0.05))
+        impact = g.star(-0.34, 0.14, 0.42, 0.14, 7, 0.2)
+        pommel = _sword(g, -0.82, -0.36, 0.34, 0.38)
+        return [(shield, STEEL), (crack, INK), (impact, ORANGE), (pommel, WHITE), (g.star(-0.04, 0.16, 0.18, 0.06, 4), FLAME)]
+    if name == "Skill_CrossRend":
+        s1 = g.poly((-0.82, -0.66), (-0.64, -0.82), (0.82, 0.66), (0.64, 0.82))
+        s2 = g.poly((0.82, -0.66), (0.64, -0.82), (-0.82, 0.66), (-0.64, 0.82))
+        c1 = g.line(-0.72, -0.72, 0.72, 0.72, 0.05)
+        c2 = g.line(0.72, -0.72, -0.72, 0.72, 0.05)
+        return [(union(s1, s2), RED), (union(c1, c2), WHITE), (g.star(0.0, 0.0, 0.30, 0.09, 4, 0.0), FLAME)]
+    if name == "Skill_GaleEdge":
+        crescent1 = clip(cut(g.circle(-0.08, -0.06, 0.86), g.circle(-0.34, -0.16, 0.74)), g.box(0.32, 0.0, 0.68, 0.86))
+        crescent2 = clip(cut(g.circle(-0.34, 0.04, 0.68), g.circle(-0.56, -0.04, 0.58)), g.box(0.06, 0.06, 0.56, 0.72))
+        gusts = union(g.line(-0.88, 0.32, -0.24, 0.32, 0.05), g.line(-0.92, -0.04, -0.34, -0.04, 0.05), g.line(-0.84, -0.40, -0.20, -0.40, 0.05))
+        return [(gusts, CYAN), (crescent2, CYAN), (crescent1, WHITE)]
+    if name == "Skill_PhantomBlitz":
+        zig = union(
+            g.line(-0.78, -0.66, -0.22, 0.62, 0.075),
+            g.line(-0.22, 0.62, 0.14, -0.42, 0.075),
+            g.line(0.14, -0.42, 0.54, 0.58, 0.075),
+            g.line(0.54, 0.58, 0.82, -0.12, 0.065),
+        )
+        sparks = union(
+            g.star(-0.22, 0.62, 0.22, 0.06, 4),
+            g.star(0.14, -0.42, 0.20, 0.06, 4),
+            g.star(0.54, 0.58, 0.24, 0.07, 4),
+        )
+        return [(zig, PALE), (sparks, WHITE), (_sword(g, -0.82, -0.78, -0.34, -0.30), STEEL)]
+    if name == "Skill_CycloneCleave":
+        r1 = cut(g.ring(0.0, 0.0, 0.80, 0.09), g.box(-0.66, -0.46, 0.28, 0.28))
+        r2 = cut(g.ring(0.0, 0.0, 0.52, 0.075), g.box(0.46, 0.36, 0.22, 0.22))
+        return [(r1, PALE), (r2, CYAN), (_sword(g, -0.58, -0.58, 0.60, 0.60), WHITE), (g.circle(0.0, 0.0, 0.12), GOLD)]
+    if name == "Skill_SkySplitter":
+        beam = g.box(0.0, 0.0, 0.24, 0.88, rnd=0.06)
+        core = g.box(0.0, 0.0, 0.08, 0.88)
+        crack_l = g.line(-0.20, -0.68, -0.76, -0.88, 0.055)
+        crack_r = g.line(0.20, -0.68, 0.76, -0.88, 0.055)
+        guard = g.box(0.0, 0.46, 0.36, 0.075, rnd=0.03)
+        blade = union(_sword(g, 0.0, 0.88, 0.0, -0.60), guard)
+        return [(union(crack_l, crack_r), ORANGE), (beam, GOLD), (core, WHITE), (blade, STEEL), (g.star(0.0, -0.66, 0.34, 0.11, 6), FLAME)]
+    if name == "Skill_CrimsonReap":
+        arc1 = clip(cut(g.circle(-0.18, -0.10, 0.82), g.circle(-0.42, -0.30, 0.76)), g.box(0.08, 0.36, 0.86, 0.56))
+        arc2 = clip(cut(g.circle(0.18, 0.10, 0.82), g.circle(0.42, 0.30, 0.76)), g.box(-0.08, -0.36, 0.86, 0.56))
+        edge1 = clip(cut(g.circle(-0.18, -0.10, 0.78), g.circle(-0.28, -0.20, 0.76)), g.box(0.08, 0.36, 0.82, 0.52))
+        edge2 = clip(cut(g.circle(0.18, 0.10, 0.78), g.circle(0.28, 0.20, 0.76)), g.box(-0.08, -0.36, 0.82, 0.52))
+        sparks = union(g.star(0.68, 0.16, 0.22, 0.07, 4), g.star(-0.68, -0.16, 0.22, 0.07, 4))
+        return [(arc1, RED), (arc2, EMBER), (edge1, FLAME), (edge2, WHITE), (sparks, FLAME)]
+    if name == "Skill_SpiralPierce":
+        rings = union(
+            g.box(-0.34, -0.34, 0.07, 0.26, rot=0.785, rnd=0.04),
+            g.box(0.00, 0.00, 0.065, 0.22, rot=0.785, rnd=0.04),
+            g.box(0.32, 0.32, 0.055, 0.16, rot=0.785, rnd=0.04),
+        )
+        return _lance(g, -0.82, -0.82, 0.82, 0.82, pennant=False) + [(rings, CYAN), (g.star(0.76, 0.76, 0.18, 0.06, 4), WHITE)]
+    if name == "Skill_HalberdVortex":
+        sweep = cut(g.ring(0.0, 0.0, 0.76, 0.095), g.box(-0.40, 0.72, 0.36, 0.26))
+        axe_head = g.poly((0.40, 0.28), (0.76, 0.42), (0.82, -0.04), (0.46, -0.18))
+        shaft = g.line(-0.76, -0.70, 0.56, 0.56, 0.06)
+        tip = g.poly((0.46, 0.46), (0.82, 0.82), (0.36, 0.62))
+        return [(sweep, CYAN), (shaft, BROWN), (axe_head, STEEL), (tip, WHITE)]
+    if name == "Skill_TripleCadence":
+        l1 = g.line(-0.80, -0.68, 0.40, -0.14, 0.055)
+        l2 = g.line(-0.84, -0.18, 0.68, 0.28, 0.065)
+        l3 = g.line(-0.62, 0.32, 0.80, 0.78, 0.075)
+        tips = union(
+            g.poly((0.36, -0.16), (0.64, -0.04), (0.30, -0.02)),
+            g.poly((0.64, 0.26), (0.92, 0.36), (0.58, 0.42)),
+            g.poly((0.76, 0.76), (0.96, 0.86), (0.66, 0.88)),
+        )
+        return [(l1, PALE), (l2, GOLD), (l3, RED), (tips, WHITE)]
+    if name == "Skill_VaultSlam":
+        arc = clip(g.ring(-0.08, -0.44, 0.86, 0.065), g.box(-0.04, 0.30, 0.96, 0.68))
+        shock = union(g.ring(0.46, -0.52, 0.34, 0.06), g.star(0.46, -0.52, 0.32, 0.12, 7, 0.2))
+        return [(arc, CYAN), (shock, GOLD)] + _lance(g, -0.34, 0.62, 0.48, -0.56, pennant=False)
+    if name == "Skill_DragoonMeteor":
+        trail = g.poly((-0.64, 0.86), (-0.18, 0.72), (0.50, -0.36), (0.04, -0.64))
+        inner = g.poly((-0.56, 0.78), (-0.28, 0.64), (0.34, -0.44), (0.14, -0.56))
+        burst = g.star(0.32, -0.62, 0.38, 0.14, 8, 0.1)
+        return [(trail, ORANGE), (inner, FLAME), (burst, FLAME)] + _lance(g, -0.54, 0.72, 0.36, -0.66, pennant=False)
+    if name == "Skill_SpearfallVolley":
+        layers = []
+        for ox, oy in ((-0.46, 0.18), (0.0, 0.02), (0.46, 0.24)):
+            layers += _lance(g, ox - 0.18, oy + 0.68, ox + 0.12, oy - 0.74, pennant=False)
+        impact = union(g.line(-0.76, -0.78, 0.76, -0.78, 0.05), g.star(0.0, -0.74, 0.24, 0.08, 6))
+        return [(impact, GOLD)] + layers
+    if name == "Skill_RicochetSalvo":
+        path = union(
+            g.line(-0.82, -0.46, -0.14, 0.56, 0.06),
+            g.line(-0.14, 0.56, 0.42, -0.54, 0.06),
+            g.line(0.42, -0.54, 0.80, 0.40, 0.06),
+        )
+        pings = union(
+            g.star(-0.14, 0.56, 0.24, 0.08, 6, 0.2),
+            g.star(0.42, -0.54, 0.24, 0.08, 6, 0.4),
+        )
+        bullet = g.circle(0.80, 0.40, 0.14)
+        return [(path, GOLD), (pings, WHITE), (bullet, BRASS)]
+    if name == "Skill_ShockwaveTremor":
+        r1 = g.ring(0.0, -0.14, 0.82, 0.065)
+        r2 = g.ring(0.0, -0.14, 0.54, 0.06)
+        r3 = g.ring(0.0, -0.14, 0.26, 0.055)
+        cracks = union(
+            g.line(0.0, -0.14, -0.68, 0.34, 0.05),
+            g.line(0.0, -0.14, 0.68, 0.34, 0.05),
+            g.line(0.0, -0.14, 0.0, 0.78, 0.05),
+        )
+        return [(r1, ORANGE), (r2, GOLD), (r3, WHITE), (cracks, PALE), (g.circle(0.0, -0.14, 0.16), WHITE)]
+    if name == "Skill_PurifyingMist":
+        mist = union(g.circle(-0.46, -0.34, 0.28), g.circle(0.46, -0.34, 0.28), g.circle(0.0, -0.46, 0.32), g.box(0.0, -0.48, 0.56, 0.18, rnd=0.14))
+        cross = union(g.box(0.0, 0.20, 0.14, 0.42, rnd=0.05), g.box(0.0, 0.20, 0.42, 0.14, rnd=0.05))
+        sparkles = union(g.star(-0.56, 0.48, 0.20, 0.06, 4), g.star(0.58, 0.42, 0.18, 0.06, 4), g.star(0.0, 0.78, 0.14, 0.045, 4))
+        return [(mist, CYAN), (cross, WHITE), (sparkles, MINT)]
+    if name == "Skill_AetherConduit":
+        crystal = _crystal(g, 0.54, 0.26)
+        drop = union(g.circle(-0.36, -0.32, 0.24), g.poly((-0.36, 0.08), (-0.56, -0.22), (-0.16, -0.22)))
+        arrows = union(_chevron(g, 0.48, -0.48, 0.22, up=True, t=0.075), _chevron(g, 0.48, -0.74, 0.22, up=True, t=0.075))
+        return [(crystal, CYAN), (_crystal(g, 0.26, 0.26), WHITE), (drop, MINT), (arrows, WHITE)]
+    if name == "Skill_AegisWard":
+        shield = g.poly((0.0, 0.86), (0.70, 0.58), (0.64, -0.10), (0.0, -0.88), (-0.64, -0.10), (-0.70, 0.58))
+        inner = g.poly((0.0, 0.64), (0.50, 0.42), (0.46, -0.06), (0.0, -0.66), (-0.46, -0.06), (-0.50, 0.42))
+        cross = union(g.box(0.0, 0.04, 0.14, 0.42, rnd=0.05), g.box(0.0, 0.04, 0.40, 0.14, rnd=0.05))
+        return [(shield, GOLD), (inner, MINT), (cross, WHITE)]
+    if name == "Skill_RevitalizingWind":
+        cross = union(g.box(-0.22, 0.0, 0.15, 0.46, rnd=0.05), g.box(-0.22, 0.0, 0.46, 0.15, rnd=0.05))
+        swirls = union(
+            _side_chevron(g, 0.34, 0.14, 0.34, right=True, t=0.09),
+            _side_chevron(g, 0.68, 0.14, 0.28, right=True, t=0.08),
+            g.line(-0.84, -0.58, 0.42, -0.58, 0.06),
+        )
+        return [(swirls, CYAN), (cross, WHITE), (g.star(-0.22, 0.66, 0.18, 0.06, 4), MINT)]
     return None
 
 

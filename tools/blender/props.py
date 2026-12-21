@@ -323,20 +323,21 @@ def sky_island(mb, hq):
     # (radius, height, jitter), from the underside tip up to the top rim.
     rows = [(0.5, 0, 0.1), (3, 3.2, 0.5), (5.5, 6.2, 0.6), (8, 8.6, 0.5), (9.5, 10.6, 0.3)] if hq else [(1, 0, 0), (6, 5, 0.6), (9.5, 10.6, 0.3)]
     rings = []
-    for radius, z, jitter in rows:
+    for idx, (radius, z, jitter) in enumerate(rows):
         ring = []
         for j in range(sides):
             a = 2 * math.pi * j / sides
             r = radius * (1 + rng.uniform(-0.18, 0.18)) + rng.uniform(-jitter, jitter)
-            ring.append((r * math.cos(a), r * math.sin(a), z + rng.uniform(-jitter, jitter)))
+            dz = rng.uniform(-jitter, jitter) if idx < len(rows) - 1 else -0.10
+            ring.append((r * math.cos(a), r * math.sin(a), z + dz))
         rings.append(ring)
-    mb.loft(rings, lambda i, _j: "rock_dark" if i < len(rows) // 2 else "rock", caps=(True, False), smooth=False)
+    mb.loft(rings, lambda i, _j: "rock_dark" if i < len(rows) // 2 else "rock", caps=(True, True), smooth=False)
 
     grass = []
-    for scale, dz in ((1.02, -0.2), (0.82, 0.55), (0.3, 0.85)) if hq else ((1.02, -0.2), (0.45, 0.8)):
+    for scale, dz in ((0.82, -0.50), (1.05, -0.02), (0.84, 0.55), (0.3, 0.85)) if hq else ((0.82, -0.50), (1.05, -0.02), (0.45, 0.8)):
         ring = [(x * scale, y * scale, rows[-1][1] + dz) for x, y, _ in rings[-1]]
         grass.append(ring)
-    mb.loft(grass, "grass", caps=(False, True), smooth=False)
+    mb.loft(grass, "grass", caps=(True, True), smooth=False)
 
     trees = 7 if hq else 2
     for i in range(trees):
