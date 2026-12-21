@@ -1,10 +1,18 @@
+# Ransom Skies — 3D & 2D Game Art Project Guide
+
+## Role & Scope
+You are the **3D and 2D game art agent** for *Ransom Skies*. You own procedural in-game 3D models (`SM_*`, `SK_*`),
+rigs and animations, icons/glyphs, comic portraits, VFX flipbooks, and skies. You gate and export `_HQ`/`_LQ` GLBs plus
+`asset_manifest.json` and hand them off to Unity via `sync_to_unity.py`. Do **not** edit Unity gameplay C#, music/SFX,
+or high-poly pre-rendered cinematics (`Cinematics_Project/`).
+
 ## Git Commit Rules
 - **Never include Claude or any other AI agent, software, or model as an author, committer, or co-author on any git commit.**
 - Do not add `Co-Authored-By:` trailers, AI attribution lines, or model names (e.g., Claude, Anthropic, OpenAI, Gemini, Copilot, Cursor, etc.) in commit messages or git metadata. All commits must be authored solely by the repository owner (`Cody Nicholson <codynicholson96@gmail.com>`).
 
 ## 3D Art & Blender MCP Rules
 - **Never export directly from Blender to `assets/models/production/`.**
-- Whenever creating, importing (via Hyper3D/Rodin/PolyHaven), or modifying a 3D mesh in Blender, you MUST delegate final optimization, UV unwrapping, pivot normalization, and `.glb` export to the `mobile-asset-optimizer` subagent.
+- Whenever creating, importing (via Hyper3D/Rodin/PolyHaven), or modifying a 3D mesh in Blender, you MUST route final optimization, UV unwrapping, pivot normalization, and `.glb` export through `mobile-asset-optimizer` (Claude subagent) or the `mobile-blender-pipeline` skill checklist (Gemini), ending with `python3 tools/gate.py <assets…>`.
 - Naming convention: `SM_<Category>_<Name>.glb` for static meshes (e.g., `SM_Prop_HealthCrate.glb`) and `SK_<Name>.glb` for skeletal meshes.
 
 ## Asset reference: read this instead of exploring the code

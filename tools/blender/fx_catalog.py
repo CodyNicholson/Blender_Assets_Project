@@ -303,7 +303,7 @@ GLYPH_ICONS = (
     "Hud_FireFireball", "Hud_FireTurrets", "Hud_FireTidal", "Hud_FireBoulder",
     "Hud_FireFlame", "Hud_FireDragon", "Hud_FireAtomBomb", "Hud_FireHorn", "Hud_FireHeavyTor", "Hud_FireLocust", "Hud_Board", "Hud_Defend", "Hud_Repair",
     "Hud_AltitudeUp", "Hud_AltitudeDown", "Hud_ThrottleUp", "Hud_ThrottleDown",
-    "Hud_Hull", "Hud_Crew", "Hud_Comms", "Hud_Timer", "Hud_Map", "Hud_Pause", "Hud_Settings", "Hud_Close", "Hud_Back", "Hud_Locked",
+    "Hud_Hull", "Hud_Crew", "Hud_Comms", "Hud_Timer", "Hud_Map", "Hud_Pause", "Hud_Settings", "Hud_Attachments", "Hud_Close", "Hud_Back", "Hud_Locked",
     "Target_Engine", "Target_Guns", "Target_Sails", "Target_Envelope", "Target_LiftCore", "Target_Reticle",
     "Marker_WeakPoint", "Marker_Objective", "Marker_Waypoint", "Marker_EnemyFleet",
     "Hazard_Lightning", "Hazard_Updraft", "Hazard_ToxicCloud", "Hazard_WindCurrent",

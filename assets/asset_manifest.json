@@ -1804,6 +1804,19 @@
         }
       }
     },
+    "Hud_Attachments": {
+      "source_model": null,
+      "variants": {
+        "HQ": {
+          "file": "T_Icon_Hud_Attachments_HQ.png",
+          "size": 256
+        },
+        "LQ": {
+          "file": "T_Icon_Hud_Attachments_LQ.png",
+          "size": 128
+        }
+      }
+    },
     "Hud_Attack": {
       "source_model": null,
       "variants": {

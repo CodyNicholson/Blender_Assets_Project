@@ -1301,6 +1301,34 @@ def glyph_layers(name, g):
         return [(union(g.box(-0.32, 0, 0.2, 0.72, rnd=0.05), g.box(0.32, 0, 0.2, 0.72, rnd=0.05)), WHITE)]
     if name == "Hud_Settings":
         return [(_gear(g), WHITE)]
+    if name == "Hud_Attachments":
+        big_teeth = [g.box(-0.18, 0.16, 0.095, 0.56, rot=np.pi * i / 4) for i in range(4)]
+        big_gear = cut(union(g.circle(-0.18, 0.16, 0.41), *big_teeth), g.circle(-0.18, 0.16, 0.15))
+        big_bezel = g.ring(-0.18, 0.16, 0.25, 0.055)
+        small_teeth = [g.box(0.44, -0.34, 0.075, 0.36, rot=np.pi * i / 3) for i in range(3)]
+        small_gear = cut(union(g.circle(0.44, -0.34, 0.25), *small_teeth), g.circle(0.44, -0.34, 0.09))
+        jaw_cut = g.poly((0.44, 0.44), (0.94, 0.68), (0.68, 0.94))
+        wrench_head = cut(g.circle(0.48, 0.48, 0.30), jaw_cut)
+        wrench_shaft = g.line(-0.56, -0.56, 0.34, 0.34, 0.115)
+        wrench_tail = g.circle(-0.58, -0.58, 0.18)
+        wrench = union(wrench_shaft, wrench_head, wrench_tail)
+        wrench_sep = union(
+            g.line(-0.56, -0.56, 0.34, 0.34, 0.16),
+            cut(g.circle(0.48, 0.48, 0.345), jaw_cut),
+            g.circle(-0.58, -0.58, 0.225),
+        )
+        highlight = g.line(-0.46, -0.40, 0.26, 0.32, 0.03)
+        return [
+            (big_gear, BRASS),
+            (big_bezel, GOLD),
+            (g.circle(-0.18, 0.16, 0.15), INK),
+            (small_gear, GOLD),
+            (g.circle(0.44, -0.34, 0.09), INK),
+            (wrench_sep, INK),
+            (wrench, STEEL),
+            (highlight, WHITE),
+            (g.circle(-0.58, -0.58, 0.075), INK),
+        ]
     if name == "Hud_Close":
         return [(union(g.line(-0.62, -0.62, 0.62, 0.62, 0.16), g.line(-0.62, 0.62, 0.62, -0.62, 0.16)), WHITE)]
     if name == "Hud_Back":
