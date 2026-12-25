@@ -1251,6 +1251,190 @@ def _weapon_button_layers(name, g):
         facet = g.poly((cx - 0.34, cy + 0.12), (cx - 0.08, cy + 0.44), (cx + 0.28, cy + 0.36), (cx + 0.1, cy + 0.04), (cx - 0.22, cy - 0.06))
         shard = g.poly((cx + 0.3, cy + 0.26), (cx + 0.62, cy + 0.66), (cx + 0.46, cy + 0.14))
         return [(arc, WHITE), (rock, STEEL), (facet, WHITE), (shard, CYAN)]
+    if name == "Hud_FireBoomerang":
+        # A bent throwing blade, elbow up and to the right, with the curved wake of its spin behind it.
+        blade = union(g.poly((0.52, 0.66), (0.72, 0.4), (0.12, -0.02), (-0.72, -0.02), (-0.84, 0.12), (-0.7, 0.26), (0.0, 0.3)),
+                      g.poly((0.72, 0.4), (0.52, 0.66), (0.24, 0.28), (0.22, -0.7), (0.36, -0.84), (0.5, -0.72)))
+        edge = union(g.line(-0.66, 0.12, 0.08, 0.15, 0.035), g.line(0.36, -0.66, 0.42, 0.16, 0.035))
+        rivet = g.circle(0.44, 0.38, 0.1)
+        wake = union(clip(g.ring(0.0, 0.0, 0.9, 0.035), g.poly((0.0, 0.0), (-1.2, -0.2), (-1.2, -1.2), (-0.1, -1.2))),
+                     clip(g.ring(0.0, 0.0, 0.66, 0.03), g.poly((0.0, 0.0), (-1.0, -0.4), (-1.0, -1.0), (-0.2, -1.0))))
+        return [(wake, CYAN), (blade, WHITE), (edge, GOLD), (rivet, BRASS)]
+    if name == "Hud_FireAnchor":
+        # A ship's anchor dropping on its chain.
+        links = union(g.ring(0.0, 0.9, 0.11, 0.04), g.ring(0.0, 0.7, 0.11, 0.04))
+        ring = g.ring(0.0, 0.48, 0.14, 0.05)
+        stem = union(g.box(0.0, -0.18, 0.08, 0.56), g.box(0.0, 0.2, 0.34, 0.065, rnd=0.04))
+        bow = clip(g.ring(0.0, -0.1, 0.62, 0.085), g.poly((-0.9, -0.24), (0.9, -0.24), (0.9, -1.0), (-0.9, -1.0)))
+        flukes = union(g.poly((-0.84, -0.32), (-0.42, -0.3), (-0.64, 0.02)), g.poly((0.84, -0.32), (0.42, -0.3), (0.64, 0.02)))
+        streaks = union(g.line(-0.5, 0.86, -0.5, 0.44, 0.03), g.line(0.5, 0.86, 0.5, 0.44, 0.03))
+        return [(streaks, CYAN), (links, STEEL), (union(stem, bow, flukes), WHITE), (ring, GOLD)]
+    if name == "Hud_FireKegs":
+        # A powder keg with its fuse lit, and a second one tumbling behind it.
+        def keg(cx, cy, k):
+            body = union(g.box(cx, cy, 0.34 * k, 0.46 * k, rnd=0.12 * k), g.box(cx, cy, 0.42 * k, 0.24 * k, rnd=0.16 * k))
+            hoops = union(g.box(cx, cy + 0.27 * k, 0.38 * k, 0.05 * k), g.box(cx, cy - 0.27 * k, 0.38 * k, 0.05 * k))
+            return body, hoops
+        back, back_hoops = keg(-0.52, 0.3, 0.72)
+        body, hoops = keg(0.2, -0.3, 1.1)
+        fuse = union(g.line(0.2, 0.2, 0.3, 0.42, 0.04), g.line(0.3, 0.42, 0.48, 0.5, 0.04))
+        spark = g.star(0.58, 0.56, 0.32, 0.12, 7, 0.2)
+        core = g.circle(0.58, 0.56, 0.09)
+        return [(back, BROWN), (back_hoops, STEEL), (fuse, PALE), (body, ORANGE), (hoops, IRON_DARK), (spark, FLAME), (core, WHITE)]
+    if name == "Hud_FireTrebuchet":
+        # A trebuchet mid-throw: A-frame, long arm flung up to the right, counterweight down, a burning stone leaving the sling.
+        frame = union(g.line(-0.2, 0.08, -0.62, -0.8, 0.065), g.line(-0.2, 0.08, 0.24, -0.8, 0.065), g.line(-0.78, -0.8, 0.4, -0.8, 0.06))
+        arm = g.line(-0.52, -0.22, 0.4, 0.6, 0.075)
+        weight = g.box(-0.6, -0.32, 0.2, 0.2, rnd=0.04)
+        axle = g.circle(-0.2, 0.08, 0.1)
+        stone = g.circle(0.66, 0.62, 0.25)
+        flame = union(g.poly((0.44, 0.76), (0.34, 1.0), (0.62, 0.86)), g.poly((0.6, 0.84), (0.66, 1.06), (0.8, 0.82)), g.circle(0.64, 0.66, 0.31))
+        shine = g.circle(0.6, 0.68, 0.08)
+        return [(frame, BROWN), (arm, PALE), (weight, STEEL), (axle, GOLD), (flame, FLAME), (stone, IRON_DARK), (shine, SMOKE)]
+    if name == "Hud_FireCatapult":
+        # A deck catapult's arm snapped up, and a barrel of burning pitch tumbling away from its cup.
+        base = union(g.box(-0.34, -0.7, 0.5, 0.09, rnd=0.03), g.line(-0.62, -0.66, -0.36, -0.26, 0.06), g.line(-0.06, -0.66, -0.36, -0.26, 0.06))
+        arm = g.line(-0.36, -0.36, -0.5, 0.5, 0.07)
+        cup = clip(g.circle(-0.52, 0.62, 0.24), g.box(-0.52, 0.48, 0.3, 0.16))
+        barrel = union(g.box(0.4, 0.3, 0.2, 0.3, rot=0.6, rnd=0.08), g.box(0.4, 0.3, 0.26, 0.16, rot=0.6, rnd=0.1))
+        hoop = clip(g.box(0.4, 0.3, 0.26, 0.045, rot=0.6), barrel)
+        flame = union(g.poly((0.14, 0.38), (-0.14, 0.56), (0.24, 0.62)), g.poly((0.2, 0.5), (0.06, 0.92), (0.48, 0.64)), g.poly((0.4, 0.58), (0.44, 0.96), (0.64, 0.52)))
+        drips = union(g.line(0.42, -0.12, 0.42, -0.34, 0.05), g.line(0.62, 0.0, 0.62, -0.5, 0.05), g.circle(0.62, -0.52, 0.08), g.circle(0.42, -0.36, 0.075))
+        return [(base, BROWN), (arm, PALE), (cup, GOLD), (flame, FLAME), (drips, ORANGE), (barrel, BROWN), (hoop, STEEL)]
+    if name == "Hud_FireNet":
+        # A net flung open, weights at its rim.
+        rim = [(0.86 * float(np.cos(np.pi * k / 4 + 0.39)), 0.86 * float(np.sin(np.pi * k / 4 + 0.39))) for k in range(8)]
+        def web(scale, r):
+            return union(*(g.line(rim[k][0] * scale, rim[k][1] * scale, rim[(k + 1) % 8][0] * scale, rim[(k + 1) % 8][1] * scale, r) for k in range(8)))
+        spokes = union(*(g.line(0.0, 0.0, x, y, 0.035) for x, y in rim))
+        weights = union(*(g.circle(x, y, 0.12) for x, y in rim))
+        return [(union(spokes, web(0.36, 0.03), web(0.68, 0.03)), PALE), (web(1.0, 0.045), GOLD), (weights, STEEL)]
+    if name == "Hud_FireFireworks":
+        # A rocket climbing on its trail of sparks past two bursting stars.
+        def bloom(cx, cy, r, n):
+            return union(*(g.line(cx + r * 0.35 * float(np.cos(a)), cy + r * 0.35 * float(np.sin(a)), cx + r * float(np.cos(a)), cy + r * float(np.sin(a)), 0.035)
+                           for a in (2 * np.pi * k / n + 0.2 for k in range(n))))
+        a = -0.6
+        rocket = g.box(-0.16, -0.06, 0.13, 0.32, rot=a, rnd=0.03)
+        ux, uy = float(-np.sin(a)), float(np.cos(a))
+        nose = g.poly((-0.16 + ux * 0.62, -0.06 + uy * 0.62), (-0.16 + ux * 0.3 - uy * 0.2, -0.06 + uy * 0.3 + ux * 0.2), (-0.16 + ux * 0.3 + uy * 0.2, -0.06 + uy * 0.3 - ux * 0.2))
+        band = g.box(-0.16, -0.06, 0.14, 0.06, rot=a)
+        stick = g.line(-0.16 - ux * 0.3 - uy * 0.1, -0.06 - uy * 0.3 + ux * 0.1, -0.16 - ux * 0.95 - uy * 0.1, -0.06 - uy * 0.95 + ux * 0.1, 0.03)
+        sparks = union(g.star(-0.4, -0.42, 0.2, 0.08, 5), g.circle(-0.5, -0.68, 0.07), g.circle(-0.28, -0.66, 0.05), g.circle(-0.66, -0.52, 0.05))
+        return [(bloom(0.56, 0.5, 0.42, 10), CYAN), (g.circle(0.56, 0.5, 0.08), WHITE), (bloom(-0.56, 0.58, 0.32, 8), GOLD), (g.circle(-0.56, 0.58, 0.06), WHITE),
+                (bloom(0.5, -0.46, 0.3, 8), MINT), (stick, BROWN), (sparks, FLAME), (rocket, RED), (band, WHITE), (nose, GOLD)]
+    if name == "Hud_FireArcBolt":
+        # Lightning leaping between three points, left to right.
+        def jag(points, r):
+            return union(*(g.line(*points[k], *points[k + 1], r) for k in range(len(points) - 1)))
+        first = [(-0.76, 0.5), (-0.5, 0.3), (-0.52, 0.02), (-0.2, 0.04), (-0.12, -0.36)]
+        second = [(-0.12, -0.36), (0.12, -0.18), (0.18, 0.16), (0.44, 0.14), (0.7, 0.52)]
+        fork = [(0.18, 0.16), (0.36, -0.22), (0.52, -0.24), (0.62, -0.62)]
+        nodes = union(g.circle(-0.76, 0.5, 0.17), g.circle(-0.12, -0.42, 0.17), g.circle(0.72, 0.54, 0.17))
+        halo = union(g.ring(-0.76, 0.5, 0.27, 0.03), g.ring(-0.12, -0.42, 0.27, 0.03), g.ring(0.72, 0.54, 0.27, 0.03))
+        return [(halo, CYAN), (jag(fork, 0.045), CYAN), (union(jag(first, 0.085), jag(second, 0.085)), SPARK), (union(jag(first, 0.03), jag(second, 0.03)), WHITE), (nodes, WHITE)]
+    if name == "Hud_FireGale":
+        # A broad crescent of cutting wind sweeping up and to the right, its wake curling behind.
+        blade = cut(g.circle(-0.12, -0.12, 0.88), g.circle(-0.42, -0.42, 0.86))
+        edge = cut(g.ring(-0.12, -0.12, 0.84, 0.035), g.circle(-0.42, -0.42, 0.95))
+        wake = union(g.line(-0.78, -0.2, 0.0, 0.2, 0.045), g.line(-0.66, -0.52, 0.16, -0.06, 0.045), g.line(-0.34, -0.72, 0.18, -0.4, 0.045))
+        return [(wake, CYAN), (blade, WHITE), (edge, MINT)]
+    if name == "Hud_FireWrecking":
+        # A spiked iron ball at the end of its chain, mid-swing.
+        bx, by = 0.3, -0.26
+        spikes = union(*(g.poly((bx + 0.76 * float(np.cos(a)), by + 0.76 * float(np.sin(a))), (bx + 0.42 * float(np.cos(a + 0.3)), by + 0.42 * float(np.sin(a + 0.3))),
+                                (bx + 0.42 * float(np.cos(a - 0.3)), by + 0.42 * float(np.sin(a - 0.3)))) for a in (2 * np.pi * k / 8 + 0.2 for k in range(8))))
+        ball = g.circle(bx, by, 0.48)
+        links = union(*(g.ring(-0.84 + 0.2 * k, 0.86 - 0.2 * k, 0.12, 0.045) for k in range(4)))
+        sweep = clip(g.ring(-0.84, 0.86, 1.62, 0.04), g.poly((-0.9, -0.2), (-0.2, -0.55), (-0.5, -1.2), (-1.2, -1.0)))
+        shine = g.ring(bx - 0.08, by + 0.1, 0.24, 0.045)
+        return [(sweep, CYAN), (links, GOLD), (spikes, WHITE), (ball, STEEL), (clip(shine, g.box(bx - 0.26, by + 0.28, 0.2, 0.2)), WHITE)]
+    if name == "Hud_FireBuzzsaw":
+        # A toothed circular saw throwing sparks behind it.
+        cx, cy = 0.16, 0.1
+        teeth = union(*(g.poly((cx + 0.78 * float(np.cos(a + 0.16)), cy + 0.78 * float(np.sin(a + 0.16))), (cx + 0.52 * float(np.cos(a - 0.2)), cy + 0.52 * float(np.sin(a - 0.2))),
+                               (cx + 0.52 * float(np.cos(a + 0.26)), cy + 0.52 * float(np.sin(a + 0.26)))) for a in (2 * np.pi * k / 12 for k in range(12))))
+        disc = union(g.circle(cx, cy, 0.58), teeth)
+        slots = union(*(g.line(cx + 0.3 * float(np.cos(a)), cy + 0.3 * float(np.sin(a)), cx + 0.46 * float(np.cos(a + 0.35)), cy + 0.46 * float(np.sin(a + 0.35)), 0.035) for a in (2 * np.pi * k / 6 for k in range(6))))
+        sparks = union(g.line(-0.46, -0.44, -0.92, -0.72, 0.05), g.line(-0.26, -0.6, -0.6, -0.96, 0.05), g.line(-0.58, -0.2, -0.98, -0.32, 0.04), g.line(-0.02, -0.68, -0.18, -0.98, 0.04))
+        return [(sparks, FLAME), (disc, WHITE), (slots, IRON_DARK), (g.circle(cx, cy, 0.19), GOLD), (g.circle(cx, cy, 0.07), IRON_DARK)]
+    if name == "Hud_FireKraken":
+        # Iron tentacles rising and curling in around a small ship.
+        def arm(points, r0, r1):
+            n = len(points) - 1
+            return union(*(g.line(*points[k], *points[k + 1], r0 + (r1 - r0) * k / n) for k in range(n)))
+        def curl(side):
+            outer = [(side * x, y) for x, y in ((0.3, -0.96), (0.62, -0.66), (0.82, -0.24), (0.84, 0.2), (0.7, 0.56), (0.42, 0.74), (0.18, 0.62), (0.2, 0.42), (0.36, 0.42))]
+            inner = [(side * x, y) for x, y in ((0.12, -0.96), (0.3, -0.62), (0.48, -0.34), (0.5, -0.06), (0.36, 0.08))]
+            return union(arm(outer, 0.13, 0.05), arm(inner, 0.1, 0.045))
+        cups = union(*(g.circle(s * x, y, 0.045) for s in (-1, 1) for x, y in ((0.56, -0.66), (0.74, -0.32), (0.77, 0.06), (0.7, 0.4))))
+        hull = g.poly((-0.3, 0.02), (0.3, 0.02), (0.18, -0.2), (-0.18, -0.2))
+        balloon = g.box(0.0, 0.24, 0.24, 0.13, rnd=0.12)
+        return [(union(hull, balloon), GOLD), (union(curl(-1), curl(1)), MINT), (cups, IRON_DARK)]
+    if name == "Hud_FireTwister":
+        # A leaning funnel of wind, wide at the top, with bits caught in it.
+        rows = ((0.12, 0.74, 0.78), (0.04, 0.46, 0.62), (-0.06, 0.18, 0.46), (0.02, -0.1, 0.34), (0.1, -0.36, 0.24), (0.02, -0.6, 0.16), (-0.08, -0.82, 0.08))
+        bands = [g.box(x, y, w, 0.095, rot=0.1, rnd=0.09) for x, y, w in rows]
+        bits = union(g.box(-0.76, 0.2, 0.09, 0.09, rot=0.5), g.box(0.72, -0.02, 0.08, 0.08, rot=0.9), g.box(-0.5, -0.36, 0.07, 0.07, rot=0.3))
+        return [(bits, GOLD), (union(*bands[0::2]), WHITE), (union(*bands[1::2]), CYAN)]
+    if name == "Hud_FireGravity":
+        # A black star in a tilted ring of light, everything streaming in.
+        ring = cut(g.circle(0.0, 0.0, 0.7), g.circle(0.0, 0.0, 0.54))
+        arrows = union(*(g.poly((0.68 * float(np.cos(a)), 0.68 * float(np.sin(a))), (1.0 * float(np.cos(a + 0.16)), 1.0 * float(np.sin(a + 0.16))),
+                                (1.0 * float(np.cos(a - 0.16)), 1.0 * float(np.sin(a - 0.16)))) for a in (np.pi / 4 + np.pi / 2 * k for k in range(4))))
+        rim = g.ring(0.0, 0.0, 0.42, 0.045)
+        disc = union(g.line(-0.96, -0.22, -0.4, -0.08, 0.05), g.line(0.4, 0.08, 0.96, 0.22, 0.05))
+        return [(arrows, WHITE), (ring, VIOLET), (disc, PALE), (g.circle(0.0, 0.0, 0.42), BORE), (rim, WHITE)]
+    if name == "Hud_FireMeteors":
+        # Three burning rocks streaking down into a marked circle.
+        def rock(x, y, r):
+            tail = g.poly((x - r * 0.95, y + r * 0.3), (x + r * 0.3, y - r * 0.95), (x + r * 3.1, y + r * 3.1))
+            return union(tail, g.circle(x, y, r * 1.22)), g.circle(x, y, r)
+        t1, r1 = rock(-0.12, -0.1, 0.26)
+        t2, r2 = rock(-0.6, 0.38, 0.17)
+        t3, r3 = rock(0.52, 0.1, 0.16)
+        ring = union(*(g.box(x, y, w, 0.05, rnd=0.04) for x, y, w in ((-0.5, -0.8, 0.16), (0.0, -0.88, 0.2), (0.5, -0.8, 0.16))), g.line(-0.86, -0.64, -0.8, -0.7, 0.05), g.line(0.86, -0.64, 0.8, -0.7, 0.05))
+        return [(ring, CYAN), (union(t1, t2, t3), FLAME), (union(r1, r2, r3), IRON_DARK), (union(g.circle(-0.2, -0.02, 0.07), g.circle(-0.65, 0.43, 0.045), g.circle(0.47, 0.15, 0.045)), SMOKE)]
+    if name == "Hud_FirePrism":
+        # A cut crystal, with one white spark going in and a fan of colours coming out.
+        crystal = g.poly((-0.22, 0.62), (0.2, 0.3), (0.2, -0.34), (-0.22, -0.66), (-0.52, -0.3), (-0.52, 0.26))
+        facet = union(g.line(-0.22, 0.6, -0.14, 0.0, 0.03), g.line(-0.14, 0.0, -0.22, -0.64, 0.03), g.line(-0.14, 0.0, 0.2, 0.3, 0.03), g.line(-0.14, 0.0, 0.2, -0.34, 0.03))
+        spark = g.line(-0.98, 0.0, -0.56, 0.0, 0.07)
+        ray = lambda y, r=0.075: g.poly((0.2, y * 0.3 + r * 0.5), (0.96, y + r * 1.5), (0.96, y - r * 1.5), (0.2, y * 0.3 - r * 0.5))
+        return [(spark, WHITE), (ray(0.78), FLAME), (ray(0.4), GOLD), (ray(0.0), MINT), (ray(-0.4), CYAN), (ray(-0.78), VIOLET), (crystal, PALE), (facet, STEEL)]
+    if name == "Hud_FireSkulls":
+        # A screaming skull in a streaming green flame.
+        flame = union(g.circle(0.22, 0.02, 0.66), g.poly((0.1, 0.66), (-0.98, 0.7), (-0.2, 0.2)), g.poly((-0.2, 0.36), (-1.0, 0.06), (-0.2, -0.24)), g.poly((0.1, -0.6), (-0.9, -0.62), (-0.2, -0.1)))
+        head = union(g.circle(0.24, 0.16, 0.46), g.box(0.28, -0.24, 0.26, 0.14, rnd=0.05))
+        jaw = g.box(0.3, -0.58, 0.22, 0.1, rot=-0.18, rnd=0.05)
+        eyes = union(g.circle(0.08, 0.12, 0.13), g.circle(0.44, 0.12, 0.13), g.poly((0.27, 0.0), (0.2, -0.13), (0.34, -0.13)))
+        teeth = union(*(g.box(0.1 + 0.12 * k, -0.34, 0.018, 0.07) for k in range(4)))
+        return [(flame, MINT), (union(head, jaw), WHITE), (union(eyes, teeth), IRON_DARK)]
+    if name == "Hud_FireSpores":
+        # A toadstool in a drifting cloud of spores.
+        cloud = union(g.circle(-0.5, -0.42, 0.4), g.circle(0.0, -0.52, 0.42), g.circle(0.5, -0.4, 0.42), g.circle(-0.76, -0.62, 0.24), g.circle(0.78, -0.62, 0.22))
+        stem = g.poly((-0.16, 0.14), (0.16, 0.14), (0.24, -0.6), (-0.24, -0.6))
+        cap = clip(g.circle(0.0, 0.02, 0.66), g.box(0.0, 0.5, 0.8, 0.42))
+        spots = union(g.circle(-0.3, 0.3, 0.11), g.circle(0.06, 0.46, 0.12), g.circle(0.36, 0.24, 0.1))
+        motes = union(g.circle(-0.8, 0.16, 0.08), g.circle(0.82, 0.2, 0.07), g.circle(-0.62, 0.66, 0.06), g.circle(0.64, 0.72, 0.08), g.circle(0.0, 0.88, 0.05))
+        return [(motes, MINT), (stem, WHITE), (cap, VIOLET), (spots, WHITE), (cloud, MINT)]
+    if name == "Hud_FireDecoy":
+        # A ship and its see-through twin, sliding apart.
+        def craft(x, y):
+            return union(g.box(x, y + 0.26, 0.42, 0.21, rnd=0.2), g.poly((x - 0.38, y - 0.1), (x + 0.44, y - 0.1), (x + 0.24, y - 0.42), (x - 0.26, y - 0.42)), g.line(x - 0.22, y + 0.1, x - 0.22, y - 0.12, 0.03), g.line(x + 0.22, y + 0.1, x + 0.22, y - 0.12, 0.03))
+        ghost = craft(0.38, 0.34)
+        outline = cut(ghost, craft(0.38, 0.34) + 0.09)
+        bands = union(*(clip(ghost, g.box(0.38, y, 0.7, 0.03)) for y in (0.72, 0.56, 0.1, -0.02)))
+        ripple = union(g.line(-0.2, 0.92, -0.02, 0.74, 0.04), g.line(0.36, -0.42, 0.54, -0.6, 0.04), g.line(0.6, -0.3, 0.78, -0.48, 0.04))
+        return [(union(outline, bands), CYAN), (ripple, CYAN), (craft(-0.4, -0.34), WHITE)]
+    if name == "Hud_FireMagnet":
+        # A horseshoe magnet pulling in shot.
+        bow = clip(cut(g.circle(-0.1, -0.24, 0.66), g.circle(-0.1, -0.24, 0.3)), g.box(-0.1, -0.7, 0.8, 0.46))
+        legs = union(g.box(-0.58, 0.02, 0.18, 0.28), g.box(0.38, 0.02, 0.18, 0.28))
+        tips = union(g.box(-0.58, 0.4, 0.18, 0.13), g.box(0.38, 0.4, 0.18, 0.13))
+        shot = union(g.circle(-0.1, 0.42, 0.15), g.circle(0.78, 0.74, 0.13), g.circle(-0.82, 0.86, 0.11))
+        pull = union(g.line(-0.1, 0.94, -0.1, 0.7, 0.045), g.line(0.6, 0.94, 0.52, 0.72, 0.04), g.line(-0.5, 0.94, -0.54, 0.72, 0.04))
+        return [(pull, CYAN), (union(bow, legs), FLAME), (tips, WHITE), (shot, STEEL)]
     return None
 
 

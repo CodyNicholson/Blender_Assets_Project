@@ -15,8 +15,24 @@ import pirate_ships
 import free_skies_env
 import fx_catalog
 import kit
+import lyra_cast
+import lyra_places
+import lyra_props
+import lyra_ships
+import cassian_cast
+import cassian_places
+import roxanne_cast
+import roxanne_places
+import malakor_cast
+import malakor_places
 import palette
 import props
+import dunmore_cast
+import tilda_cast
+import jory_cast
+import rook_drill
+import sable_cast
+import sable_places
 import ship_decks
 import ship_styles
 import ships
@@ -80,6 +96,33 @@ STATIC = {
     **{name: (_SHIP, fn) for name, fn in fleet_ships.FLEET_SHIPS.items()},
     # 30 unique Free Skies pirate flagship airships (6 per layer).
     **{name: (_SHIP, fn) for name, fn in pirate_ships.PIRATE_SHIPS.items()},
+    # Lyra's campaign.
+    **{name: (_SHIP, fn) for name, fn in lyra_ships.LYRA_SHIPS.items()},
+    **{name: (_PROP, fn) for name, fn in lyra_props.LYRA_PROPS.items()},
+    **{name: (_SHIP, fn) for name, fn in lyra_places.LYRA_PLACE_SHIPS.items()},
+    **{name: (_ENV, fn) for name, fn in lyra_places.LYRA_PLACES.items()},
+    **{name: (_PROP, fn) for name, fn in lyra_places.LYRA_PLACE_PROPS.items()},
+    **{name: (_PROP, fn) for name, fn in rook_drill.PROPS.items()},
+    # Sable's campaign.
+    **{name: (_PROP, fn) for name, fn in sable_cast.PROPS.items()},
+    **{name: (_PROP, fn) for name, fn in sable_places.SABLE_PROPS.items()},
+    **{name: (_SHIP, fn) for name, fn in sable_places.SABLE_SHIPS.items()},
+    **{name: (_ENV, fn) for name, fn in sable_places.SABLE_PLACES.items()},
+    # Malakor's campaign.
+    **{name: (_PROP, fn) for name, fn in malakor_cast.PROPS.items()},
+    **{name: (_PROP, fn) for name, fn in malakor_places.MALAKOR_PROPS.items()},
+    **{name: (_SHIP, fn) for name, fn in malakor_places.MALAKOR_SHIPS.items()},
+    **{name: (_ENV, fn) for name, fn in malakor_places.MALAKOR_PLACES.items()},
+    # Cassian's campaign.
+    **{name: (_PROP, fn) for name, fn in cassian_cast.PROPS.items()},
+    **{name: (_PROP, fn) for name, fn in cassian_places.CASSIAN_PROPS.items()},
+    **{name: (_SHIP, fn) for name, fn in cassian_places.CASSIAN_SHIPS.items()},
+    **{name: (_ENV, fn) for name, fn in cassian_places.CASSIAN_PLACES.items()},
+    # Roxanne's campaign.
+    **{name: (_PROP, fn) for name, fn in roxanne_cast.PROPS.items()},
+    **{name: (_PROP, fn) for name, fn in roxanne_places.ROXANNE_PROPS.items()},
+    **{name: (_SHIP, fn) for name, fn in roxanne_places.ROXANNE_SHIPS.items()},
+    **{name: (_ENV, fn) for name, fn in roxanne_places.ROXANNE_PLACES.items()},
     # Alternate ship styles (minimum 3 styles per Hangar ship).
     **{name: (_SHIP, fn) for name, fn in ship_styles.STYLE_SHIPS.items()},
     # Alpha-free effects for devices that can't afford transparent overdraw.
@@ -153,6 +196,8 @@ STATIC = {
     "SM_Prop_TrapDoor": (_PROP, story_props.trap_door),
     "SM_Prop_TrapDoorLid": (_PROP, story_props.trap_door_lid),
     "SM_Prop_Tankard": (_PROP, story_props.tankard),
+    "SM_Prop_Ladle": (_PROP, story_props.ladle),
+    "SM_Prop_SolderingIron": (_PROP, story_props.soldering_iron),
     "SM_Prop_HandLantern": (_PROP, story_props.hand_lantern),
     "SM_Prop_LightningStaff": (_PROP, story_props.lightning_staff),
     "SM_Prop_Linstock": (_PROP, story_props.linstock),
@@ -182,6 +227,9 @@ STATIC = {
     "SM_Prop_SpecimenCage": (_PROP, story_props.specimen_cage),
     "SM_Prop_BarometerAnchor": (_PROP, story_props.barometer_anchor),
     "SM_Prop_SkylightGrate": (_PROP, story_props.skylight_grate),
+    "SM_Prop_VaultShutter": (_PROP, story_props.vault_shutter),
+    "SM_Prop_BoilerMaul": (_PROP, story_props.boiler_maul),
+    "SM_Prop_BellFlail": (_PROP, story_props.bell_flail),
     "SM_Env_SkyVault": (_ENV, story_env.sky_vault),
     "SM_Env_ScrapIsle": (_ENV, story_env.scrap_isle),
     "SM_Env_LiftMine": (_ENV, story_env.lift_mine),
@@ -225,6 +273,15 @@ SKELETAL = {
     "SK_PirateBrute": "PirateBrute",
 }
 # Shattered Skies cast: built by story_characters, same skeleton and clips as the base crew.
+lyra_cast.register()
+rook_drill.register()
+dunmore_cast.register()
+tilda_cast.register()
+jory_cast.register()
+sable_cast.register()
+malakor_cast.register()
+cassian_cast.register()
+roxanne_cast.register()
 STORY_CAST = {f"SK_{name}": name for name in story_characters.CAST}
 SKELETAL.update(STORY_CAST)
 
@@ -267,6 +324,8 @@ DEFAULT_FACTIONS = {
     "SM_Prop_TrapDoor": "Emerald",
     "SM_Prop_TrapDoorLid": "Emerald",
     "SM_Prop_Tankard": "Crimson",
+    "SM_Prop_Ladle": "Oilskin",
+    "SM_Prop_SolderingIron": "Verdigris",
     "SM_Prop_HandLantern": "Emerald",
     "SM_Prop_LightningStaff": "Azure",
     "SM_Prop_Linstock": "Crimson",
@@ -355,11 +414,17 @@ DEFAULT_FACTIONS = {
     "SK_LtSera": "Gilded",
     "SK_SubjectZero": "Sorcerer",
     "SK_MarquisOrlov": "Gilded",
+    "SK_ScrapBruiser": "Scrap",
+    "SK_ScrapHand": "Scrap", "SK_ScrapHandGrim": "Scrap", "SK_ScrapGunner": "Scrap",
+    "SK_SyndicateHand": "Syndicate", "SK_SyndicateGunner": "Syndicate", "SK_SyndicateBrute": "Syndicate",
     "SM_Prop_InfusionHarness": "Gilded",
     "SM_Prop_AetherSpire": "Gilded",
     "SM_Prop_SpecimenCage": "Gilded",
     "SM_Prop_BarometerAnchor": "Azure",
     "SM_Prop_SkylightGrate": "Gilded",
+    "SM_Prop_VaultShutter": "Gilded",
+    "SM_Prop_BoilerMaul": "Scrap",
+    "SM_Prop_BellFlail": "Warden",
     "SM_Env_RootCanopyDeck": "Gnome",
     "SM_Env_CloudBreakPier": "Scrap",
     "SM_Env_BroadcastDeck": "Gilded",
@@ -371,10 +436,26 @@ DEFAULT_FACTIONS = {
     **ship_decks.SHIP_DECK_FACTIONS,
     **character_styles.STYLE_FACTIONS,
     **free_skies_env.FREE_SKIES_FACTIONS,
+    **lyra_cast.CAST_FACTIONS,
+    **lyra_ships.LYRA_SHIP_FACTIONS,
+    **lyra_props.LYRA_PROP_FACTIONS,
+    **lyra_places.LYRA_PLACE_FACTIONS,
+    **rook_drill.FACTIONS,
+    **dunmore_cast.FACTIONS,
+    **tilda_cast.FACTIONS,
+    **jory_cast.FACTIONS,
+    **sable_cast.FACTIONS,
+    **sable_places.SABLE_FACTIONS,
+    **malakor_cast.FACTIONS,
+    **malakor_places.MALAKOR_FACTIONS,
+    **cassian_cast.FACTIONS,
+    **cassian_places.CASSIAN_FACTIONS,
+    **roxanne_cast.FACTIONS,
+    **roxanne_places.ROXANNE_FACTIONS,
 }
 
 
-HELD_MELEE = ["SM_Prop_Cutlass", "SM_Prop_BoardingAxe", "SM_Prop_HookSabre", "SM_Prop_RoyalSabre", "SM_Prop_ArabianSaif", "SM_Prop_AnchorHammer", "SM_Prop_TwinScimitar", "SM_Prop_CorsairLance", "SM_Prop_Chainsaw", "SM_Prop_WardenFlail", "SM_Prop_SableDagger", "SM_Prop_Spyglass", "SM_Prop_BigWrench", "SM_Prop_ArmadaHalberd", "SM_Prop_ShadowStaff", "SM_Prop_DriftwoodLyre", "SM_Prop_LightningStaff", "SM_Prop_Linstock", "SM_Prop_BoneSaw", "SM_Prop_ScrapCutlass", "SM_Prop_CaptainCutlass", "SM_Prop_KingCutlass", "SM_Prop_SwordCane", "SM_Prop_GildedRapier", "SM_Prop_FleetCutlass", "SM_Prop_RegulatorKey", "SM_Prop_WeatherStaff", "SM_Prop_Bomb", "SM_Prop_ForagerStaff", "SM_Prop_Blowgun", "SM_Prop_GnomeHammer", "SM_Prop_KnightBroadsword", "SM_Prop_SilverDagger", "SM_Prop_WarlordBlade", "SM_Prop_Tankard", "SM_Prop_HandLantern"]
+HELD_MELEE = ["SM_Prop_Cutlass", "SM_Prop_Ramrod", "SM_Prop_BoardingAxe", "SM_Prop_HookSabre", "SM_Prop_RoyalSabre", "SM_Prop_ArabianSaif", "SM_Prop_AnchorHammer", "SM_Prop_TwinScimitar", "SM_Prop_CorsairLance", "SM_Prop_Chainsaw", "SM_Prop_WardenFlail", "SM_Prop_SableDagger", "SM_Prop_Spyglass", "SM_Prop_BigWrench", "SM_Prop_ArmadaHalberd", "SM_Prop_ShadowStaff", "SM_Prop_DriftwoodLyre", "SM_Prop_LightningStaff", "SM_Prop_Linstock", "SM_Prop_BoneSaw", "SM_Prop_ScrapCutlass", "SM_Prop_CaptainCutlass", "SM_Prop_KingCutlass", "SM_Prop_SwordCane", "SM_Prop_GildedRapier", "SM_Prop_FleetCutlass", "SM_Prop_RegulatorKey", "SM_Prop_WeatherStaff", "SM_Prop_WindVaneStaff", "SM_Prop_LampPole", "SM_Prop_CellarKnife", "SM_Prop_TailorShears", "SM_Prop_ShackleFlail", "SM_Prop_HarborSabre", "SM_Prop_DockPike", "SM_Prop_Bomb", "SM_Prop_ForagerStaff", "SM_Prop_Blowgun", "SM_Prop_GnomeHammer", "SM_Prop_KnightBroadsword", "SM_Prop_SilverDagger", "SM_Prop_WarlordBlade", "SM_Prop_Tankard", "SM_Prop_Ladle", "SM_Prop_SolderingIron", "SM_Prop_HandLantern", "SM_Prop_BoilerMaul", "SM_Prop_BellFlail"]
 HELD_GUNS = ["SM_Prop_Flintlock", "SM_Prop_DuelPistol", "SM_Prop_HandMortar", "SM_Prop_ArmadaMusket", "SM_Prop_Blunderbuss", "SM_Prop_GatlingGun", "SM_Prop_Revolver"]
 
 

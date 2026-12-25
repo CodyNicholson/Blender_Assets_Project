@@ -1165,25 +1165,94 @@ def broadcast_deck(mb, hq):
     _combat_slots(mb, floor, spread=4.2, depth_step=0.95)
 
 
+VAULT_DOOR_HEIGHT, VAULT_DOOR_RADIUS = 1.42, 1.5  # Of the opening: its centre above the floor, and its radius.
+
+
+def _vault_doorway(mb, hq, wall_y, floor):
+    """A round opening through the vault's back wall in a wide brass frame, a lit marble corridor beyond it, and
+    the round door standing open beside it. The opening has to be the brightest, palest thing on a dark wall: that
+    contrast is what makes it read as a way out from the fight camera."""
+    cz, r = floor + VAULT_DOOR_HEIGHT, VAULT_DOOR_RADIUS
+    side, top, bottom = 1.95, floor + 3.75, cz - 1.95
+    front, back = wall_y, wall_y + 0.4
+
+    # Wall panel and frame in one skin, swept round the opening. The panel's four corners are ring points, so it
+    # meets the straight walls and the floor without gaps.
+    corner = math.atan2(top - cz, side)
+    low = -math.asin((cz - floor) / r)
+    foot = -math.pi / 4
+    stops = [low, foot, corner, math.pi - corner, math.pi - foot, math.pi - low]
+    angles = [stops[0]]
+    for a, b, n in zip(stops, stops[1:], _q(hq, (1, 5, 4, 5, 1), (1, 2, 2, 2, 1))):
+        angles += [a + (b - a) * (k + 1) / n for k in range(n)]
+    rings = []
+    for a in angles:
+        c, s = math.cos(a), math.sin(a)
+        reach = min(side / abs(c) if abs(c) > 1e-6 else 1e9, ((top - cz) if s > 0 else (cz - bottom)) / abs(s) if abs(s) > 1e-6 else 1e9)
+        at = lambda radius, y: (radius * c, y, cz + radius * s)  # noqa: E731
+        lip = [at(1.88, front), at(1.8, front - 0.26)] if hq else [at(1.88, front)]
+        rings.append([at(reach, back), at(reach, front), *lip, at(r, front - 0.26), at(r, back)])
+    skins = ("rock_dark", "rock_dark", *(("gold_dark", "brass") if hq else ("brass",)), "gold", "rock_dark")
+    mb.loft(rings, lambda _i, j: skins[j])
+    if hq:
+        for k in range(9):
+            a = math.radians(-34 + k * 31)
+            mb.box((1.65 * math.cos(a), front - 0.28, cz + 1.65 * math.sin(a)), (0.13, 0.08, 0.13), "iron")
+
+    # Corridor. Pale walls and floor, the runner carrying on through, and a dark archway at the far end for depth.
+    end = back + 2.6
+    mid, length = (back + end) / 2, end - back
+    mb.box((0, (front + end) / 2, floor - 0.06), (2 * side, end - front, 0.12), "enamel")
+    for sign in (1, -1):
+        mb.box((sign * (side + 0.05), mid, floor + 1.7), (0.1, length, 3.6), "enamel")
+        mb.box((sign * 0.95, end - 0.06, floor + 1.75), (0.26, 0.12, 0.5), "lamp")
+    mb.box((0, end + 0.05, floor + 1.7), (2 * side, 0.1, 3.6), "canvas")
+    if hq:
+        mb.box((0, mid, floor + 3.5), (2 * side, length, 0.1), "canvas_dark")
+        mb.box((0, mid + 0.1, floor + 0.012), (1.5, length - 0.2, 0.024), "velvet")
+    mb.box((0, end - 0.03, floor + 0.85), (0.9, 0.1, 1.7), "navy")
+    # The step over the frame's lower lip.
+    mb.box((0, front + 0.06, floor + 0.09), (1.7, 0.8, 0.18), "brass")
+
+    # The door, hinged on the opening's right edge and swung about 130 degrees into the room.
+    with mb.xf(Matrix.Translation((2.75, wall_y - 1.42, cz)) @ Matrix.Rotation(-0.87, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X')):
+        rim = _q(hq, 16, 8)
+        mb.tube((0, 0, -0.18), (0, 0, 0.14), 1.4, sides=rim, color="brass")
+        if hq:
+            mb.tube((0, 0, 0.14), (0, 0, 0.17), 1.17, sides=rim, color="liftstone_dark")
+        mb.tube((0, 0, 0.14), (0, 0, 0.21), 1.08, sides=rim, color="steel")
+        mb.tube((0, 0, 0.21), (0, 0, 0.3), 0.5, sides=_q(hq, 10, 6), color="gold_dark")
+        if hq:
+            mb.tube((0, 0, 0.3), (0, 0, 0.44), 0.24, 0.15, sides=8, color="gold")
+        for k in range(_q(hq, 3, 0)):
+            with mb.xf(Matrix.Rotation(k * math.pi / 3, 4, 'Z')):
+                mb.box((0, 0, 0.27), (1.7, 0.1, 0.08), "gold")
+
+
 def sky_vault_interior(mb, hq):
     """Prologue I: Enclosed Cloud-Break Sky Vault chamber—marble floor, stone vault walls,
-    blown-open circular steel bank door, stacked gold bullion, and overhead skylight breach."""
+    open circular bank-vault doorway onto a lit corridor, stacked gold bullion, and overhead skylight breach."""
     half_l, half_w, floor, ceil = 8.0, 4.2, 0.5, 4.2
     # Checkered marble & dark slate bank floor over solid masonry subfloor.
     rows = _q(hq, 6, 3)
     pw = 2 * half_w / rows
+    # The floor runs out under the camera as far as the corridor runs back, so the model's pivot (the middle of its
+    # bounding box) stays where the cutscenes were staged: they place people in metres from it, not from sockets.
+    apron = 7.08
     for r in range(rows):
-        mb.box((0, -half_w + (r + 0.5) * pw, floor - 0.05), (2 * half_l - 0.02, pw - 0.03, 0.1), ("enamel", "rock_dark")[r % 2])
-    mb.box((0, 0, 0.0), (2 * half_l, 2 * half_w, 0.8), "rock_dark")
+        y0, y1 = (-apron if r == 0 else -half_w + r * pw), -half_w + (r + 1) * pw
+        mb.box((0, (y0 + y1) / 2, floor - 0.05), (2 * half_l - 0.02, y1 - y0 - 0.03, 0.1), ("enamel", "rock_dark")[r % 2])
+    mb.box((0, (half_w - apron) / 2, 0.0), (2 * half_l, half_w + apron, 0.8), "rock_dark")
     # Velvet and brass vault runner leading toward the circular vault door.
-    mb.box((0, 0.4, floor + 0.012), (3.2, 2 * half_w - 1.4, 0.022), "velvet")
-    for sign in (1, -1):
-        mb.box((sign * 1.62, 0.4, floor + 0.014), (0.09, 2 * half_w - 1.4, 0.026), "gold_dark")
+    mb.box((0, 0.4, floor + 0.016), (3.15, 2 * half_w - 1.4, 0.03), "velvet")
+    mb.box((0, 0.4, floor + 0.008), (3.33, 2 * half_w - 1.4, 0.018), "gold_dark")
 
     # Solid enclosed stone walls (+Y back, +/- X sides) and coffered ceiling (-Y stays open for camera).
     # Ceiling leaves a 3.2m x 2.4m skylight opening centered at (0, 1.6) (x in [-1.6, 1.6], y in [0.4, 2.8]).
-    mb.box((0, half_w + 0.2, (floor + ceil) / 2), (2 * half_l + 0.4, 0.4, ceil - floor + 0.4), "rock_dark")
-    mb.box((0, half_w - 0.02, floor + 0.35), (2 * half_l, 0.08, 0.7), "gold_dark")
+    # The back wall leaves the middle 3.9 m to the doorway.
+    for sign in (1, -1):
+        mb.box((sign * 5.075, half_w + 0.2, (floor + ceil) / 2), (6.25, 0.4, ceil - floor + 0.4), "rock_dark")
+        mb.box((sign * 4.975, half_w - 0.02, floor + 0.35), (6.05, 0.08, 0.7), "gold_dark")
     for sign in (1, -1):
         mb.box((sign * (half_l + 0.2), 0, (floor + ceil) / 2), (0.4, 2 * half_w + 0.4, ceil - floor + 0.4), "rock_dark")
     mb.box((-4.9, 0.2, ceil + 0.2), (6.6, 8.8, 0.4), "rock_dark")
@@ -1208,25 +1277,22 @@ def sky_vault_interior(mb, hq):
     for x in (-6.6, -3.2, 3.2, 6.6) if hq else (-6.6, 6.6):
         mb.box((x, half_w - 0.14, (floor + ceil) / 2), (0.55, 0.28, ceil - floor), "enamel")
         mb.box((x, half_w - 0.26, floor + 2.35), (0.18, 0.18, 0.32), "lamp")
-        mb.box((x, half_w - 0.26, floor + 2.15), (0.24, 0.22, 0.08), "gold_dark")
+        if hq:
+            mb.box((x, half_w - 0.26, floor + 2.15), (0.24, 0.22, 0.08), "gold_dark")
 
-    # Centerpiece (+Y back wall): heavy iron frame + blown-open circular steel bank-vault door.
-    door_z = floor + 1.55
-    mb.box((0, half_w - 0.08, floor + 1.65), (3.6, 0.32, 3.3), "iron")
-    mb.box((0, half_w + 0.06, floor + 1.55), (2.4, 0.1, 2.8), "rock_dark")
-    with mb.xf(Matrix.Translation((1.45, half_w - 0.72, door_z)) @ Matrix.Rotation(-0.95, 4, 'Z') @ Matrix.Rotation(math.pi / 2, 4, 'X')):
-        mb.tube((0, 0, -0.18), (0, 0, 0.18), 1.32, sides=_q(hq, 12, 8), color="iron")
-        mb.tube((0, 0, 0.18), (0, 0, 0.28), 0.78, sides=_q(hq, 10, 6), color="gold_dark")
-        mb.tube((0, 0, 0.28), (0, 0, 0.42), 0.36, 0.18, sides=_q(hq, 8, 6), color="gold")
+    # Centerpiece (+Y back wall): a round doorway you can see through, with the vault door swung clear of it.
+    _vault_doorway(mb, hq, half_w, floor)
 
     # Stacked gold bullion ingots flanking the walls (clear of slots).
     for sign, bx in ((-1, -5.0), (1, 5.0)):
         by = half_w - 1.15
         mb.box((bx, by, floor + 0.32), (1.7, 1.0, 0.64), "iron")
-        mb.box((bx, by, floor + 0.67), (1.74, 1.04, 0.08), "gold_dark")
+        if hq:
+            mb.box((bx, by, floor + 0.67), (1.74, 1.04, 0.08), "gold_dark")
         # Gold ingots & bullion stacked atop the vault pallet.
-        mb.box((bx - 0.32 * sign, by, floor + 0.85), (0.68, 0.52, 0.28), "gold")
-        mb.box((bx + 0.42 * sign, by, floor + 0.88), (0.58, 0.5, 0.34), "gold")
+        mb.box((bx - (0.32 if hq else 0.0) * sign, by, floor + 0.85 - (0.0 if hq else 0.07)), (0.68 if hq else 1.3, 0.52, 0.28), "gold")
+        if hq:
+            mb.box((bx + 0.42 * sign, by, floor + 0.88), (0.58, 0.5, 0.34), "gold")
     if hq:
         mb.box((-6.8, 1.0, floor + 0.45), (1.1, 1.6, 0.9), "iron")
         mb.box((-6.8, 1.0, floor + 0.98), (0.7, 1.1, 0.18), "gold")

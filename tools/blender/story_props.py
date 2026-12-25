@@ -6,7 +6,7 @@ sockets, the same way the base kit's cutlass and flintlock do, so they attach wi
 import math
 import random
 
-from mathutils import Matrix
+from mathutils import Matrix, Vector
 
 
 def _q(hq, high, low):
@@ -1416,6 +1416,128 @@ def tankard(mb, hq):
     mb.socket("trail_tip", (cx, 0, 0.1))
 
 
+def ladle(mb, hq):
+    """Tilda's big dented steel soup ladle, held in the right fist on weapon.R. Tilted forward (+X) and slightly
+    outward (-Y) with the bowl gripped closer to the fist so it clears her face and kerchief from either side."""
+    hold_xf = Matrix.Rotation(math.radians(34), 4, "X") @ Matrix.Rotation(math.radians(-12), 4, "Y")
+    with mb.xf(hold_xf):
+        # Flattened handle tail below the grip, with a dark hanging-hole dimple on HQ.
+        tail = [(0, 0, -0.175), (0, 0, -0.085), (0, 0, 0.0)]
+        mb.path(tail, [0.017, 0.014, 0.012], _q(hq, 6, 4), "silver")
+        if hq:
+            mb.box((0, 0, -0.15), (0.022, 0.012, 0.044), "silver", top_scale=0.82)
+            with mb.xf(Matrix.Translation((0, -0.007, -0.152)) @ _y_axis()):
+                mb.lathe([(0.0055, -0.003), (0.0055, 0.003)], 6, "iron", smooth=False)
+            with mb.xf(Matrix.Translation((0, 0.007, -0.152)) @ _y_axis()):
+                mb.lathe([(0.0055, -0.003), (0.0055, 0.003)], 6, "iron", smooth=False)
+
+        # Shortened upper shaft rising straight into the lower-back wall of the bowl solid.
+        shaft = [(0, 0.0, 0.0), (0, -0.002, 0.07), (0, -0.008, 0.13), (0, -0.013, 0.16), (0, -0.020, 0.178)]
+        shaft_r = [0.0115, 0.011, 0.010, 0.011, 0.013]
+        mb.path(shaft if hq else [shaft[0], shaft[2], shaft[4]], shaft_r if hq else [0.012, 0.0105, 0.0125], _q(hq, 6, 4), "silver")
+        if hq:
+            # Weld collar seated cleanly at the junction between shaft and bowl bottom rim.
+            mb.sphere((0, -0.015, 0.168), (0.018, 0.017, 0.017), 6, 3, "iron_light", smooth=False)
+
+        # Deep thick-walled round soup bowl (0.080 rim radius, watertight closed lathe).
+        sides = _q(hq, 12, 8)
+        if hq:
+            profile = [
+                (0.0, 0.0),
+                (0.038, 0.007),
+                (0.064, 0.023),
+                (0.076, 0.047),
+                (0.080, 0.074),
+                (0.071, 0.077),
+                (0.066, 0.069),
+                (0.059, 0.045),
+                (0.043, 0.025),
+                (0.020, 0.016),
+                (0.0, 0.013),
+            ]
+            # Brushed silver outer with subtle dented facets; shaded iron_light->iron basin so the hollow reads clearly.
+            paint = lambda i, j: "iron" if i >= 8 else ("iron_light" if i >= 6 or (i, j) in ((2, 3), (3, 7), (1, 9)) else "silver")
+        else:
+            profile = [
+                (0.0, 0.0),
+                (0.056, 0.018),
+                (0.080, 0.072),
+                (0.068, 0.074),
+                (0.045, 0.027),
+                (0.0, 0.013),
+            ]
+            paint = lambda i, _j: "iron" if i >= 4 else ("iron_light" if i == 3 else "silver")
+
+        # Tilted 56 deg relative to the shaft (so with +34 deg cant, the mouth opens forward and slightly upward in Talk).
+        bowl_xf = Matrix.Translation((0, 0.014, 0.225)) @ Matrix.Rotation(math.radians(56), 4, "X")
+        with mb.xf(bowl_xf):
+            mb.lathe(profile, sides, paint, smooth=hq, caps=(False, False))
+
+    mb.socket("grip", (0, 0, 0.0))
+    mb.socket("trail_tip", hold_xf @ Vector((0, -0.035, 0.285)))
+
+
+def soldering_iron(mb, hq):
+    """Jory's copper-and-iron soldering/brazing iron, held in the right fist on weapon.R. Gently canted forward (+X)
+    and outward (-Y) so the glowing tip clears his face and slouch-hat brim during Talk and Work gestures."""
+    hold_xf = Matrix.Rotation(math.radians(20), 4, "X") @ Matrix.Rotation(math.radians(-10), 4, "Y")
+    sides = _q(hq, 10, 6)
+    with mb.xf(hold_xf):
+        # Short dark power/fuel cord stub hanging below the wooden handle.
+        cord = [(0, 0, -0.095), (0.004, 0.006, -0.12), (0.008, 0.015, -0.145)]
+        mb.path(cord if hq else [cord[0], cord[2]], [0.006] * (3 if hq else 2), _q(hq, 5, 3), "cloth_black")
+        # Turned wooden handle with brass end cap and red cloth grip wrap.
+        handle_prof = [
+            (0.011, -0.095),
+            (0.017, -0.088),
+            (0.016, -0.052),
+            (0.019, -0.042),
+            (0.019, 0.042),
+            (0.017, 0.052),
+            (0.021, 0.072),
+            (0.015, 0.078),
+        ] if hq else [
+            (0.012, -0.095),
+            (0.018, -0.045),
+            (0.018, 0.045),
+            (0.02, 0.075),
+        ]
+        if hq:
+            paint_h = lambda i, _j: "brass" if i == 0 else ("wood_red" if 3 <= i <= 4 else "wood_mid")
+        else:
+            paint_h = lambda i, _j: "wood_red" if i == 1 else "wood_mid"
+        mb.lathe(handle_prof, sides, paint_h, smooth=hq)
+        if hq:
+            # Slight tape-wrap bands over the grip section for comic silhouette detail.
+            for z in (-0.025, 0.0, 0.025):
+                mb.lathe([(0.0205, z - 0.004), (0.0205, z + 0.004)], sides, "wood_red", smooth=False, caps=(False, False))
+        # Brass/steel ferrule collar meeting the slender steel shaft.
+        mb.lathe([(0.014, 0.076), (0.015, 0.092), (0.011, 0.098)], sides, "iron_light", smooth=False)
+        # Slender brushed steel shaft.
+        mb.tube((0, 0, 0.095), (0, 0, 0.188), 0.009, 0.0085, sides=_q(hq, 8, 5), color="silver")
+        # Heat-blued steel/copper heating barrel tapering to a warm glowing ember tip.
+        barrel_prof = [
+            (0.009, 0.185),
+            (0.013, 0.194),
+            (0.014, 0.236),
+            (0.011, 0.252),
+            (0.008, 0.268),
+            (0.003, 0.285),
+        ] if hq else [
+            (0.01, 0.185),
+            (0.014, 0.235),
+            (0.009, 0.262),
+            (0.003, 0.285),
+        ]
+        if hq:
+            paint_b = lambda i, _j: "ember" if i >= 3 else ("rust" if i == 2 else "steel")
+        else:
+            paint_b = lambda i, _j: "ember" if i >= 2 else "steel"
+        mb.lathe(barrel_prof, sides, paint_b, smooth=hq)
+    mb.socket("grip", (0, 0, 0.0))
+    mb.socket("trail_tip", hold_xf @ Vector((0, 0, 0.285)))
+
+
 def hand_lantern(mb, hq):
     """Odessa's lantern for the Lift-Core hold: a brass hurricane lamp on a short leather-wrapped handle, held in
     the fist like a torch. A held item on weapon.R; the light is in the emissive 'lamp' swatch."""
@@ -1799,6 +1921,20 @@ def barometer_anchor(mb, hq):
     mb.sphere((0, 0, 1.22), 0.08, _q(hq, 6, 4), 3, "liftstone", smooth=False)
 
 
+def vault_shutter(mb, hq):
+    """Steel blast shutter that seals the Sky Vault's round doorway. Slides into the wall behind the brass frame,
+    so it is wider than the opening and its straight edges never show."""
+    w, h, slats = 3.4, 3.1, _q(hq, 9, 6)
+    step = h / slats
+    for i in range(slats):
+        mb.box((0, 0.03 * (i % 2), (i + 0.5) * step), (w, 0.14, step - 0.015), ("steel", "iron_light")[i % 2])
+    mb.box((0, -0.1, h * 0.46), (w, 0.1, 0.2), "gold_dark")
+    for x in (-0.75, 0.75):
+        mb.box((x, -0.1, h * 0.5), (0.16, 0.08, h - 0.06), "iron")
+    mb.box((0, -0.16, h * 0.46), (0.5, 0.1, 0.42), "gem_red")
+    mb.socket("centre", (0, 0, h * 0.46))
+
+
 def skylight_grate(mb, hq):
     """Wrought-iron and gilded-brass vault skylight grate (3.2m x 2.4m), centered at (0,0,0)."""
     w, d, t = 3.2, 2.4, 0.12
@@ -1817,8 +1953,184 @@ def skylight_grate(mb, hq):
     mb.socket("centre", (0, 0, 0))
 
 
+def boiler_maul(mb, hq):
+    """The Scrap Bruiser's weapon: a dented pressure tank rammed crosswise onto a length of iron pipe. Riveted
+    bands, a cracked seam still glowing, a pressure gauge, and the torn stub of the pipe that once fed it."""
+    h, r = 1.56, 0.19  # The tank's centre height and radius.
+    sides = _q(hq, 7, 5)
+    mb.tube((0, 0, 0.0), (0, 0, h + r + 0.05), 0.04, sides=sides, color="iron")
+    mb.tube((0, 0, 0.1), (0, 0, 0.56), 0.054, sides=sides, color="leather")
+    mb.tube((0, 0, 0.0), (0, 0, 0.05), 0.095, sides=sides, color="rust")  # The pipe-flange pommel.
+    mb.tube((0, 0, h - r - 0.1), (0, 0, h - r + 0.03), 0.075, 0.095, sides=sides, color="iron")
+    mb.tube((0, 0, h + r - 0.02), (0, 0, h + r + 0.06), 0.07, sides=_q(hq, 6, 4), color="iron_light")
+    if hq:
+        for z in (0.13, 0.53):
+            mb.tube((0, 0, z - 0.015), (0, 0, z + 0.015), 0.06, sides=sides, color="leather_dark")
+
+    # The tank: (x, radius), with dents knocked into both faces and the striking end.
+    n = _q(hq, 12, 6)
+    profile = [(-0.4, 0.07), (-0.36, 0.14), (-0.29, r), (-0.1, r), (0.12, r), (0.29, r), (0.36, 0.15), (0.41, 0.08)] if hq else [(-0.39, 0.09), (-0.29, r), (0.29, r), (0.4, 0.09)]
+    dents = {(3, 5): 0.66, (3, 6): 0.76, (3, 4): 0.86, (3, 0): 0.7, (3, 11): 0.82, (5, 6): 0.86, (6, 6): 0.68, (6, 5): 0.8, (1, 0): 0.7} if hq else {}
+    rings, x_end = [], len(profile) - _q(hq, 3, 2)  # From here on the metal is worn bright by blows.
+    for i, (x, radius) in enumerate(profile):
+        ring = []
+        for k in range(n):
+            a = 2 * math.pi * (k + 0.5) / n
+            rr = radius * dents.get((i, k), 1.0)
+            ring.append((x, rr * math.cos(a), h + rr * math.sin(a)))
+        rings.append(ring)
+    mb.loft(rings, lambda i, _k: "iron_light" if x_end <= i else "rust", smooth=False)
+
+    def hoop(x0, x1, radius, color):
+        mb.loft([[(x, radius * math.cos(2 * math.pi * (k + 0.5) / n), h + radius * math.sin(2 * math.pi * (k + 0.5) / n)) for k in range(n)] for x in (x0, x1)], color)
+
+    for x in (-0.26, 0.26):
+        hoop(x - 0.034, x + 0.034, r + 0.018, "iron")
+    if not hq:
+        hoop(0.11, 0.145, r + 0.005, "ember")
+    if hq:
+        # The seam has split: a jagged glowing line right round the tank.
+        crack = []
+        for k in range(12):
+            a = 2 * math.pi * (k + 0.5) / 12
+            rr = r
+            crack.append((0.125 + (0.022 if k % 2 else -0.016), rr * math.cos(a), h + rr * math.sin(a)))
+        mb.path(crack + [crack[0]], [0.016] * 13, 3, "ember")
+        for x in (-0.26, 0.26):
+            for k in range(4):
+                a = 2 * math.pi * (k + 0.5) / 4
+                mb.box((x, (r + 0.016) * math.cos(a), h + (r + 0.016) * math.sin(a)), (0.03, 0.03, 0.03), "iron_light")
+
+    # The gauge, on a short riser above the tank, and the torn feed pipe at the other end.
+    gx, gz = -0.15, h + r + 0.09
+    mb.tube((gx, 0, h + r - 0.02), (gx, 0, gz), 0.022, sides=_q(hq, 5, 3), color="iron")
+    with mb.xf(Matrix.Translation((gx, 0, gz)) @ _y_axis()):
+        mb.lathe([(0.075, -0.03), (0.075, 0.035)], _q(hq, 8, 6), "iron_light", smooth=False)
+        mb.lathe([(0.058, 0.03), (0.058, 0.041)], _q(hq, 8, 6), "parchment", smooth=False)
+        if hq:
+            mb.box((0.014, 0.012, 0.043), (0.05, 0.012, 0.006), "eye_dark")
+    with mb.xf(Matrix.Translation((0.2, 0, h + r)) @ Matrix.Rotation(math.radians(16), 4, "Y")):
+        if hq:
+            # Torn off in ragged points round a dark bore.
+            torn = [0.15, 0.09, 0.17, 0.1, 0.13, 0.08]
+            points = [(math.cos(k * math.pi / 3), math.sin(k * math.pi / 3)) for k in range(6)]
+            mb.loft([[(0.05 * c, 0.05 * d, -0.04) for c, d in points], [(0.056 * c, 0.056 * d, z) for (c, d), z in zip(points, torn)], [(0.004 * c, 0.004 * d, 0.03) for c, d in points]], lambda i, _k: "eye_dark" if i else "iron")
+        else:
+            mb.tube((0, 0, -0.03), (0, 0, 0.13), 0.052, sides=4, color="iron")
+    if hq:
+        mb.tube((0.2, 0, h + r - 0.01), (0.2, 0, h + r + 0.025), 0.072, sides=6, color="iron_light")
+    mb.socket("grip", (0, 0, 0.27))
+    mb.socket("trail_tip", (0.41, 0, h))
 
 
+def bell_flail(mb, hq):
+    """Bell-Ringer Soren's weapon: a cracked church bell torn from its tower, swung by its chain from a bell-pull
+    haft. Everything past the haft leans over to -X in one curve: on weapon.R that is forward and down, so the bell
+    sags clear of his face at rest and whips ahead of the haft as a blow lands."""
+    def bar(points, radius, sides, color, closed=False):
+        """A bar bent within the local XZ plane: chain links, staples and crown loops."""
+        n, rings = len(points), []
+        for i in range(n + 1 if closed else n):
+            (ax, az), (bx, bz) = (points[(i - 1) % n], points[(i + 1) % n]) if closed else (points[max(i - 1, 0)], points[min(i + 1, n - 1)])
+            d = math.hypot(bx - ax, bz - az)
+            tx, tz = (bx - ax) / d, (bz - az) / d
+            x, z = points[i % n]
+            ring = []
+            for k in range(sides):
+                a = 2 * math.pi * (k + 0.5) / sides
+                c, s = radius * math.cos(a), radius * math.sin(a)
+                ring.append((x - tz * s, c, z + tx * s))
+            rings.append(ring)
+        mb.loft(rings, color, caps=(False, False))
 
+    # The haft: leather grip between gold ferrules, then turned dark wood up to the chain staple.
+    if hq:
+        haft = [(0.047, 0.14), (0.047, 0.18), (0.035, 0.19), (0.035, 0.38), (0.046, 0.39), (0.046, 0.42), (0.032, 0.43), (0.042, 0.52), (0.054, 0.53), (0.05, 0.59)]
+        colors = ["gold_dark", "gold_dark", "leather", "gold_dark", "gold_dark", "gold_dark", "wood_dark", "gold_dark", "gold_dark", "gold_dark"]
+    else:
+        haft = [(0.044, 0.14), (0.036, 0.4), (0.036, 0.52), (0.055, 0.59)]
+        colors = ["leather", "wood_dark", "gold_dark", "gold_dark"]
+    mb.lathe(haft, _q(hq, 6, 4), lambda i, _j: colors[i], smooth=False)
 
+    # Frayed bell-rope knotted through the pommel.
+    n = _q(hq, 6, 3)
+    skirt = [(0.052, 0.0), (0.04, 0.045)]
+    tassel = [[(r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n), z) for k in range(n) for r, z in (skirt[k % 2] if hq else skirt[0],)]]
+    for r, z in ((0.02, 0.085), (0.036, 0.112), (0.02, 0.145)) if hq else ((0.022, 0.145),):
+        tassel.append([(r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n), z) for k in range(n)])
+    mb.loft(tassel, "rope", caps=(True, False))
 
+    # The chain: three heavy links, each a quarter turn from the last and leaning further into the swing.
+    half, wide, iron, twist = 0.075, 0.048, 0.021, math.radians(28)
+    pitch = 2 * (half - iron)
+    if hq:
+        with mb.xf(Matrix.Rotation(twist, 4, "Z")):
+            bar([(-0.036, 0.58), (-0.03, 0.62), (0.03, 0.62), (0.036, 0.58)], iron, 4, "iron")
+        link = [(0, -half), (wide, -half * 0.5), (wide, half * 0.5), (0, half), (-wide, half * 0.5), (-wide, -half * 0.5)]
+    else:
+        link = [(0, -half), (wide, 0), (0, half), (-wide, 0)]
+    x, z = 0.0, 0.62 - iron
+    for i, lean in enumerate((-6, -14, -22)):
+        lean = math.radians(lean)
+        cx, cz = x + math.sin(lean) * (half - iron), z + math.cos(lean) * (half - iron)
+        with mb.xf(Matrix.Translation((cx, 0, cz)) @ Matrix.Rotation(lean, 4, "Y") @ Matrix.Rotation(twist + math.pi / 2 * (i + 1), 4, "Z")):
+            bar(link, iron, _q(hq, 4, 3), "iron", closed=True)
+        x, z = x + math.sin(lean) * pitch, z + math.cos(lean) * pitch
+
+    # The bell hangs outward: local Z runs from the crown to the mouth.
+    lean, loop = math.radians(-27), 0.075
+    bell = Matrix.Translation((x + math.sin(lean) * loop, 0, z + math.cos(lean) * loop)) @ Matrix.Rotation(lean, 4, "Y")
+    if hq:
+        shape = [(0.09, 0.0), (0.142, 0.03), (0.16, 0.08), (0.176, 0.088), (0.176, 0.118), (0.156, 0.126), (0.158, 0.22), (0.176, 0.29), (0.2, 0.298), (0.208, 0.33), (0.255, 0.42), (0.228, 0.432), (0.13, 0.25)]
+        colors = ["gold_dark", "gold_dark", "rust", "rust", "rust", "gold_dark", "gold_dark", "rust", "rust", "gold_dark", "brass", "rust_dark", "rust_dark"]
+        lip = (10, 11)
+    else:
+        shape = [(0.09, 0.0), (0.156, 0.06), (0.16, 0.23), (0.196, 0.32), (0.255, 0.43), (0.13, 0.27)]
+        colors = ["rust", "gold_dark", "rust", "gold_dark", "rust_dark", "rust_dark"]
+        lip = (4,)
+    sides = _q(hq, 12, 8)
+    front = sides * 3 // 4  # The corner facing -Y, where the crack runs up from a chip in the lip.
+    with mb.xf(bell):
+        rings = []
+        for i, (r, h) in enumerate(shape):
+            ring = []
+            for k in range(sides):
+                a = 2 * math.pi * k / sides
+                chip = 0.045 if hq and i in lip and k == front else 0.0
+                ring.append(((r - chip * 0.5) * math.cos(a), (r - chip * 0.5) * math.sin(a), h - chip))
+            rings.append(ring)
+        mb.loft(rings, lambda i, _k: colors[i], caps=(True, False), smooth=False)
+        mb.loft(rings[-1:], "rust_dark", caps=(False, True))  # The dark roof inside the mouth.
+
+        def wall(h):
+            outer = shape[:lip[0] + 1]
+            for (r0, h0), (r1, h1) in zip(outer, outer[1:]):
+                if h <= h1:
+                    return r0 + (r1 - r0) * (h - h0) / (h1 - h0)
+            return outer[-1][0]
+
+        zigzag = ((0.385, 0.0, 0.022), (0.33, 0.028, 0.019), (0.298, -0.006, 0.017), (0.287, -0.014, 0.016), (0.235, 0.024, 0.014), (0.185, -0.022, 0.011), (0.13, 0.014, 0.003)) if hq else ((0.43, 0.0, 0.024), (0.27, 0.03, 0.018), (0.12, -0.01, 0.004))
+        crack = []
+        for h, off, w in reversed(zigzag):
+            r = wall(h) + 0.005
+            left, right = -math.pi / 2 + (off - w) / r, -math.pi / 2 + (off + w) / r
+            crack.append([(r * math.cos(left), r * math.sin(left), h), (r * math.cos(right), r * math.sin(right), h), (off, -r + 0.03, h)])
+        mb.loft(crack, "eye_dark")
+
+        # Crown loops: the tall one takes the chain, the side pair only shows close up.
+        with mb.xf(Matrix.Rotation(twist, 4, "Z")):
+            bar([(0.055, 0.01), (0.045, -0.05), (0.0, -loop), (-0.045, -0.05), (-0.055, 0.01)] if hq else [(0.055, 0.01), (0.0, -loop), (-0.055, 0.01)], 0.023, _q(hq, 4, 3), "brass")
+            if hq:
+                for turn in (math.pi / 2, -math.pi / 2):
+                    with mb.xf(Matrix.Rotation(turn, 4, "Z")):
+                        bar([(0.108, 0.02), (0.092, -0.035), (0.05, -0.035), (0.035, 0.01)], 0.019, 4, "brass")
+
+        # The clapper has swung to one side and drops just below the lip.
+        with mb.xf(Matrix.Translation((0, 0, 0.24)) @ Matrix.Rotation(math.radians(-14), 4, "Y")):
+            if hq:
+                mb.tube((0, 0, 0), (0, 0, 0.17), 0.016, sides=3, color="iron")
+                mb.lathe([(0.03, 0.14), (0.062, 0.18), (0.056, 0.225), (0.02, 0.25)], 5, "iron", smooth=False)
+            else:
+                mb.tube((0, 0, 0.02), (0, 0, 0.24), 0.02, 0.055, sides=4, color="iron")
+        mb.socket("trail_tip", (0.255, 0, 0.42))
+    mb.socket("grip", (0, 0, 0.28))

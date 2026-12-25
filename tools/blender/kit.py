@@ -27,6 +27,7 @@ class MeshBuilder:
         self.vert_bones = []
         self.faces = []  # (indices, swatch, smooth)
         self.sockets = {}
+        self.plain = set()  # swatches to paint in one even tone, without the grain in the HQ atlas
         self.bone = None
         self._matrix = Matrix.Identity(4)
 
@@ -176,7 +177,10 @@ class MeshBuilder:
             coords = [(p.x, p.z) for p in points]
 
         col, row = palette.swatch_cell(swatch)
+        margin_u = margin_v = UV_MARGIN
         interior = CELL - 2 * UV_MARGIN
+        if swatch in self.plain:  # Stay in the middle of one patch of the 6x6 blotch pattern.
+            margin_u, margin_v, interior = CELL * 4.25 / 6, CELL * 1.25 / 6, CELL * 0.5 / 6
         us = [c[0] * UV_DENSITY * CELL * palette.GRID / 2 for c in coords]
         vs = [c[1] * UV_DENSITY * CELL * palette.GRID / 2 for c in coords]
         min_u, min_v = min(us), min(vs)
@@ -186,8 +190,8 @@ class MeshBuilder:
         # Slides each face to a stable spot in its cell so grain isn't identical everywhere.
         slack_u = max(0.0, interior - span_u * scale_u)
         slack_v = max(0.0, interior - span_v * scale_v)
-        start_u = col * CELL + UV_MARGIN + slack_u * ((salt * 0.618) % 1.0)
-        start_v = 1.0 - (row + 1) * CELL + UV_MARGIN + slack_v * ((salt * 0.381) % 1.0)
+        start_u = col * CELL + margin_u + slack_u * ((salt * 0.618) % 1.0)
+        start_v = 1.0 - (row + 1) * CELL + margin_v + slack_v * ((salt * 0.381) % 1.0)
         return [
             (start_u + (u - min_u) * scale_u, start_v + (v - min_v) * scale_v)
             for u, v in zip(us, vs)

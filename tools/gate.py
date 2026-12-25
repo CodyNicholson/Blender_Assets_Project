@@ -37,17 +37,24 @@ def enforcer():
     return module
 
 
-def gate_variant(emb, name, tier):
+def export_variant(emb, name, tier, export_dir):
+    """Builds one variant alone in a clean scene and runs the enforcer, which exports it only if every gate passes."""
     catalog.prepare(name)
     scene = bpy.context.scene
     visible = [o for o in scene.objects if o.type == "MESH" and o.visible_get()]
     if len(visible) != 1:
-        return {"passed": False, "violations": [f"scene holds {len(visible)} visible meshes, expected 1: {[o.name for o in visible]}"]}, None
-    report = emb.optimize_and_validate_asset(asset_name=name, tier=tier, export_dir=EXPORT_DIR)
+        return {"passed": False, "violations": [f"scene holds {len(visible)} visible meshes, expected 1: {[o.name for o in visible]}"]}
+    report = emb.optimize_and_validate_asset(asset_name=name, tier=tier, export_dir=export_dir)
     if not report["passed"] and any("material" in v.lower() for v in report["violations"]):
         print(f"[gate] {name}: material violation, baking an atlas and retrying")
         emb.bake_materials_to_atlas(name, tier=tier)
-        report = emb.optimize_and_validate_asset(asset_name=name, tier=tier, export_dir=EXPORT_DIR)
+        report = emb.optimize_and_validate_asset(asset_name=name, tier=tier, export_dir=export_dir)
+    return report
+
+
+def gate_variant(emb, name, tier):
+    report = export_variant(emb, name, tier, EXPORT_DIR)
+    scene = bpy.context.scene
     meshes = [o for o in scene.objects if o.type == "MESH"]
     armature = next((o for o in scene.objects if o.type == "ARMATURE"), None)
     row = review.render_row(meshes, armature) if meshes else None
@@ -88,4 +95,5 @@ def main():
             print(f"[gate] Sheet: {review.write_sheet(rows, out / f'{base}.png')}")
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -78,6 +78,11 @@ Scrap Syndicate Warden Sorcerer Nomad Bosun Shadow); set the default in `catalog
 ## Workflow: one command per step, one image per review
 1. Build, then review: `python3 tools/review_sheet.py SK_Name SM_Prop_X`. Prints tris vs budget and ONE sheet
    per asset (HQ row over LQ row: front, ¾, back, + mid-walk pose for rigs). Open only that sheet, once per iteration.
+   Then see it as the game draws it, before asking for approval: `python3 tools/unity_preview.py SK_Name SM_Prop_X`
+   (one picture per asset: the game's current model, new HQ, new LQ; poses, close-ups, dim light). It exports nothing
+   to production and never touches the Unity project. Add `--look <look id>` when a new model replaces that look's
+   current one, `--weapon SM_Prop_X` when no look uses it yet, `--with <look ids>` for a line-up. One to three minutes, so
+   give it a 5-minute timeout and put related assets in one run.
 2. Gate and export: delegate to `mobile-asset-optimizer` (it runs `python3 tools/gate.py <assets…>`).
 3. 2D art: portraits come from `tools/gen_portrait.py` (Gemini; see Character step 4). Otherwise
    `python3 tools/make_art.py icons Weapon_X` · `glyphs` · `appicon <dir>` · `portraits Name` (fallback only).

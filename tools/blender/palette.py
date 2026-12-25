@@ -110,6 +110,10 @@ FACTIONS = {
     "Shadow": {"faction_a": (66, 68, 78), "faction_b": (150, 154, 162), "faction_c": (172, 30, 40)},
     # Rue: pale sage-green gnome skin, plum utility belt, quilted mahogany-rust bodice.
     "Gnome": {"faction_a": (188, 212, 168), "faction_b": (112, 68, 128), "faction_c": (138, 64, 52)},
+    # Tilda: mustard oilskin coat, brick-red kerchief, and darker ochre coat lining/folds.
+    "Oilskin": {"faction_a": (196, 152, 62), "faction_b": (174, 84, 70), "faction_c": (140, 102, 42)},
+    # Jory: oxidized verdigris-teal slouch hat & shoulder yoke, faded brick-crimson neck-rag, deep verdigris shadow.
+    "Verdigris": {"faction_a": (106, 134, 118), "faction_b": (146, 66, 62), "faction_c": (74, 96, 86)},
 }
 
 SWATCH_INDEX = {name: i for i, (name, _, _) in enumerate(SWATCHES)}

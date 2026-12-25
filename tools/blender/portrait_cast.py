@@ -1983,6 +1983,46 @@ def marquis_orlov(p):
     epaulettes(p, 1.46, gold)
 
 
+def rook_drill_gunner(p):
+    """Rook at eighteen, in his first uniform. The same broad jaw and level stare, but no beard yet: a plain cap a size
+    too small on his curls, cotton in his ears, and a jacket whose buttons are losing an argument with his chest."""
+    skin, shade, blush = rgb(134, 84, 58), rgb(72, 42, 44), rgb(150, 78, 56)
+    black, navy, trim, white, brass = rgb(30, 26, 30), rgb(38, 56, 112), rgb(76, 112, 176), rgb(240, 238, 230), rgb(226, 178, 74)
+    face(p, skin, shade, blush, rgb(120, 78, 44), black, inner=0.09, outer=0.12, thick=0.045, lid=0.28, up=0.08, low=0.036, gaze=0.02, skin_shade=shade, nose_side=-1)
+    # Three thin scars on his right cheek, the same ones he has at thirty-five.
+    for k in range(3):
+        p.paint.line([(-0.6 + 0.02 * k, -0.08 - 0.11 * k), (-0.46 + 0.02 * k, -0.15 - 0.11 * k), (-0.3 + 0.02 * k, -0.25 - 0.1 * k)], [0.006, 0.024, 0.006], rgb(214, 158, 128))
+    finish(p, skin, shade, neck=0.5)
+    hair_cap(p, black, line=0.5, curve=0.1, nape=-0.45, inflate=0.05)
+    rng = np.random.default_rng(40)
+    for sign in (-1, 1):  # Curls the cap can't cover.
+        for k in range(9):
+            p.ball((sign * rng.uniform(0.7, 0.82), rng.uniform(-0.45, 0.35), rng.uniform(0.18, 0.62)), (0.1, 0.12, 0.1), black, outline=0.006)
+        p.ball((sign * 0.86, -0.06, -0.06), (0.07, 0.09, 0.08), white, outline=0.008)  # Cotton.
+    # The cap: small, plain and tipped to one side.
+    tip = lambda ring: [(x + 0.06, y, z + 0.13 * x) for x, y, z in ring]
+    p.loft(_resample([tip(r) for r in (_ellipse(0.7, 0.86, 0.64), _ellipse(0.71, 0.87, 0.78), _ellipse(0.85, 0.99, 0.98), _ellipse(0.8, 0.94, 1.07), _ellipse(0.3, 0.35, 1.1))], 3), navy)
+    p.loft([tip(_ellipse(0.72, 0.88, 0.64)), tip(_ellipse(0.73, 0.89, 0.75))], trim, cap=False)
+    p.plate(tip([(-0.52, -0.74, 0.64), (0.52, -0.74, 0.64), (0.4, -1.14, 0.53), (-0.4, -1.14, 0.53)]), 0.04, rgb(26, 26, 36), gloss=0.6)
+    # The jacket, stretched over shoulders it wasn't cut for.
+    coat(p, 1.62, navy, navy, white, gap=0.24, neck=0.5, depth=0.95)
+    for sign in (-1, 1):
+        p.sweep([(sign * 0.42, -0.05, -1.1), (sign * 0.9, -0.1, -1.46), (sign * 1.5, -0.1, -1.72)], [0.2, 0.32, 0.3], navy, depth=0.9, root=p.body_root)
+        p.plate([(sign * 0.14, -0.84, -1.42), (sign * 0.56, -0.5, -1.02), (sign * 0.68, -0.42, -1.2), (sign * 0.34, -0.88, -1.66)], 0.06, trim, root=p.body_root)
+    for k in range(4):
+        z = -1.86 - 0.36 * k
+        p.plate([(0, -1.06, z - 0.05), (0.13, -1.06, z - 0.18), (0, -1.06, z - 0.31), (-0.13, -1.06, z - 0.18)], 0.02, white, root=p.body_root, outline=0.006)
+        p.ball((0, -1.09, z), (0.085, 0.045, 0.085), brass, gloss=0.9, root=p.body_root, outline=0.008)
+        for sign in (-1, 1):  # Cloth pulling away from each button.
+            p.sweep([(sign * 0.14, -1.04, z), (sign * 0.5, -1.03, z + 0.06)], [0.016, 0.002], rgb(20, 30, 66), depth=0.3, root=p.body_root, outline=0.0)
+    p.sweep([(-1.0, -0.72, -1.5), (-0.5, -1.03, -2.1), (0.3, -1.08, -2.75), (0.9, -1.0, -3.2)], 0.04, rgb(112, 72, 44), depth=0.4, root=p.body_root)
+    # The ramrod, stood up behind his right shoulder.
+    p.sweep([(-1.42, 0.1, -3.2), (-1.42, 0.1, 0.42)], 0.075, rgb(186, 124, 72), root=p.body_root)
+    p.sweep([(-1.42, 0.1, 0.38), (-1.42, 0.1, 0.92)], 0.2, rgb(84, 52, 36), root=p.body_root)
+    for z in (0.42, 0.9):
+        p.sweep([(-1.42, 0.1, z - 0.07), (-1.42, 0.1, z + 0.07)], 0.225, rgb(92, 98, 112), gloss=0.7, root=p.body_root)
+
+
 def hale(p):
     """Commodore Hale, who wrote the Armada's gun drills and signed Rook's court-martial. A long, pinched old face
     held perfectly still, chin up, looking down the nose at you as if you were a misfiled form. Thin lips pressed
@@ -2174,6 +2214,8 @@ CAST.update({
     "Vesper": _spec(vesper, rgb(14, 76, 82), rgb(70, 206, 196), rgb(120, 255, 236), rival=True, motif="slash_r", turn=0.26, tilt=0.09, pitch=0.03, span=4.6, target=-0.36,
                     crown=0.68, temple=0.7, cheek=0.7, jaw=0.54, chin=0.28, depth=0.86, cheekbone=0.1, hollow=0.05, nose_len=0.4, nose_bridge=0.18, nose_tip=0.1, nose_width=0.08, mouth_w=0.22, mouth_z=-0.6, lip_low=0.035, eye_x=0.3),
     "Malakor": _spec(malakor, rgb(36, 34, 46), rgb(236, 106, 38), rgb(255, 140, 60), rival=True, motif="bars", turn=0.2, tilt=0.0, pitch=0.06, body_turn=0.08, span=5.7, target=-0.55),
+    "RookDrillGunner": _spec(rook_drill_gunner, rgb(38, 58, 104), rgb(232, 168, 84), rgb(255, 206, 130), motif="flak", turn=0.2, tilt=-0.02, pitch=0.02, span=4.7, target=-0.42,
+                             crown=0.76, temple=0.78, cheek=0.77, jaw=0.75, chin=0.47, depth=0.94, brow_ridge=0.06, socket=0.05, nose_len=0.34, nose_bridge=0.11, nose_tip=0.15, nose_width=0.14, mouth_w=0.26, mouth_z=-0.58, eye_x=0.32),
     "ArmadaSoldier": _spec(armada_soldier, rgb(30, 46, 96), rgb(160, 176, 214), rgb(200, 216, 255), rival=True, motif="rays", turn=0.2, tilt=0.02, span=5.5, target=0.0,
                            crown=0.68, temple=0.7, cheek=0.7, jaw=0.58, chin=0.32, chin_z=-1.02, depth=0.84, brow_ridge=0.02, nose_len=0.32, nose_bridge=0.1, nose_tip=0.12, nose_width=0.1, nose_snub=0.02, mouth_w=0.17, mouth_z=-0.56, eye_x=0.31),
     "ArmadaOfficer": _spec(armada_officer, rgb(30, 46, 96), rgb(226, 186, 90), rgb(255, 224, 150), rival=True, motif="rays", turn=0.2, tilt=0.03, pitch=-0.13, span=4.7, target=-0.24,
@@ -2234,6 +2276,7 @@ CAST["SeraphyneTechnologist"] = _spec(seraphyne_technologist, rgb(22, 30, 64), r
                                       lip_top=0.045, lip_low=0.06, eye_x=0.31)
 CAST["SeraphyneTechnologist"]["skin"] = (0.52, 0.33, 0.23)
 
+CAST["RookDrillGunner"]["skin"] = rgb(134, 84, 58)
 SUPPLIED = {
     "ArmadaOfficer", "ArmadaSoldier", "Ashgrave", "Brask", "Brill", "CaptainRia", "CassianAdmiral", "CassianPirate",
     "CassianUnleashed", "Gorse", "Hale", "Hask", "Ivo", "Krag", "Lyra", "Malakor", "Mirren", "Morrow", "Odessa",
@@ -2271,6 +2314,38 @@ SUPPLIED = {
     "MaximilianGlass",
     "VittoriaMasque",
     "GretaVoss",
+    "SableApprentice",
+    "MasterVeren",
+    "Lark",
+    "Nora",
+    "MalakorInmate",
+    "WardenVarek",
+    "InmateBram",
+    "CaptainDrell",
+    "MagistrateVoss",
+    "RookDrillGunner",
+    "CassianCorsair",
+    "CaptainCorin",
+    "Petra",
+    "CommodoreHaldane",
+    "YoungVane",
+    "CommissarDarrow",
+    "RoxanneRacer",
+    "Toma",
+    "CaptainGarrow",
+    "MasterHarlan",
+    "DunmoreYoung",
+    "DunmoreOld",
+    "Tilda",
+    "Jory",
+    "GirlYoung",
+    "GirlOlder",
+    "Crake",
+    "Ulver",
+    "Bettany",
+    "Pike",
+    "OldMaren",
+    "OldWoman",
 }
 
 import pirate_portraits  # noqa: E402
