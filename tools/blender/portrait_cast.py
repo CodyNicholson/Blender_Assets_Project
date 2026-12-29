@@ -2358,6 +2358,13 @@ SUPPLIED = {
     "SubjectZero",
     "LtSera",
     "MarquisOrlov",
+    "VaneDawn",
+"MorrowLantern",
+"RoxanneChampion",
+"RookWatch",
+"LyraLantern",
+"SableUnbound",
+"MalakorUnchained",
 }
 
 import pirate_portraits  # noqa: E402
