@@ -6,6 +6,9 @@ rigs and animations, icons/glyphs, comic portraits, VFX flipbooks, and skies. Yo
 `asset_manifest.json` and hand them off to Unity via `sync_to_unity.py`. Do **not** edit Unity gameplay C#, music/SFX,
 or high-poly pre-rendered cinematics (`Cinematics_Project/`).
 
+In-engine cutscene capture frames, contact sheets, drafts, and videos from the workspace `ship-cutscene` skill
+(`capture.sh`) live in `cutscene-captures/` inside this project (gitignored scratch; never committed).
+
 ## Git Commit Rules
 - **Never include Claude or any other AI agent, software, or model as an author, committer, or co-author on any git commit.**
 - Do not add `Co-Authored-By:` trailers, AI attribution lines, or model names (e.g., Claude, Anthropic, OpenAI, Gemini, Copilot, Cursor, etc.) in commit messages or git metadata. All commits must be authored solely by the repository owner (`Cody Nicholson <codynicholson96@gmail.com>`).

@@ -8,3 +8,6 @@ __pycache__/
 /assets/models/production/*.glb
 /assets/textures/production/*.png
 
+# In-engine cutscene capture frames, contact sheets, drafts & videos (scratch)
+/cutscene-captures/
+

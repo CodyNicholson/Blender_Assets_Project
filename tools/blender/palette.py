@@ -114,6 +114,18 @@ FACTIONS = {
     "Oilskin": {"faction_a": (196, 152, 62), "faction_b": (174, 84, 70), "faction_c": (140, 102, 42)},
     # Jory: oxidized verdigris-teal slouch hat & shoulder yoke, faded brick-crimson neck-rag, deep verdigris shadow.
     "Verdigris": {"faction_a": (106, 134, 118), "faction_b": (146, 66, 62), "faction_c": (74, 96, 86)},
+    # Lowbell (The Girl): faded slate-blue cardigan/work shirt, muted sage bib apron, deep slate ribbed trim/ribbon/rim.
+    "Lowbell": {"faction_a": (118, 138, 150), "faction_b": (156, 157, 126), "faction_c": (82, 102, 118)},
+    # Dr. Crake: slate-navy lapels/collar/cuffs, deep crimson cravat & surgeon armband, charcoal waistcoat/trousers.
+    "Surgeon": {"faction_a": (58, 70, 86), "faction_b": (134, 48, 48), "faction_c": (68, 68, 66)},
+    # Bettany (Kettle Row): warm plum-mulberry knit sweater & wrap base, golden-ochre wrap accent, deep plum cuffs/folds.
+    "KettleRow": {"faction_a": (132, 86, 104), "faction_b": (196, 150, 88), "faction_c": (92, 56, 72)},
+    # Kennelmaster Ulver: dark slate-charcoal double-breasted coat, deep burgundy waistcoat/lanyard, tan buckskin gauntlets.
+    "Kennel": {"faction_a": (74, 78, 76), "faction_b": (118, 52, 56), "faction_c": (156, 118, 72)},
+    # Pike (deserter gunner): faded dusty slate-blue deck jacket, darker slate-navy patches & trousers, tan canvas strap.
+    "Deserter": {"faction_a": (74, 92, 114), "faction_b": (52, 66, 86), "faction_c": (166, 134, 96)},
+    # Old Woman (Lowbell elder): dusty lavender-mauve knitted shawl & hood, deeper plum-mauve folds/fringe, slate-grey dress.
+    "Elder": {"faction_a": (138, 122, 146), "faction_b": (100, 86, 108), "faction_c": (88, 100, 108)},
 }
 
 SWATCH_INDEX = {name: i for i, (name, _, _) in enumerate(SWATCHES)}

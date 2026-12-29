@@ -2346,6 +2346,18 @@ SUPPLIED = {
     "Pike",
     "OldMaren",
     "OldWoman",
+    "LyraWindReader",
+    "Mistral",
+    "Harl",
+    "NanWick",
+    "Pryce",
+    "JunoTack",
+    "FarmerSill",
+    "Tilly",
+    "Veyra",
+    "SubjectZero",
+    "LtSera",
+    "MarquisOrlov",
 }
 
 import pirate_portraits  # noqa: E402

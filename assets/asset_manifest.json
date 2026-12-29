@@ -143,10 +143,16 @@
       "SM_Prop_SilverDagger",
       "SM_Prop_WarlordBlade",
       "SM_Prop_Tankard",
+      "SM_Prop_Ladle",
+      "SM_Prop_SolderingIron",
       "SM_Prop_HandLantern",
       "SM_Prop_BoilerMaul",
       "SM_Prop_BellFlail",
-      "SM_Prop_Ladle"
+      "SM_Prop_SoupBowl",
+      "SM_Prop_DoctorBag",
+      "SM_Prop_DogWhistle",
+      "SM_Prop_Mop",
+      "SM_Prop_MendingCloth"
     ],
     "weapon.L": [
       "SM_Prop_Cutlass",
@@ -192,10 +198,16 @@
       "SM_Prop_SilverDagger",
       "SM_Prop_WarlordBlade",
       "SM_Prop_Tankard",
+      "SM_Prop_Ladle",
+      "SM_Prop_SolderingIron",
       "SM_Prop_HandLantern",
       "SM_Prop_BoilerMaul",
       "SM_Prop_BellFlail",
-      "SM_Prop_Ladle"
+      "SM_Prop_SoupBowl",
+      "SM_Prop_DoctorBag",
+      "SM_Prop_DogWhistle",
+      "SM_Prop_Mop",
+      "SM_Prop_MendingCloth"
     ],
     "gun.R": [
       "SM_Prop_Flintlock",
@@ -272,6 +284,34 @@
     "Oilskin": {
       "HQ": "T_Palette_Oilskin_HQ.png",
       "LQ": "T_Palette_Oilskin_LQ.png"
+    },
+    "Verdigris": {
+      "HQ": "T_Palette_Verdigris_HQ.png",
+      "LQ": "T_Palette_Verdigris_LQ.png"
+    },
+    "Lowbell": {
+      "HQ": "T_Palette_Lowbell_HQ.png",
+      "LQ": "T_Palette_Lowbell_LQ.png"
+    },
+    "Surgeon": {
+      "HQ": "T_Palette_Surgeon_HQ.png",
+      "LQ": "T_Palette_Surgeon_LQ.png"
+    },
+    "KettleRow": {
+      "HQ": "T_Palette_KettleRow_HQ.png",
+      "LQ": "T_Palette_KettleRow_LQ.png"
+    },
+    "Kennel": {
+      "HQ": "T_Palette_Kennel_HQ.png",
+      "LQ": "T_Palette_Kennel_LQ.png"
+    },
+    "Deserter": {
+      "HQ": "T_Palette_Deserter_HQ.png",
+      "LQ": "T_Palette_Deserter_LQ.png"
+    },
+    "Elder": {
+      "HQ": "T_Palette_Elder_HQ.png",
+      "LQ": "T_Palette_Elder_LQ.png"
     }
   },
   "emissive_atlas": {
@@ -26874,6 +26914,40 @@
       },
       "default_faction": "Nomad"
     },
+    "SM_Prop_FallenMast": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 706
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 238
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Crimson"
+    },
+    "SM_Prop_Teacup": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 572
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 208
+        }
+      },
+      "sockets": {
+        "HQ": {},
+        "LQ": {}
+      },
+      "default_faction": "Nomad"
+    },
     "SM_Ship_HomeRaft": {
       "variants": {
         "HQ": {
@@ -50214,6 +50288,84 @@
       },
       "default_faction": "Crimson"
     },
+    "SM_Prop_Ladle": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 412
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 120
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0403,
+            0.1516,
+            -0.0436
+          ],
+          "trail_tip": [
+            -0.0189,
+            0.3631,
+            0.1413
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0426,
+            0.1507,
+            -0.0429
+          ],
+          "trail_tip": [
+            -0.0166,
+            0.3622,
+            0.142
+          ]
+        }
+      },
+      "default_faction": "Oilskin"
+    },
+    "SM_Prop_SolderingIron": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 442
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 144
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0081,
+            0.1317,
+            -0.0159
+          ],
+          "trail_tip": [
+            -0.0414,
+            0.3955,
+            0.0801
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0085,
+            0.1312,
+            -0.0165
+          ],
+          "trail_tip": [
+            -0.041,
+            0.395,
+            0.0794
+          ]
+        }
+      },
+      "default_faction": "Verdigris"
+    },
     "SM_Prop_HandLantern": {
       "variants": {
         "HQ": {
@@ -62533,11 +62685,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1612
+          "tris": 3808
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 496
+          "tris": 1328
         }
       },
       "sockets": {
@@ -62545,34 +62697,34 @@
           "chest_centre": [
             0.0,
             1.14,
-            0.057
+            0.0082
           ],
           "head_top": [
             0.0,
             1.7575,
-            0.057
+            0.0082
           ],
           "portrait_look_at": [
             0.0,
             1.482,
-            0.057
+            0.0082
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.14,
-            0.0607
+            0.0098
           ],
           "head_top": [
             0.0,
             1.7575,
-            0.0607
+            0.0098
           ],
           "portrait_look_at": [
             0.0,
             1.482,
-            0.0607
+            0.0098
           ]
         }
       },
@@ -65481,11 +65633,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1522
+          "tris": 3376
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 516
+          "tris": 1248
         }
       },
       "sockets": {
@@ -65493,34 +65645,34 @@
           "chest_centre": [
             0.0,
             1.26,
-            0.0723
+            0.0128
           ],
           "head_top": [
             0.0,
             1.9425,
-            0.0723
+            0.0128
           ],
           "portrait_look_at": [
             0.0,
             1.638,
-            0.0723
+            0.0128
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.26,
-            0.0723
+            0.0143
           ],
           "head_top": [
             0.0,
             1.9425,
-            0.0723
+            0.0143
           ],
           "portrait_look_at": [
             0.0,
             1.638,
-            0.0723
+            0.0143
           ]
         }
       },
@@ -65579,11 +65731,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1556
+          "tris": 2950
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 534
+          "tris": 1046
         }
       },
       "sockets": {
@@ -65591,34 +65743,34 @@
           "chest_centre": [
             0.0,
             1.272,
-            -0.0204
+            0.0112
           ],
           "head_top": [
             0.0,
             1.961,
-            -0.0204
+            0.0112
           ],
           "portrait_look_at": [
             0.0,
             1.6536,
-            -0.0204
+            0.0112
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.272,
-            -0.0189
+            0.008
           ],
           "head_top": [
             0.0,
             1.961,
-            -0.0189
+            0.008
           ],
           "portrait_look_at": [
             0.0,
             1.6536,
-            -0.0189
+            0.008
           ]
         }
       },
@@ -65628,11 +65780,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1444
+          "tris": 3538
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 506
+          "tris": 1354
         }
       },
       "sockets": {
@@ -65640,34 +65792,34 @@
           "chest_centre": [
             0.0,
             1.2,
-            0.0829
+            0.0542
           ],
           "head_top": [
             0.0,
             1.85,
-            0.0829
+            0.0542
           ],
           "portrait_look_at": [
             0.0,
             1.56,
-            0.0829
+            0.0542
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.2,
-            0.1009
+            0.0542
           ],
           "head_top": [
             0.0,
             1.85,
-            0.1009
+            0.0542
           ],
           "portrait_look_at": [
             0.0,
             1.56,
-            0.1009
+            0.0542
           ]
         }
       },
@@ -65677,11 +65829,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1516
+          "tris": 3394
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 522
+          "tris": 1362
         }
       },
       "sockets": {
@@ -65689,34 +65841,34 @@
           "chest_centre": [
             0.0,
             1.344,
-            0.0838
+            0.0039
           ],
           "head_top": [
             0.0,
             2.072,
-            0.0838
+            0.0039
           ],
           "portrait_look_at": [
             0.0,
             1.7472,
-            0.0838
+            0.0039
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.344,
-            0.1041
+            0.0094
           ],
           "head_top": [
             0.0,
             2.072,
-            0.1041
+            0.0094
           ],
           "portrait_look_at": [
             0.0,
             1.7472,
-            0.1041
+            0.0094
           ]
         }
       },
@@ -65775,11 +65927,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1436
+          "tris": 3032
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 482
+          "tris": 1248
         }
       },
       "sockets": {
@@ -65787,34 +65939,34 @@
           "chest_centre": [
             0.0,
             1.26,
-            0.0877
+            0.0335
           ],
           "head_top": [
             0.0,
             1.9425,
-            0.0877
+            0.0335
           ],
           "portrait_look_at": [
             0.0,
             1.638,
-            0.0877
+            0.0335
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.26,
-            0.0877
+            0.0305
           ],
           "head_top": [
             0.0,
             1.9425,
-            0.0877
+            0.0305
           ],
           "portrait_look_at": [
             0.0,
             1.638,
-            0.0877
+            0.0305
           ]
         }
       },
@@ -65824,11 +65976,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1500
+          "tris": 3666
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 538
+          "tris": 1436
         }
       },
       "sockets": {
@@ -65836,34 +65988,34 @@
           "chest_centre": [
             0.0,
             1.212,
-            0.0616
+            0.0968
           ],
           "head_top": [
             0.0,
             1.8685,
-            0.0616
+            0.0968
           ],
           "portrait_look_at": [
             0.0,
             1.5756,
-            0.0616
+            0.0968
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.212,
-            0.0688
+            0.0813
           ],
           "head_top": [
             0.0,
             1.8685,
-            0.0688
+            0.0813
           ],
           "portrait_look_at": [
             0.0,
             1.5756,
-            0.0688
+            0.0813
           ]
         }
       },
@@ -65873,11 +66025,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1560
+          "tris": 3174
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 526
+          "tris": 1266
         }
       },
       "sockets": {
@@ -65885,34 +66037,34 @@
           "chest_centre": [
             0.0,
             1.284,
-            0.0986
+            0.0842
           ],
           "head_top": [
             0.0,
             1.9795,
-            0.0986
+            0.0842
           ],
           "portrait_look_at": [
             0.0,
             1.6692,
-            0.0986
+            0.0842
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.284,
-            0.1109
+            0.088
           ],
           "head_top": [
             0.0,
             1.9795,
-            0.1109
+            0.088
           ],
           "portrait_look_at": [
             0.0,
             1.6692,
-            0.1109
+            0.088
           ]
         }
       },
@@ -65922,11 +66074,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1598
+          "tris": 3720
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 532
+          "tris": 1316
         }
       },
       "sockets": {
@@ -65934,34 +66086,34 @@
           "chest_centre": [
             0.0,
             1.188,
-            0.0179
+            -0.0096
           ],
           "head_top": [
             0.0,
             1.8315,
-            0.0179
+            -0.0096
           ],
           "portrait_look_at": [
             0.0,
             1.5444,
-            0.0179
+            -0.0096
           ]
         },
         "LQ": {
           "chest_centre": [
-            0.0,
+            0.0004,
             1.188,
-            0.0179
+            -0.0142
           ],
           "head_top": [
-            0.0,
+            0.0004,
             1.8315,
-            0.0179
+            -0.0142
           ],
           "portrait_look_at": [
-            0.0,
+            0.0004,
             1.5444,
-            0.0179
+            -0.0142
           ]
         }
       },
@@ -65971,46 +66123,46 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1536
+          "tris": 2684
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 566
+          "tris": 1122
         }
       },
       "sockets": {
         "HQ": {
           "chest_centre": [
-            0.0,
+            -0.0,
             1.344,
-            0.0797
+            -0.0333
           ],
           "head_top": [
-            0.0,
+            -0.0,
             2.072,
-            0.0797
+            -0.0333
           ],
           "portrait_look_at": [
-            0.0,
+            -0.0,
             1.7472,
-            0.0797
+            -0.0333
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.344,
-            0.0963
+            -0.0253
           ],
           "head_top": [
             0.0,
             2.072,
-            0.0963
+            -0.0253
           ],
           "portrait_look_at": [
             0.0,
             1.7472,
-            0.0963
+            -0.0253
           ]
         }
       },
@@ -66020,11 +66172,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1472
+          "tris": 3056
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 538
+          "tris": 1170
         }
       },
       "sockets": {
@@ -66032,34 +66184,34 @@
           "chest_centre": [
             0.0,
             1.224,
-            0.0704
+            0.0378
           ],
           "head_top": [
             0.0,
             1.887,
-            0.0704
+            0.0378
           ],
           "portrait_look_at": [
             0.0,
             1.5912,
-            0.0704
+            0.0378
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.224,
-            0.0774
+            0.0317
           ],
           "head_top": [
             0.0,
             1.887,
-            0.0774
+            0.0317
           ],
           "portrait_look_at": [
             0.0,
             1.5912,
-            0.0774
+            0.0317
           ]
         }
       },
@@ -66069,11 +66221,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1452
+          "tris": 2620
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 502
+          "tris": 952
         }
       },
       "sockets": {
@@ -66081,34 +66233,34 @@
           "chest_centre": [
             0.0,
             1.272,
-            -0.024
+            -0.0028
           ],
           "head_top": [
             0.0,
             1.961,
-            -0.024
+            -0.0028
           ],
           "portrait_look_at": [
             0.0,
             1.6536,
-            -0.024
+            -0.0028
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.272,
-            -0.0232
+            -0.0
           ],
           "head_top": [
             0.0,
             1.961,
-            -0.0232
+            -0.0
           ],
           "portrait_look_at": [
             0.0,
             1.6536,
-            -0.0232
+            -0.0
           ]
         }
       },
@@ -66118,11 +66270,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1832
+          "tris": 3658
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 766
+          "tris": 1404
         }
       },
       "sockets": {
@@ -66130,34 +66282,34 @@
           "chest_centre": [
             0.0,
             1.296,
-            0.0351
+            0.0499
           ],
           "head_top": [
             0.0,
             1.998,
-            0.0351
+            0.0499
           ],
           "portrait_look_at": [
             0.0,
             1.6848,
-            0.0351
+            0.0499
           ]
         },
         "LQ": {
           "chest_centre": [
-            0.0,
+            -0.0125,
             1.296,
-            0.0521
+            0.0457
           ],
           "head_top": [
-            0.0,
+            -0.0125,
             1.998,
-            0.0521
+            0.0457
           ],
           "portrait_look_at": [
-            0.0,
+            -0.0125,
             1.6848,
-            0.0521
+            0.0457
           ]
         }
       },
@@ -66167,11 +66319,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1604
+          "tris": 2610
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 588
+          "tris": 900
         }
       },
       "sockets": {
@@ -66179,34 +66331,34 @@
           "chest_centre": [
             0.0,
             1.32,
-            -0.02
+            0.0261
           ],
           "head_top": [
             0.0,
             2.035,
-            -0.02
+            0.0261
           ],
           "portrait_look_at": [
             0.0,
             1.716,
-            -0.02
+            0.0261
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.32,
-            -0.0366
+            0.0267
           ],
           "head_top": [
             0.0,
             2.035,
-            -0.0366
+            0.0267
           ],
           "portrait_look_at": [
             0.0,
             1.716,
-            -0.0366
+            0.0267
           ]
         }
       },
@@ -66265,11 +66417,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1492
+          "tris": 2956
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 516
+          "tris": 1026
         }
       },
       "sockets": {
@@ -66277,34 +66429,34 @@
           "chest_centre": [
             0.0,
             1.248,
-            0.0252
+            -0.0283
           ],
           "head_top": [
             0.0,
             1.924,
-            0.0252
+            -0.0283
           ],
           "portrait_look_at": [
             0.0,
             1.6224,
-            0.0252
+            -0.0283
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.248,
-            0.0401
+            -0.0215
           ],
           "head_top": [
             0.0,
             1.924,
-            0.0401
+            -0.0215
           ],
           "portrait_look_at": [
             0.0,
             1.6224,
-            0.0401
+            -0.0215
           ]
         }
       },
@@ -66363,46 +66515,46 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1768
+          "tris": 4348
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 738
+          "tris": 1466
         }
       },
       "sockets": {
         "HQ": {
           "chest_centre": [
-            -0.0095,
+            0.0,
             1.26,
-            0.0015
+            -0.0017
           ],
           "head_top": [
-            -0.0095,
+            0.0,
             1.9425,
-            0.0015
+            -0.0017
           ],
           "portrait_look_at": [
-            -0.0095,
+            0.0,
             1.638,
-            0.0015
+            -0.0017
           ]
         },
         "LQ": {
           "chest_centre": [
-            -0.0095,
+            0.0,
             1.26,
-            -0.0059
+            -0.0098
           ],
           "head_top": [
-            -0.0095,
+            0.0,
             1.9425,
-            -0.0059
+            -0.0098
           ],
           "portrait_look_at": [
-            -0.0095,
+            0.0,
             1.638,
-            -0.0059
+            -0.0098
           ]
         }
       },
@@ -66412,11 +66564,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1606
+          "tris": 3950
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 574
+          "tris": 1380
         }
       },
       "sockets": {
@@ -66424,34 +66576,34 @@
           "chest_centre": [
             0.0,
             1.212,
-            0.0818
+            0.0047
           ],
           "head_top": [
             0.0,
             1.8685,
-            0.0818
+            0.0047
           ],
           "portrait_look_at": [
             0.0,
             1.5756,
-            0.0818
+            0.0047
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.212,
-            0.0838
+            -0.0043
           ],
           "head_top": [
             0.0,
             1.8685,
-            0.0838
+            -0.0043
           ],
           "portrait_look_at": [
             0.0,
             1.5756,
-            0.0838
+            -0.0043
           ]
         }
       },
@@ -66461,11 +66613,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1468
+          "tris": 3484
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 486
+          "tris": 1256
         }
       },
       "sockets": {
@@ -66473,34 +66625,34 @@
           "chest_centre": [
             0.0,
             1.26,
-            0.0977
+            0.0339
           ],
           "head_top": [
             0.0,
             1.9425,
-            0.0977
+            0.0339
           ],
           "portrait_look_at": [
             0.0,
             1.638,
-            0.0977
+            0.0339
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.26,
-            0.1027
+            0.0388
           ],
           "head_top": [
             0.0,
             1.9425,
-            0.1027
+            0.0388
           ],
           "portrait_look_at": [
             0.0,
             1.638,
-            0.1027
+            0.0388
           ]
         }
       },
@@ -66510,11 +66662,11 @@
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 1560
+          "tris": 3738
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 482
+          "tris": 1374
         }
       },
       "sockets": {
@@ -66522,34 +66674,34 @@
           "chest_centre": [
             0.0,
             1.248,
-            0.0905
+            0.0329
           ],
           "head_top": [
             0.0,
             1.924,
-            0.0905
+            0.0329
           ],
           "portrait_look_at": [
             0.0,
             1.6224,
-            0.0905
+            0.0329
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
             1.248,
-            0.1014
+            0.0291
           ],
           "head_top": [
             0.0,
             1.924,
-            0.1014
+            0.0291
           ],
           "portrait_look_at": [
             0.0,
             1.6224,
-            0.1014
+            0.0291
           ]
         }
       },
@@ -67107,6 +67259,104 @@
         }
       },
       "default_faction": "Gilded"
+    },
+    "SK_Tilda": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 4226
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1290
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.188,
+            0.0002
+          ],
+          "head_top": [
+            0.0,
+            1.8315,
+            0.0002
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5444,
+            0.0002
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.188,
+            0.0024
+          ],
+          "head_top": [
+            0.0,
+            1.8315,
+            0.0024
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5444,
+            0.0024
+          ]
+        }
+      },
+      "default_faction": "Oilskin"
+    },
+    "SK_Jory": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3862
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1356
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.212,
+            0.0247
+          ],
+          "head_top": [
+            0.0,
+            1.8685,
+            0.0247
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5756,
+            0.0247
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.212,
+            0.0247
+          ],
+          "head_top": [
+            0.0,
+            1.8685,
+            0.0247
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5756,
+            0.0247
+          ]
+        }
+      },
+      "default_faction": "Verdigris"
     },
     "SK_SableApprentice": {
       "variants": {
@@ -68419,93 +68669,2570 @@
         "foot.BR"
       ]
     },
-    "SK_Tilda": {
+    "SK_GirlYoung": {
       "variants": {
         "HQ": {
           "tier": "hero",
-          "tris": 4226
+          "tris": 3154
         },
         "LQ": {
           "tier": "hero_low",
-          "tris": 1290
+          "tris": 1080
         }
       },
       "sockets": {
         "HQ": {
           "chest_centre": [
             0.0,
-            1.188,
-            0.0002
+            0.78,
+            0.0021
           ],
           "head_top": [
             0.0,
-            1.8315,
-            0.0002
+            1.2025,
+            0.0021
           ],
           "portrait_look_at": [
             0.0,
-            1.5444,
-            0.0002
+            1.014,
+            0.0021
           ]
         },
         "LQ": {
           "chest_centre": [
             0.0,
-            1.188,
-            0.0024
+            0.78,
+            0.0086
           ],
           "head_top": [
             0.0,
-            1.8315,
-            0.0024
+            1.2025,
+            0.0086
           ],
           "portrait_look_at": [
             0.0,
-            1.5444,
-            0.0024
+            1.014,
+            0.0086
           ]
         }
       },
-      "default_faction": "Oilskin"
+      "default_faction": "Lowbell"
     },
-    "SM_Prop_Ladle": {
+    "SK_GirlOlder": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3264
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1144
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.032,
+            0.0048
+          ],
+          "head_top": [
+            0.0,
+            1.591,
+            0.0048
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.3416,
+            0.0048
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.032,
+            0.0084
+          ],
+          "head_top": [
+            0.0,
+            1.591,
+            0.0084
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.3416,
+            0.0084
+          ]
+        }
+      },
+      "default_faction": "Lowbell"
+    },
+    "SM_Prop_SoupBowl": {
       "variants": {
         "HQ": {
           "tier": "prop",
-          "tris": 412
+          "tris": 252
         },
         "LQ": {
           "tier": "prop_low",
-          "tris": 120
+          "tris": 96
         }
       },
       "sockets": {
         "HQ": {
           "grip": [
-            0.0403,
-            0.1516,
-            -0.0436
+            0.0,
+            0.0281,
+            -0.0583
           ],
           "trail_tip": [
-            -0.0189,
-            0.3631,
-            0.1413
+            0.0,
+            0.084,
+            -0.0204
           ]
         },
         "LQ": {
           "grip": [
-            0.0426,
-            0.1507,
-            -0.0429
+            0.0,
+            0.0307,
+            -0.059
           ],
           "trail_tip": [
-            -0.0166,
-            0.3622,
-            0.142
+            0.0,
+            0.0866,
+            -0.021
           ]
         }
       },
-      "default_faction": "Oilskin"
+      "default_faction": "Lowbell"
+    },
+    "SK_Crake": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3608
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1336
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.176,
+            0.0017
+          ],
+          "head_top": [
+            0.0,
+            1.813,
+            0.0017
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5288,
+            0.0017
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.176,
+            0.0085
+          ],
+          "head_top": [
+            0.0,
+            1.813,
+            0.0085
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5288,
+            0.0085
+          ]
+        }
+      },
+      "default_faction": "Surgeon"
+    },
+    "SM_Prop_DoctorBag": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 194
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 82
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            0.236,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            0.004,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.228,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            -0.004,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Surgeon"
+    },
+    "SK_Bettany": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3728
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1388
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.188,
+            0.0013
+          ],
+          "head_top": [
+            0.0,
+            1.8315,
+            0.0013
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5444,
+            0.0013
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.188,
+            -0.0001
+          ],
+          "head_top": [
+            0.0,
+            1.8315,
+            -0.0001
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5444,
+            -0.0001
+          ]
+        }
+      },
+      "default_faction": "KettleRow"
+    },
+    "SK_Ulver": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 4296
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1314
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.224,
+            0.0024
+          ],
+          "head_top": [
+            0.0,
+            1.887,
+            0.0024
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5912,
+            0.0024
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.224,
+            0.0112
+          ],
+          "head_top": [
+            0.0,
+            1.887,
+            0.0112
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.5912,
+            0.0112
+          ]
+        }
+      },
+      "default_faction": "Kennel"
+    },
+    "SM_Prop_DogWhistle": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 480
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 192
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0144,
+            0.0699,
+            -0.0337
+          ],
+          "trail_tip": [
+            -0.0449,
+            0.2718,
+            0.0562
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0151,
+            0.0689,
+            -0.0349
+          ],
+          "trail_tip": [
+            -0.0442,
+            0.2708,
+            0.055
+          ]
+        }
+      },
+      "default_faction": "Kennel"
+    },
+    "SK_Pike": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3326
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1122
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.152,
+            0.0037
+          ],
+          "head_top": [
+            0.0,
+            1.776,
+            0.0037
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.4976,
+            0.0037
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.152,
+            0.0097
+          ],
+          "head_top": [
+            0.0,
+            1.776,
+            0.0097
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.4976,
+            0.0097
+          ]
+        }
+      },
+      "default_faction": "Deserter"
+    },
+    "SM_Prop_Mop": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 388
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 116
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            0.94,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            1.3,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.94,
+            -0.0
+          ],
+          "trail_tip": [
+            0.0,
+            1.3,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Deserter"
+    },
+    "SK_OldWoman": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 3044
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 1040
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.14,
+            0.0444
+          ],
+          "head_top": [
+            0.0,
+            1.7575,
+            0.0444
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.482,
+            0.0444
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.14,
+            0.0353
+          ],
+          "head_top": [
+            0.0,
+            1.7575,
+            0.0353
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.482,
+            0.0353
+          ]
+        }
+      },
+      "default_faction": "Elder"
+    },
+    "SM_Prop_MendingCloth": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 180
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 116
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            -0.0055,
+            0.0922,
+            -0.0743
+          ],
+          "trail_tip": [
+            0.0407,
+            0.1782,
+            0.082
+          ]
+        },
+        "LQ": {
+          "grip": [
+            -0.0055,
+            0.0922,
+            -0.0737
+          ],
+          "trail_tip": [
+            0.0407,
+            0.1782,
+            0.0826
+          ]
+        }
+      },
+      "default_faction": "Elder"
+    },
+    "SM_Ship_KindlyIda": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 1934
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 820
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "boarding_L": [
+            3.42,
+            3.6,
+            -0.985
+          ],
+          "boarding_R": [
+            -3.42,
+            3.6,
+            -0.985
+          ],
+          "deck_centre": [
+            0.0,
+            3.6,
+            -0.985
+          ],
+          "envelope_centre": [
+            0.0,
+            10.4,
+            -0.985
+          ],
+          "fire_0": [
+            1.368,
+            3.6,
+            3.335
+          ],
+          "fire_1": [
+            -1.368,
+            3.6,
+            -0.985
+          ],
+          "fire_2": [
+            0.684,
+            3.6,
+            -6.025
+          ],
+          "lift_core": [
+            0.0,
+            1.98,
+            -1.185
+          ],
+          "muzzle_F0": [
+            0.0,
+            4.05,
+            9.015
+          ],
+          "muzzle_L0": [
+            4.2934,
+            2.592,
+            3.015
+          ],
+          "muzzle_L1": [
+            4.2934,
+            2.592,
+            -0.985
+          ],
+          "muzzle_L2": [
+            4.2934,
+            2.592,
+            -4.985
+          ],
+          "muzzle_R0": [
+            -4.2934,
+            2.592,
+            3.015
+          ],
+          "muzzle_R1": [
+            -4.2934,
+            2.592,
+            -0.985
+          ],
+          "muzzle_R2": [
+            -4.2934,
+            2.592,
+            -4.985
+          ],
+          "propeller_S0": [
+            -3.648,
+            1.98,
+            -9.205
+          ],
+          "propeller_S1": [
+            3.648,
+            1.98,
+            -9.205
+          ],
+          "siege_muzzle": [
+            0.0,
+            4.2,
+            9.415
+          ],
+          "smoke_vent": [
+            0.0,
+            8.8,
+            -8.185
+          ]
+        },
+        "LQ": {
+          "boarding_L": [
+            3.42,
+            3.6,
+            -0.9747
+          ],
+          "boarding_R": [
+            -3.42,
+            3.6,
+            -0.9747
+          ],
+          "deck_centre": [
+            0.0,
+            3.6,
+            -0.9747
+          ],
+          "envelope_centre": [
+            0.0,
+            10.4,
+            -0.9747
+          ],
+          "fire_0": [
+            1.368,
+            3.6,
+            3.3453
+          ],
+          "fire_1": [
+            -1.368,
+            3.6,
+            -0.9747
+          ],
+          "fire_2": [
+            0.684,
+            3.6,
+            -6.0147
+          ],
+          "lift_core": [
+            0.0,
+            1.98,
+            -1.1747
+          ],
+          "muzzle_F0": [
+            0.0,
+            4.05,
+            9.0253
+          ],
+          "muzzle_L0": [
+            4.2934,
+            2.592,
+            3.0253
+          ],
+          "muzzle_L1": [
+            4.2934,
+            2.592,
+            -0.9747
+          ],
+          "muzzle_L2": [
+            4.2934,
+            2.592,
+            -4.9747
+          ],
+          "muzzle_R0": [
+            -4.2934,
+            2.592,
+            3.0253
+          ],
+          "muzzle_R1": [
+            -4.2934,
+            2.592,
+            -0.9747
+          ],
+          "muzzle_R2": [
+            -4.2934,
+            2.592,
+            -4.9747
+          ],
+          "propeller_S0": [
+            -3.648,
+            1.98,
+            -9.1947
+          ],
+          "propeller_S1": [
+            3.648,
+            1.98,
+            -9.1947
+          ],
+          "siege_muzzle": [
+            0.0,
+            4.2,
+            9.4253
+          ],
+          "smoke_vent": [
+            0.0,
+            8.8,
+            -8.1747
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Ship_KindlyIdaHospital": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 1686
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 786
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "boarding_L": [
+            3.42,
+            3.6,
+            -0.8408
+          ],
+          "boarding_R": [
+            -3.42,
+            3.6,
+            -0.8408
+          ],
+          "deck_centre": [
+            0.0,
+            3.6,
+            -0.8408
+          ],
+          "envelope_centre": [
+            0.0,
+            12.2,
+            -0.8408
+          ],
+          "fire_0": [
+            1.368,
+            3.6,
+            3.4792
+          ],
+          "fire_1": [
+            -1.368,
+            3.6,
+            -0.8408
+          ],
+          "fire_2": [
+            0.684,
+            3.6,
+            -5.8808
+          ],
+          "lift_core": [
+            0.0,
+            1.98,
+            -1.0408
+          ],
+          "muzzle_F0": [
+            0.0,
+            4.05,
+            9.1592
+          ],
+          "muzzle_L0": [
+            4.2934,
+            2.592,
+            3.1592
+          ],
+          "muzzle_L1": [
+            4.2934,
+            2.592,
+            -0.8408
+          ],
+          "muzzle_L2": [
+            4.2934,
+            2.592,
+            -4.8408
+          ],
+          "muzzle_R0": [
+            -4.2934,
+            2.592,
+            3.1592
+          ],
+          "muzzle_R1": [
+            -4.2934,
+            2.592,
+            -0.8408
+          ],
+          "muzzle_R2": [
+            -4.2934,
+            2.592,
+            -4.8408
+          ],
+          "propeller_S0": [
+            -3.648,
+            1.98,
+            -9.0608
+          ],
+          "propeller_S1": [
+            3.648,
+            1.98,
+            -9.0608
+          ],
+          "siege_muzzle": [
+            0.0,
+            4.2,
+            9.5592
+          ],
+          "smoke_vent": [
+            0.0,
+            8.8,
+            -8.0408
+          ]
+        },
+        "LQ": {
+          "boarding_L": [
+            3.42,
+            3.6,
+            -0.8408
+          ],
+          "boarding_R": [
+            -3.42,
+            3.6,
+            -0.8408
+          ],
+          "deck_centre": [
+            0.0,
+            3.6,
+            -0.8408
+          ],
+          "envelope_centre": [
+            0.0,
+            12.2,
+            -0.8408
+          ],
+          "fire_0": [
+            1.368,
+            3.6,
+            3.4792
+          ],
+          "fire_1": [
+            -1.368,
+            3.6,
+            -0.8408
+          ],
+          "fire_2": [
+            0.684,
+            3.6,
+            -5.8808
+          ],
+          "lift_core": [
+            0.0,
+            1.98,
+            -1.0408
+          ],
+          "muzzle_F0": [
+            0.0,
+            4.05,
+            9.1592
+          ],
+          "muzzle_L0": [
+            4.2934,
+            2.592,
+            3.1592
+          ],
+          "muzzle_L1": [
+            4.2934,
+            2.592,
+            -0.8408
+          ],
+          "muzzle_L2": [
+            4.2934,
+            2.592,
+            -4.8408
+          ],
+          "muzzle_R0": [
+            -4.2934,
+            2.592,
+            3.1592
+          ],
+          "muzzle_R1": [
+            -4.2934,
+            2.592,
+            -0.8408
+          ],
+          "muzzle_R2": [
+            -4.2934,
+            2.592,
+            -4.8408
+          ],
+          "propeller_S0": [
+            -3.648,
+            1.98,
+            -9.0608
+          ],
+          "propeller_S1": [
+            3.648,
+            1.98,
+            -9.0608
+          ],
+          "siege_muzzle": [
+            0.0,
+            4.2,
+            9.5592
+          ],
+          "smoke_vent": [
+            0.0,
+            8.8,
+            -8.0408
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_HospitalWard": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 1256
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 508
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SK_RookYoung": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 1880
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 658
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            0.984,
+            0.007
+          ],
+          "head_top": [
+            0.0,
+            1.517,
+            0.007
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.2792,
+            0.007
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            0.984,
+            0.0071
+          ],
+          "head_top": [
+            0.0,
+            1.517,
+            0.0071
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.2792,
+            0.0071
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SK_VaneYoung": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 2354
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 836
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            0.912,
+            0.0041
+          ],
+          "head_top": [
+            0.0,
+            1.406,
+            0.0041
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.1856,
+            0.0041
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            0.912,
+            0.008
+          ],
+          "head_top": [
+            0.0,
+            1.406,
+            0.008
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.1856,
+            0.008
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SK_ThorneHooded": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 1336
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 596
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            1.272,
+            0.0009
+          ],
+          "head_top": [
+            0.0,
+            1.961,
+            0.0009
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.6536,
+            0.0009
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            1.272,
+            0.0053
+          ],
+          "head_top": [
+            0.0,
+            1.961,
+            0.0053
+          ],
+          "portrait_look_at": [
+            0.0,
+            1.6536,
+            0.0053
+          ]
+        }
+      },
+      "default_faction": "Warden"
+    },
+    "SM_Env_Lowbell": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 768
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 258
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "berth_0": [
+            13.0635,
+            9.6873,
+            -1.1616
+          ],
+          "berth_1": [
+            -8.7567,
+            9.6873,
+            -13.6781
+          ],
+          "berth_2": [
+            -8.5452,
+            9.6873,
+            11.4763
+          ]
+        },
+        "LQ": {
+          "berth_0": [
+            14.6056,
+            9.5,
+            -2.2311
+          ],
+          "berth_1": [
+            -7.2147,
+            9.5,
+            -14.7476
+          ],
+          "berth_2": [
+            -7.0032,
+            9.5,
+            10.4068
+          ]
+        }
+      },
+      "default_faction": "Crimson"
+    },
+    "SM_Ship_ReliefBarge": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 1052
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 456
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "boarding_L": [
+            4.1992,
+            3.2,
+            -0.0
+          ],
+          "boarding_R": [
+            -3.7208,
+            3.2,
+            -0.0
+          ],
+          "deck_centre": [
+            0.2392,
+            3.2,
+            -0.0
+          ],
+          "envelope_centre": [
+            0.2392,
+            10.4,
+            -0.0
+          ],
+          "fire_0": [
+            1.8232,
+            3.2,
+            3.6
+          ],
+          "fire_1": [
+            -1.3448,
+            3.2,
+            -0.0
+          ],
+          "fire_2": [
+            1.0312,
+            3.2,
+            -4.2
+          ],
+          "lift_core": [
+            0.2392,
+            4.0,
+            0.6
+          ],
+          "muzzle_F0": [
+            0.2392,
+            3.65,
+            10.5
+          ],
+          "muzzle_L0": [
+            5.0684,
+            2.304,
+            4.0
+          ],
+          "muzzle_L1": [
+            5.0684,
+            2.304,
+            -0.0
+          ],
+          "muzzle_L2": [
+            5.0684,
+            2.304,
+            -4.0
+          ],
+          "muzzle_R0": [
+            -4.59,
+            2.304,
+            4.0
+          ],
+          "muzzle_R1": [
+            -4.59,
+            2.304,
+            -0.0
+          ],
+          "muzzle_R2": [
+            -4.59,
+            2.304,
+            -4.0
+          ],
+          "propeller_S0": [
+            -3.9608,
+            1.76,
+            -8.22
+          ],
+          "propeller_S1": [
+            4.4392,
+            1.76,
+            -8.22
+          ],
+          "siege_muzzle": [
+            0.2392,
+            3.8,
+            10.92
+          ],
+          "smoke_vent": [
+            0.2392,
+            7.2,
+            -6.0
+          ]
+        },
+        "LQ": {
+          "boarding_L": [
+            4.1992,
+            3.2,
+            -0.0
+          ],
+          "boarding_R": [
+            -3.7208,
+            3.2,
+            -0.0
+          ],
+          "deck_centre": [
+            0.2392,
+            3.2,
+            -0.0
+          ],
+          "envelope_centre": [
+            0.2392,
+            10.4,
+            -0.0
+          ],
+          "fire_0": [
+            1.8232,
+            3.2,
+            3.6
+          ],
+          "fire_1": [
+            -1.3448,
+            3.2,
+            -0.0
+          ],
+          "fire_2": [
+            1.0312,
+            3.2,
+            -4.2
+          ],
+          "lift_core": [
+            0.2392,
+            4.0,
+            0.6
+          ],
+          "muzzle_F0": [
+            0.2392,
+            3.65,
+            10.5
+          ],
+          "muzzle_L0": [
+            5.0684,
+            2.304,
+            4.0
+          ],
+          "muzzle_L1": [
+            5.0684,
+            2.304,
+            -0.0
+          ],
+          "muzzle_L2": [
+            5.0684,
+            2.304,
+            -4.0
+          ],
+          "muzzle_R0": [
+            -4.59,
+            2.304,
+            4.0
+          ],
+          "muzzle_R1": [
+            -4.59,
+            2.304,
+            -0.0
+          ],
+          "muzzle_R2": [
+            -4.59,
+            2.304,
+            -4.0
+          ],
+          "propeller_S0": [
+            -3.9608,
+            1.76,
+            -8.22
+          ],
+          "propeller_S1": [
+            4.4392,
+            1.76,
+            -8.22
+          ],
+          "siege_muzzle": [
+            0.2392,
+            3.8,
+            10.92
+          ],
+          "smoke_vent": [
+            0.2392,
+            7.2,
+            -6.0
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Ship_SecondHelping": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 954
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 358
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "boarding_L": [
+            2.16,
+            2.5,
+            -0.0
+          ],
+          "boarding_R": [
+            -2.16,
+            2.5,
+            -0.0
+          ],
+          "deck_centre": [
+            0.0,
+            2.5,
+            -0.0
+          ],
+          "envelope_centre": [
+            0.0,
+            7.7,
+            -0.0
+          ],
+          "fire_0": [
+            0.864,
+            2.5,
+            2.46
+          ],
+          "fire_1": [
+            -0.864,
+            2.5,
+            -0.0
+          ],
+          "fire_2": [
+            0.432,
+            2.5,
+            -2.87
+          ],
+          "lift_core": [
+            0.0,
+            1.375,
+            -0.4
+          ],
+          "muzzle_F0": [
+            0.0,
+            3.63,
+            6.7
+          ],
+          "muzzle_L0": [
+            2.9932,
+            1.8,
+            1.8
+          ],
+          "muzzle_L1": [
+            2.9932,
+            1.8,
+            -0.8
+          ],
+          "muzzle_R0": [
+            -2.9932,
+            1.8,
+            1.8
+          ],
+          "muzzle_R1": [
+            -2.9932,
+            1.8,
+            -0.8
+          ],
+          "propeller_S0": [
+            -2.75,
+            1.55,
+            -6.02
+          ],
+          "propeller_S1": [
+            2.75,
+            1.55,
+            -6.02
+          ],
+          "siege_muzzle": [
+            0.0,
+            3.63,
+            6.7
+          ],
+          "smoke_vent": [
+            0.0,
+            5.3,
+            -4.1
+          ]
+        },
+        "LQ": {
+          "boarding_L": [
+            2.2043,
+            2.5,
+            -0.0
+          ],
+          "boarding_R": [
+            -2.1157,
+            2.5,
+            -0.0
+          ],
+          "deck_centre": [
+            0.0443,
+            2.5,
+            -0.0
+          ],
+          "envelope_centre": [
+            0.0443,
+            7.7,
+            -0.0
+          ],
+          "fire_0": [
+            0.9083,
+            2.5,
+            2.46
+          ],
+          "fire_1": [
+            -0.8197,
+            2.5,
+            -0.0
+          ],
+          "fire_2": [
+            0.4763,
+            2.5,
+            -2.87
+          ],
+          "lift_core": [
+            0.0443,
+            1.375,
+            -0.4
+          ],
+          "muzzle_F0": [
+            0.0443,
+            3.63,
+            6.7
+          ],
+          "muzzle_L0": [
+            3.0375,
+            1.8,
+            1.8
+          ],
+          "muzzle_L1": [
+            3.0375,
+            1.8,
+            -0.8
+          ],
+          "muzzle_R0": [
+            -2.9489,
+            1.8,
+            1.8
+          ],
+          "muzzle_R1": [
+            -2.9489,
+            1.8,
+            -0.8
+          ],
+          "propeller_S0": [
+            -2.7057,
+            1.55,
+            -6.02
+          ],
+          "propeller_S1": [
+            2.7943,
+            1.55,
+            -6.02
+          ],
+          "siege_muzzle": [
+            0.0443,
+            3.63,
+            6.7
+          ],
+          "smoke_vent": [
+            0.0443,
+            5.3,
+            -4.1
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_ShutteredGunDeck": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 740
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 428
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Env_KettleRow": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 340
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 196
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.2,
+            0.3125
+          ],
+          "centre_stage": [
+            0.0,
+            1.1,
+            0.3125
+          ],
+          "enemy_slot_1": [
+            2.9,
+            1.1,
+            1.9125
+          ],
+          "enemy_slot_2": [
+            3.9,
+            1.1,
+            0.8625
+          ],
+          "enemy_slot_3": [
+            2.9,
+            1.1,
+            -0.1875
+          ],
+          "enemy_slot_4": [
+            3.9,
+            1.1,
+            -1.2375
+          ],
+          "party_slot_1": [
+            -2.9,
+            1.1,
+            1.9125
+          ],
+          "party_slot_2": [
+            -3.9,
+            1.1,
+            0.8625
+          ],
+          "party_slot_3": [
+            -2.9,
+            1.1,
+            -0.1875
+          ],
+          "party_slot_4": [
+            -3.9,
+            1.1,
+            -1.2375
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.2,
+            0.3125
+          ],
+          "centre_stage": [
+            0.0,
+            1.1,
+            0.3125
+          ],
+          "enemy_slot_1": [
+            2.9,
+            1.1,
+            1.9125
+          ],
+          "enemy_slot_2": [
+            3.9,
+            1.1,
+            0.8625
+          ],
+          "enemy_slot_3": [
+            2.9,
+            1.1,
+            -0.1875
+          ],
+          "enemy_slot_4": [
+            3.9,
+            1.1,
+            -1.2375
+          ],
+          "party_slot_1": [
+            -2.9,
+            1.1,
+            1.9125
+          ],
+          "party_slot_2": [
+            -3.9,
+            1.1,
+            0.8625
+          ],
+          "party_slot_3": [
+            -2.9,
+            1.1,
+            -0.1875
+          ],
+          "party_slot_4": [
+            -3.9,
+            1.1,
+            -1.2375
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_SoupKitchen": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 432
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 288
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_ScrapTavern": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 504
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 296
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Env_Workshop": {
+      "variants": {
+        "HQ": {
+          "tier": "environment",
+          "tris": 368
+        },
+        "LQ": {
+          "tier": "environment_low",
+          "tris": 276
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        },
+        "LQ": {
+          "camera_look_at": [
+            0.0,
+            2.0,
+            -0.0
+          ],
+          "centre_stage": [
+            0.0,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_1": [
+            3.8,
+            0.9,
+            1.6
+          ],
+          "enemy_slot_2": [
+            4.8,
+            0.9,
+            0.8
+          ],
+          "enemy_slot_3": [
+            3.8,
+            0.9,
+            -0.0
+          ],
+          "enemy_slot_4": [
+            4.8,
+            0.9,
+            -0.8
+          ],
+          "ladder_up": [
+            0.0,
+            0.9,
+            -3.0
+          ],
+          "party_slot_1": [
+            -3.8,
+            0.9,
+            1.6
+          ],
+          "party_slot_2": [
+            -4.8,
+            0.9,
+            0.8
+          ],
+          "party_slot_3": [
+            -3.8,
+            0.9,
+            -0.0
+          ],
+          "party_slot_4": [
+            -4.8,
+            0.9,
+            -0.8
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Prop_LowbellTower": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 454
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 232
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "belfry_bell": [
+            0.0,
+            7.1,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "belfry_bell": [
+            0.0,
+            7.1,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Prop_LowbellBell": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 246
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 127
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            1.22,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            1.22,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Prop_CinderHeart": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 288
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 176
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            0.36,
+            -0.0191
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            0.36,
+            -0.0348
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SM_Prop_BrassLid": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 252
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 140
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            1.45,
+            -0.0
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            1.45,
+            -0.0
+          ]
+        }
+      },
+      "default_faction": "Gilded"
+    },
+    "SM_Prop_DrillPage": {
+      "variants": {
+        "HQ": {
+          "tier": "prop",
+          "tris": 80
+        },
+        "LQ": {
+          "tier": "prop_low",
+          "tris": 72
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "grip": [
+            0.0,
+            1.45,
+            0.08
+          ]
+        },
+        "LQ": {
+          "grip": [
+            0.0,
+            1.45,
+            0.068
+          ]
+        }
+      },
+      "default_faction": "Scrap"
+    },
+    "SK_DrillHound": {
+      "variants": {
+        "HQ": {
+          "tier": "hero",
+          "tris": 884,
+          "clips": {
+            "Idle": {
+              "loop": true,
+              "frames": 48,
+              "seconds": 2.0
+            },
+            "Walk": {
+              "loop": true,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Fire": {
+              "loop": false,
+              "frames": 40,
+              "seconds": 1.667
+            }
+          }
+        },
+        "LQ": {
+          "tier": "hero_low",
+          "tris": 656,
+          "clips": {
+            "Idle": {
+              "loop": true,
+              "frames": 48,
+              "seconds": 2.0
+            },
+            "Walk": {
+              "loop": true,
+              "frames": 24,
+              "seconds": 1.0
+            },
+            "Fire": {
+              "loop": false,
+              "frames": 40,
+              "seconds": 1.667
+            }
+          }
+        }
+      },
+      "sockets": {
+        "HQ": {
+          "chest_centre": [
+            0.0,
+            0.6125,
+            -0.0083
+          ],
+          "head_top": [
+            0.0,
+            1.1125,
+            0.3917
+          ],
+          "portrait_look_at": [
+            0.0,
+            0.8525,
+            0.3917
+          ]
+        },
+        "LQ": {
+          "chest_centre": [
+            0.0,
+            0.6125,
+            -0.0083
+          ],
+          "head_top": [
+            0.0,
+            1.1125,
+            0.3917
+          ],
+          "portrait_look_at": [
+            0.0,
+            0.8525,
+            0.3917
+          ]
+        }
+      },
+      "default_faction": "Warden",
+      "skeleton": [
+        "root",
+        "hips",
+        "chest",
+        "neck",
+        "head",
+        "jaw",
+        "muzzle",
+        "tail.1",
+        "tail.2",
+        "upper_leg.FL",
+        "lower_leg.FL",
+        "foot.FL",
+        "upper_leg.FR",
+        "lower_leg.FR",
+        "foot.FR",
+        "upper_leg.BL",
+        "lower_leg.BL",
+        "foot.BL",
+        "upper_leg.BR",
+        "lower_leg.BR",
+        "foot.BR"
+      ]
     }
   }
 }

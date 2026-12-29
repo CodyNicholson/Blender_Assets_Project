@@ -1538,6 +1538,235 @@ def soldering_iron(mb, hq):
     mb.socket("trail_tip", hold_xf @ Vector((0, 0, 0.285)))
 
 
+def soup_bowl(mb, hq):
+    """Enamel soup bowl carried by the Girl in the Kindly Ida ward: closed-pole cream bowl with a rolled slate-blue
+    rim (faction_c) and warm broth surface inside, held in the right hand on weapon.R."""
+    sides = _q(hq, 14, 8)
+    # Offset forward & level so the right hand cradles the underside/outer rim cleanly without poking into the bowl.
+    hold_xf = Matrix.Translation((0.0, -0.098, 0.024)) @ Matrix.Rotation(math.radians(-62), 4, "X")
+    prof = [
+        (0.0, 0.0),
+        (0.046, 0.0),
+        (0.062, 0.010),
+        (0.078, 0.032),
+        (0.088, 0.060),
+        (0.092, 0.066),
+        (0.086, 0.068),
+        (0.080, 0.062),
+        (0.075, 0.050),
+        (0.0, 0.050),
+    ] if hq else [
+        (0.0, 0.0),
+        (0.048, 0.0),
+        (0.080, 0.034),
+        (0.090, 0.066),
+        (0.078, 0.064),
+        (0.074, 0.050),
+        (0.0, 0.050),
+    ]
+    def paint(i, _j):
+        if hq:
+            if 4 <= i <= 6:
+                return "faction_c"
+            if i >= 8:
+                return "wood_light"
+            return "canvas"
+        if 2 <= i <= 3:
+            return "faction_c"
+        if i >= 5:
+            return "wood_light"
+        return "canvas"
+    with mb.xf(hold_xf):
+        mb.lathe(prof, sides, paint, smooth=False, caps=(False, False))
+    mb.socket("grip", (0, 0, 0.0))
+    mb.socket("trail_tip", hold_xf @ Vector((0, 0, 0.068)))
+
+
+def doctor_bag(mb, hq):
+    """Dr. Crake's brown leather Gladstone medical bag, carried by its top arched handle on weapon.R so it hangs
+    cleanly downward beside his leg without clipping his coat or torso."""
+    # Handle centred at grip (0, 0, 0); bag hangs downward along -Z, flat face out sideways (X thin, Y wide).
+    hx = 0.048
+    hy = 0.122
+    # Arched dark leather carry handle rising slightly to grip.
+    handle_pts = [
+        (0.0, -0.056, -0.036),
+        (0.0, -0.042, 0.0),
+        (0.0, 0.0, 0.008),
+        (0.0, 0.042, 0.0),
+        (0.0, 0.056, -0.036),
+    ] if hq else [
+        (0.0, -0.052, -0.034),
+        (0.0, 0.0, 0.006),
+        (0.0, 0.052, -0.034),
+    ]
+    mb.path(handle_pts, [0.009] * len(handle_pts), _q(hq, 5, 3), "leather_dark")
+    # Brass handle rings / frame brackets on top of the hinged opening.
+    for sy in (-0.056, 0.056):
+        mb.box((0.0, sy, -0.036), (0.022, 0.016, 0.020), "gold")
+    # Hinged gold Gladstone frame along top mouth of bag.
+    mb.box((0.0, 0.0, -0.046), (0.044, hy * 2.02, 0.020), "gold")
+    mb.box((0.0, 0.0, -0.044), (0.056, 0.032, 0.026), "gold")  # Central brass clasp latch.
+    # Tapered brown leather Gladstone body (wider base, softly pinched top under brass frame).
+    rings = [
+        [(-hx * 0.48, -hy * 0.96, -0.052), (hx * 0.48, -hy * 0.96, -0.052), (hx * 0.48, hy * 0.96, -0.052), (-hx * 0.48, hy * 0.96, -0.052)],
+        [(-hx * 0.88, -hy * 1.02, -0.095), (hx * 0.88, -hy * 1.02, -0.095), (hx * 0.88, hy * 1.02, -0.095), (-hx * 0.88, hy * 1.02, -0.095)],
+        [(-hx, -hy, -0.190), (hx, -hy, -0.190), (hx, hy, -0.190), (-hx, hy, -0.190)],
+        [(-hx * 0.94, -hy * 0.96, -0.228), (hx * 0.94, -hy * 0.96, -0.228), (hx * 0.94, hy * 0.96, -0.228), (-hx * 0.94, hy * 0.96, -0.228)],
+    ] if hq else [
+        [(-hx * 0.52, -hy * 0.96, -0.052), (hx * 0.52, -hy * 0.96, -0.052), (hx * 0.52, hy * 0.96, -0.052), (-hx * 0.52, hy * 0.96, -0.052)],
+        [(-hx, -hy, -0.185), (hx, -hy, -0.185), (hx, hy, -0.185), (-hx, hy, -0.185)],
+        [(-hx * 0.94, -hy * 0.96, -0.228), (hx * 0.94, -hy * 0.96, -0.228), (hx * 0.94, hy * 0.96, -0.228), (-hx * 0.94, hy * 0.96, -0.228)],
+    ]
+    mb.loft(rings, lambda i, _j: "leather_dark" if i == len(rings) - 2 else "leather", smooth=False, caps=(True, True))
+    if hq:
+        # Side dark leather reinforcement gusset straps hugging the tapered lower body.
+        for sy in (-hy * 0.72, hy * 0.72):
+            mb.box((0.0, sy, -0.160), (hx * 1.92, 0.016, 0.116), "leather_dark")
+        # Tiny brass bottom studs.
+        for sx in (-hx * 0.55, hx * 0.55):
+            for sy in (-hy * 0.65, hy * 0.65):
+                mb.box((sx, sy, -0.232), (0.014, 0.014, 0.008), "gold")
+    mb.socket("grip", (0.0, 0.0, 0.0))
+    mb.socket("trail_tip", (0.0, 0.0, -0.232))
+
+
+def dog_whistle(mb, hq):
+    """Kennelmaster Ulver's brass double-barrel kennel whistle, held in his gloved right fist on weapon.R.
+    Scaled ~1.4x for comic readability and tilted forward/outward so it clears his face during Talk and Taunt."""
+    hold_xf = Matrix.Rotation(math.radians(24), 4, "X") @ Matrix.Rotation(math.radians(-10), 4, "Y")
+    sides = _q(hq, 10, 6)
+    with mb.xf(hold_xf):
+        # Bottom lanyard ring & brass end collar below the fist (seated into main barrel base).
+        ring_n = _q(hq, 8, 5)
+        ring_r = 0.024
+        ring_pts = [
+            (ring_r * math.cos(2 * math.pi * k / ring_n), 0.0, -0.048 + ring_r * math.sin(2 * math.pi * k / ring_n))
+            for k in range(ring_n + 1)
+        ]
+        mb.path(ring_pts, [_q(hq, 0.0055, 0.007)] * len(ring_pts), _q(hq, 4, 3), "brass")
+
+        # Main (taller) brass barrel centered slightly left (-X) with central collar bands & notched windway.
+        mx = -0.020
+        main_prof = (
+            [(0.020, -0.036), (0.026, -0.028), (0.023, 0.068), (0.028, 0.078), (0.028, 0.098),
+             (0.023, 0.106), (0.023, 0.158), (0.026, 0.172), (0.021, 0.214), (0.015, 0.228)]
+            if hq else
+            [(0.022, -0.036), (0.024, 0.074), (0.029, 0.092), (0.024, 0.164), (0.018, 0.226)]
+        )
+        with mb.xf(Matrix.Translation((mx, 0.0, 0.0))):
+            mb.lathe(main_prof, sides, lambda i, _j: "brass" if (hq and i in (2, 3)) or (not hq and i == 1) else "gold", smooth=hq)
+        # Recessed dark windway slot sitting flush on outer face (-Y) near top mouthpiece of main barrel.
+        mb.box((mx, -0.022, 0.148), (0.022, 0.008, 0.024), "eye_dark")
+        # Bevelled lip wedge above windway.
+        mb.box((mx, -0.023, 0.166), (0.022, 0.009, 0.010), "brass")
+
+        # Secondary (shorter) brass barrel nested beside it (+X) for the signature double-barrel silhouette.
+        sx = 0.026
+        sub_prof = (
+            [(0.016, -0.024), (0.021, -0.014), (0.019, 0.068), (0.023, 0.078), (0.023, 0.096),
+             (0.018, 0.104), (0.018, 0.132), (0.012, 0.150)]
+            if hq else
+            [(0.017, -0.024), (0.020, 0.074), (0.023, 0.092), (0.016, 0.148)]
+        )
+        with mb.xf(Matrix.Translation((sx, 0.004, 0.0))):
+            mb.lathe(sub_prof, sides, lambda i, _j: "brass" if (hq and i in (2, 3)) else "gold", smooth=hq)
+        mb.box((sx, -0.011, 0.114), (0.016, 0.007, 0.018), "eye_dark")
+
+        # Solid brass bridge clamp binding both barrels cleanly together at the grip & collar.
+        mb.box((0.003, 0.002, 0.088), (0.062, 0.038, 0.030), "brass")
+        mb.box((0.003, 0.002, 0.004), (0.056, 0.034, 0.036), "brass")
+
+    mb.socket("grip", (0.0, 0.0, 0.0))
+    mb.socket("trail_tip", hold_xf @ Vector((mx, 0.0, 0.228)))
+
+
+def mop(mb, hq):
+    """Pike's wooden deck mop, carried upright on weapon.R. Rounded ash handle rises ~0.36 m above the grip so it
+    matches his portrait while clearing his face; iron ferrule clamps a shaggy bundle of rope/canvas strands at foot."""
+    sides = _q(hq, 8, 5)
+    # Turned pale-ash shaft running from inside the iron ferrule up to a smooth rounded top tip.
+    handle_prof = (
+        [(0.017, 0.19), (0.018, 0.58), (0.019, 0.94), (0.018, 1.25), (0.014, 1.285), (0.006, 1.30)]
+        if hq else
+        [(0.018, 0.19), (0.019, 0.94), (0.018, 1.26), (0.008, 1.30)]
+    )
+    mb.lathe(handle_prof, sides, "wood_deck", smooth=hq, caps=(True, True))
+
+    # Iron binding ferrule clamping the mop head to the handle base.
+    ferrule_prof = (
+        [(0.036, 0.17), (0.038, 0.205), (0.025, 0.235), (0.022, 0.245)]
+        if hq else
+        [(0.038, 0.17), (0.026, 0.24)]
+    )
+    mb.lathe(ferrule_prof, sides, "iron", smooth=False, caps=(True, True))
+
+    # Shaggy core mop head cone in worn canvas_dark/rope fanning cleanly down to z=0.0.
+    head_prof = (
+        [(0.088, 0.0), (0.096, 0.045), (0.068, 0.115), (0.036, 0.175)]
+        if hq else
+        [(0.092, 0.0), (0.072, 0.11), (0.036, 0.175)]
+    )
+    mb.lathe(head_prof, _q(hq, 10, 6), lambda i, j: "canvas_dark" if (i + j) % 2 == 0 else "rope", smooth=False, caps=(True, True))
+
+    # Outer mop rope tassels fanning around the ferrule for an unmistakable shaggy silhouette.
+    strands = _q(hq, 8, 4)
+    for k in range(strands):
+        a = 2 * math.pi * k / strands + (0.18 if k % 2 else -0.10)
+        ca, sa = math.cos(a), math.sin(a)
+        r_top = 0.030
+        r_mid = 0.078 + (0.012 if k % 2 == 0 else 0.0)
+        r_bot = 0.106 + (0.014 if k % 2 else 0.0)
+        col = "rope" if k % 2 == 0 else "canvas_dark"
+        if hq:
+            pts = [(r_top * ca, r_top * sa, 0.175), (r_mid * ca, r_mid * sa, 0.088), (r_bot * ca, r_bot * sa, 0.008)]
+            mb.path(pts, [0.013, 0.016, 0.012], 4, col)
+        else:
+            mb.tube((r_top * ca, r_top * sa, 0.172), (r_bot * ca, r_bot * sa, 0.010), 0.018, 0.014, sides=3, color=col)
+
+    mb.socket("grip", (0.0, 0.0, 0.94))
+    mb.socket("trail_tip", (0.0, 0.0, 1.30))
+
+
+def mending_cloth(mb, hq):
+    """Old Woman's folded plaid hospital blanket & silver darning needle, carried on weapon.R.
+    Tilted gently forward/outward so the plaid square and needle read clearly without clipping her shawl."""
+    hold_xf = Matrix.Translation((0.0, -0.056, 0.016)) @ Matrix.Rotation(math.radians(32), 4, "X") @ Matrix.Rotation(math.radians(-14), 4, "Y")
+    with mb.xf(hold_xf):
+        # Folded oatmeal-plaid wool blanket corner held neatly in her hand.
+        bw, bd, bh = 0.145, 0.118, 0.028
+        mb.box((0.0, 0.0, 0.0), (bw, bd, bh), "canvas")
+        # Draped lower fold hanging softly beneath her fingers with matching plaid stripe.
+        mb.box((0.004, -0.036, -0.044), (bw * 0.90, 0.028, 0.080), "canvas")
+        for sx in (-0.032, 0.030):
+            mb.box((sx, -0.036, -0.044), (0.013, 0.032, 0.082), "canvas_dark")
+        mb.box((0.004, -0.036, -0.050), (bw * 0.92, 0.032, 0.013), "rock_dark")
+        # Crossed plaid stripe bands on top/front faces so the blanket reads unmistakably at phone size.
+        for sx in (-0.036, 0.034):
+            mb.box((sx, 0.0, 0.002), (0.014, bd * 1.03, bh * 1.08), "canvas_dark")
+        for sy in (-0.024, 0.026):
+            mb.box((0.0, sy, 0.002), (bw * 1.03, 0.014, bh * 1.08), "rock_dark")
+        # Small stitched darning patch on the front corner.
+        if hq:
+            mb.box((0.024, -0.018, 0.016), (0.046, 0.038, 0.006), "canvas_dark")
+            mb.box((0.024, -0.018, 0.018), (0.048, 0.005, 0.006), "iron")
+            mb.box((0.024, -0.018, 0.018), (0.005, 0.040, 0.006), "iron")
+        # Gleaming silver darning needle angled diagonally across the blanket patch.
+        n0 = (-0.032, -0.010, 0.024)
+        n1 = (0.072, -0.048, 0.098)
+        mb.tube(n0, n1, 0.0045 if hq else 0.0065, 0.0018 if hq else 0.003, sides=_q(hq, 5, 3), color="silver")
+        # Dark darning yarn trailing gently from the needle eye down onto the blanket.
+        if hq:
+            mb.path(
+                [n1, (0.096, -0.068, 0.058), (0.064, -0.060, 0.016), (0.024, -0.042, 0.016)],
+                [0.0028] * 4,
+                3,
+                "iron",
+            )
+    mb.socket("grip", (0.0, 0.0, 0.0))
+    mb.socket("trail_tip", hold_xf @ Vector((0.072, -0.048, 0.098)))
+
+
 def hand_lantern(mb, hq):
     """Odessa's lantern for the Lift-Core hold: a brass hurricane lamp on a short leather-wrapped handle, held in
     the fist like a torch. A held item on weapon.R; the light is in the emissive 'lamp' swatch."""

@@ -10,6 +10,7 @@ import bpy
 
 import characters
 import cinder
+import drill_hound
 import fleet_ships
 import pirate_ships
 import free_skies_env
@@ -30,7 +31,17 @@ import props
 import dunmore_cast
 import tilda_cast
 import jory_cast
+import girl_cast
+import crake_cast
+import bettany_cast
+import ulver_cast
+import pike_cast
+import old_woman_cast
+import maren_cast
 import rook_drill
+import rook_places
+import rook_props
+import rook_act1_cast
 import sable_cast
 import sable_places
 import ship_decks
@@ -102,6 +113,10 @@ STATIC = {
     **{name: (_SHIP, fn) for name, fn in lyra_places.LYRA_PLACE_SHIPS.items()},
     **{name: (_ENV, fn) for name, fn in lyra_places.LYRA_PLACES.items()},
     **{name: (_PROP, fn) for name, fn in lyra_places.LYRA_PLACE_PROPS.items()},
+    # Rook's campaign.
+    **{name: (_SHIP, fn) for name, fn in rook_places.ROOK_SHIPS.items()},
+    **{name: (_ENV, fn) for name, fn in rook_places.ROOK_PLACES.items()},
+    **{name: (_PROP, fn) for name, fn in rook_props.ROOK_PROPS.items()},
     **{name: (_PROP, fn) for name, fn in rook_drill.PROPS.items()},
     # Sable's campaign.
     **{name: (_PROP, fn) for name, fn in sable_cast.PROPS.items()},
@@ -198,6 +213,11 @@ STATIC = {
     "SM_Prop_Tankard": (_PROP, story_props.tankard),
     "SM_Prop_Ladle": (_PROP, story_props.ladle),
     "SM_Prop_SolderingIron": (_PROP, story_props.soldering_iron),
+    "SM_Prop_SoupBowl": (_PROP, story_props.soup_bowl),
+    "SM_Prop_DoctorBag": (_PROP, story_props.doctor_bag),
+    "SM_Prop_DogWhistle": (_PROP, story_props.dog_whistle),
+    "SM_Prop_Mop": (_PROP, story_props.mop),
+    "SM_Prop_MendingCloth": (_PROP, story_props.mending_cloth),
     "SM_Prop_HandLantern": (_PROP, story_props.hand_lantern),
     "SM_Prop_LightningStaff": (_PROP, story_props.lightning_staff),
     "SM_Prop_Linstock": (_PROP, story_props.linstock),
@@ -275,9 +295,17 @@ SKELETAL = {
 # Shattered Skies cast: built by story_characters, same skeleton and clips as the base crew.
 lyra_cast.register()
 rook_drill.register()
+rook_act1_cast.register()
 dunmore_cast.register()
 tilda_cast.register()
 jory_cast.register()
+girl_cast.register()
+crake_cast.register()
+bettany_cast.register()
+ulver_cast.register()
+pike_cast.register()
+old_woman_cast.register()
+maren_cast.register()
 sable_cast.register()
 malakor_cast.register()
 cassian_cast.register()
@@ -326,6 +354,11 @@ DEFAULT_FACTIONS = {
     "SM_Prop_Tankard": "Crimson",
     "SM_Prop_Ladle": "Oilskin",
     "SM_Prop_SolderingIron": "Verdigris",
+    "SM_Prop_SoupBowl": "Lowbell",
+    "SM_Prop_DoctorBag": "Surgeon",
+    "SM_Prop_DogWhistle": "Kennel",
+    "SM_Prop_Mop": "Deserter",
+    "SM_Prop_MendingCloth": "Elder",
     "SM_Prop_HandLantern": "Emerald",
     "SM_Prop_LightningStaff": "Azure",
     "SM_Prop_Linstock": "Crimson",
@@ -441,9 +474,19 @@ DEFAULT_FACTIONS = {
     **lyra_props.LYRA_PROP_FACTIONS,
     **lyra_places.LYRA_PLACE_FACTIONS,
     **rook_drill.FACTIONS,
+    **rook_places.ROOK_FACTIONS,
+    **rook_props.ROOK_PROP_FACTIONS,
+    **rook_act1_cast.FACTIONS,
+    drill_hound.ASSET: "Warden",
     **dunmore_cast.FACTIONS,
     **tilda_cast.FACTIONS,
     **jory_cast.FACTIONS,
+    **girl_cast.FACTIONS,
+    **crake_cast.FACTIONS,
+    **bettany_cast.FACTIONS,
+    **ulver_cast.FACTIONS,
+    **pike_cast.FACTIONS,
+    **old_woman_cast.FACTIONS,
     **sable_cast.FACTIONS,
     **sable_places.SABLE_FACTIONS,
     **malakor_cast.FACTIONS,
@@ -455,7 +498,7 @@ DEFAULT_FACTIONS = {
 }
 
 
-HELD_MELEE = ["SM_Prop_Cutlass", "SM_Prop_Ramrod", "SM_Prop_BoardingAxe", "SM_Prop_HookSabre", "SM_Prop_RoyalSabre", "SM_Prop_ArabianSaif", "SM_Prop_AnchorHammer", "SM_Prop_TwinScimitar", "SM_Prop_CorsairLance", "SM_Prop_Chainsaw", "SM_Prop_WardenFlail", "SM_Prop_SableDagger", "SM_Prop_Spyglass", "SM_Prop_BigWrench", "SM_Prop_ArmadaHalberd", "SM_Prop_ShadowStaff", "SM_Prop_DriftwoodLyre", "SM_Prop_LightningStaff", "SM_Prop_Linstock", "SM_Prop_BoneSaw", "SM_Prop_ScrapCutlass", "SM_Prop_CaptainCutlass", "SM_Prop_KingCutlass", "SM_Prop_SwordCane", "SM_Prop_GildedRapier", "SM_Prop_FleetCutlass", "SM_Prop_RegulatorKey", "SM_Prop_WeatherStaff", "SM_Prop_WindVaneStaff", "SM_Prop_LampPole", "SM_Prop_CellarKnife", "SM_Prop_TailorShears", "SM_Prop_ShackleFlail", "SM_Prop_HarborSabre", "SM_Prop_DockPike", "SM_Prop_Bomb", "SM_Prop_ForagerStaff", "SM_Prop_Blowgun", "SM_Prop_GnomeHammer", "SM_Prop_KnightBroadsword", "SM_Prop_SilverDagger", "SM_Prop_WarlordBlade", "SM_Prop_Tankard", "SM_Prop_Ladle", "SM_Prop_SolderingIron", "SM_Prop_HandLantern", "SM_Prop_BoilerMaul", "SM_Prop_BellFlail"]
+HELD_MELEE = ["SM_Prop_Cutlass", "SM_Prop_Ramrod", "SM_Prop_BoardingAxe", "SM_Prop_HookSabre", "SM_Prop_RoyalSabre", "SM_Prop_ArabianSaif", "SM_Prop_AnchorHammer", "SM_Prop_TwinScimitar", "SM_Prop_CorsairLance", "SM_Prop_Chainsaw", "SM_Prop_WardenFlail", "SM_Prop_SableDagger", "SM_Prop_Spyglass", "SM_Prop_BigWrench", "SM_Prop_ArmadaHalberd", "SM_Prop_ShadowStaff", "SM_Prop_DriftwoodLyre", "SM_Prop_LightningStaff", "SM_Prop_Linstock", "SM_Prop_BoneSaw", "SM_Prop_ScrapCutlass", "SM_Prop_CaptainCutlass", "SM_Prop_KingCutlass", "SM_Prop_SwordCane", "SM_Prop_GildedRapier", "SM_Prop_FleetCutlass", "SM_Prop_RegulatorKey", "SM_Prop_WeatherStaff", "SM_Prop_WindVaneStaff", "SM_Prop_LampPole", "SM_Prop_CellarKnife", "SM_Prop_TailorShears", "SM_Prop_ShackleFlail", "SM_Prop_HarborSabre", "SM_Prop_DockPike", "SM_Prop_Bomb", "SM_Prop_ForagerStaff", "SM_Prop_Blowgun", "SM_Prop_GnomeHammer", "SM_Prop_KnightBroadsword", "SM_Prop_SilverDagger", "SM_Prop_WarlordBlade", "SM_Prop_Tankard", "SM_Prop_Ladle", "SM_Prop_SolderingIron", "SM_Prop_SoupBowl", "SM_Prop_DoctorBag", "SM_Prop_DogWhistle", "SM_Prop_Mop", "SM_Prop_MendingCloth", "SM_Prop_HandLantern", "SM_Prop_BoilerMaul", "SM_Prop_BellFlail"]
 HELD_GUNS = ["SM_Prop_Flintlock", "SM_Prop_DuelPistol", "SM_Prop_HandMortar", "SM_Prop_ArmadaMusket", "SM_Prop_Blunderbuss", "SM_Prop_GatlingGun", "SM_Prop_Revolver"]
 
 
@@ -467,6 +510,7 @@ def all_variants():
     for base in SKELETAL:
         variants += [(f"{base}_HQ", _CHAR), (f"{base}_LQ", f"{_CHAR}_low")]
     variants += [(f"{cinder.ASSET}_HQ", _CHAR), (f"{cinder.ASSET}_LQ", f"{_CHAR}_low")]
+    variants += [(f"{drill_hound.ASSET}_HQ", _CHAR), (f"{drill_hound.ASSET}_LQ", f"{_CHAR}_low")]
     variants += [(f"{war_cinder.ASSET}_HQ", _CHAR), (f"{war_cinder.ASSET}_LQ", f"{_CHAR}_low")]
     return variants
 
@@ -490,6 +534,8 @@ def build(asset_name):
     joints = None
     if base == cinder.ASSET:
         joints = cinder.build(mb, hq)
+    elif base == drill_hound.ASSET:
+        joints = drill_hound.build(mb, hq)
     elif base == war_cinder.ASSET:
         joints = war_cinder.build(mb, hq)
     elif base in STORY_CAST:
@@ -513,6 +559,9 @@ def prepare(asset_name):
         if base == cinder.ASSET:
             arm = characters.create_armature(asset_name, joints, offset, cinder.BONE_PARENTS)
             characters.add_clips(arm, cinder.CLIPS, cinder.BONE_PARENTS)
+        elif base == drill_hound.ASSET:
+            arm = characters.create_armature(asset_name, joints, offset, drill_hound.BONE_PARENTS)
+            characters.add_clips(arm, drill_hound.CLIPS, drill_hound.BONE_PARENTS)
         elif base == war_cinder.ASSET:
             arm = characters.create_armature(asset_name, joints, offset, war_cinder.BONE_PARENTS)
             characters.add_clips(arm, war_cinder.CLIPS, war_cinder.BONE_PARENTS)
@@ -575,6 +624,9 @@ def write_manifest():
             # Not the crew's skeleton: its own bones and clips.
             asset["variants"][quality]["clips"] = characters.clip_table(cinder.CLIPS)
             asset["skeleton"] = list(cinder.BONE_PARENTS)
+        elif base == drill_hound.ASSET:
+            asset["variants"][quality]["clips"] = characters.clip_table(drill_hound.CLIPS)
+            asset["skeleton"] = list(drill_hound.BONE_PARENTS)
         elif base == war_cinder.ASSET:
             asset["variants"][quality]["clips"] = characters.clip_table(war_cinder.CLIPS)
             asset["skeleton"] = list(war_cinder.BONE_PARENTS)
